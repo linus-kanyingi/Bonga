@@ -1,0 +1,74 @@
+{
+  "sw-01.wav": {
+    "text": "Habari ya asubuhi, umeamkaje leo?",
+    "lang": "sw"
+  },
+  "sw-02.wav": {
+    "text": "Naomba unisaidie kufika kituo cha basi.",
+    "lang": "sw"
+  },
+  "sw-03.wav": {
+    "text": "Bei ya hii ni shilingi ngapi?",
+    "lang": "sw"
+  },
+  "sw-04.wav": {
+    "text": "Nitakuwa hapo saa nne asubuhi.",
+    "lang": "sw"
+  },
+  "sw-05.wav": {
+    "text": "Sielewi vizuri, tafadhali rudia polepole.",
+    "lang": "sw"
+  },
+  "sw-06.wav": {
+    "text": "Chakula kilikuwa kitamu sana, asante.",
+    "lang": "sw"
+  },
+  "sw-07.wav": {
+    "text": "Tunaweza kukutana kesho jioni?",
+    "lang": "sw"
+  },
+  "sw-08.wav": {
+    "text": "Nina njaa na nimechoka sana leo.",
+    "lang": "sw"
+  },
+  "en-01.wav": {
+    "text": "Good morning, how did you sleep last night?",
+    "lang": "en"
+  },
+  "en-02.wav": {
+    "text": "Could you help me find the bus station?",
+    "lang": "en"
+  },
+  "en-03.wav": {
+    "text": "How much does this cost in shillings?",
+    "lang": "en"
+  },
+  "en-04.wav": {
+    "text": "I will be there at ten in the morning.",
+    "lang": "en"
+  },
+  "en-05.wav": {
+    "text": "I don't understand, please repeat that slowly.",
+    "lang": "en"
+  },
+  "en-06.wav": {
+    "text": "The food was delicious, thank you very much.",
+    "lang": "en"
+  },
+  "en-07.wav": {
+    "text": "Can we meet tomorrow evening?",
+    "lang": "en"
+  },
+  "en-08.wav": {
+    "text": "I am hungry and very tired today.",
+    "lang": "en"
+  },
+  "free-01-000425.wav": {
+    "text": "Waa my morning was really slow leo imagine nimeenda meeting hiyo meeting hakuna kitu tumeambiwa ya maana nikakuja nimepika lakini saa hii nimechoka I want to go and sleep infact i think hii recording ni ya mwisho because i'm not really feeling well",
+    "lang": "sw"
+  },
+  "free-02-000503.wav": {
+    "text": "Basically hii hai ina transcribe audio from audio yenye we haujui to language yenye we unajua.",
+    "lang": "sw"
+  }
+}

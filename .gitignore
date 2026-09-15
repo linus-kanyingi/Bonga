@@ -1,0 +1,28 @@
+# virtualenv
+.venv/
+venv/
+env/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# model caches (these get large — never commit)
+models/
+.cache/
+*.bin
+*.safetensors
+
+# recorded audio + run artifacts
+recordings/
+*.wav
+*.mp3
+benchmarks/*.json
+
+# editors / os
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
