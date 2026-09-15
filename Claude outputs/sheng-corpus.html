@@ -1,0 +1,367 @@
+<title>Sheng Speech Corpus</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  :root{
+    --ground:#f1f2ef;
+    --panel:#fbfbf9;
+    --ink:#15181a;
+    --soft:#5d635f;
+    --rule:#dcded8;
+    --rec:#cc3d22;
+    --rec-wash:#fbeae6;
+    --verified:#26695c;
+    --verified-wash:#e4efec;
+    --cost:#9a6a10;
+    --cost-wash:#f9f0dd;
+
+    --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  :root:not([data-theme="light"]){
+    @media (prefers-color-scheme:dark){
+      --ground:#131517;
+      --panel:#1b1e20;
+      --ink:#e8ebe7;
+      --soft:#98a09b;
+      --rule:#2c3033;
+      --rec:#f4795c;
+      --rec-wash:#2a1a16;
+      --verified:#6ec4ae;
+      --verified-wash:#132622;
+      --cost:#e0ab4e;
+      --cost-wash:#261f11;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#131517;
+    --panel:#1b1e20;
+    --ink:#e8ebe7;
+    --soft:#98a09b;
+    --rule:#2c3033;
+    --rec:#f4795c;
+    --rec-wash:#2a1a16;
+    --verified:#6ec4ae;
+    --verified-wash:#132622;
+    --cost:#e0ab4e;
+    --cost-wash:#261f11;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    background:var(--ground); color:var(--ink);
+    font-family:var(--body); font-size:17px; line-height:1.62;
+    margin:0; padding-block:0 64px; padding-left:20px; padding-right:20px;
+  }
+  .sheet{max-width:720px; margin:0 auto}
+
+  .eyebrow{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--soft);
+    display:flex; align-items:center; gap:9px;
+  }
+  .rec-dot{
+    width:9px; height:9px; border-radius:50%; background:var(--rec);
+    box-shadow:0 0 0 3px var(--rec-wash); flex:none;
+  }
+
+  header{padding-block:48px 34px; border-bottom:2px solid var(--ink)}
+  h1{
+    font-family:var(--display); font-weight:700; font-size:clamp(34px,7vw,52px);
+    line-height:1.04; letter-spacing:-.025em; margin:16px 0 14px;
+    text-wrap:balance;
+  }
+  .thesis{font-size:19.5px; line-height:1.55; margin:0; max-width:60ch}
+  .thesis strong{font-weight:600}
+
+  h2{
+    font-family:var(--display); font-weight:600; font-size:24px;
+    letter-spacing:-.015em; margin:46px 0 4px; text-wrap:balance;
+  }
+  .sub{
+    font-family:var(--mono); font-size:12px; color:var(--soft);
+    letter-spacing:.05em; margin:0 0 18px;
+  }
+  p{margin:0 0 16px; max-width:65ch}
+  a{color:var(--rec)}
+
+  .figures{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:1px; background:var(--rule); border:1px solid var(--rule);
+    margin:26px 0 8px;
+  }
+  .fig{background:var(--panel); padding:18px 16px}
+  .fig .n{
+    font-family:var(--display); font-weight:700; font-size:31px;
+    letter-spacing:-.02em; display:block; line-height:1.1;
+    font-variant-numeric:tabular-nums;
+  }
+  .fig .k{
+    font-family:var(--mono); font-size:11px; color:var(--soft);
+    letter-spacing:.05em; display:block; margin-top:6px; line-height:1.45;
+  }
+  .fig.bad .n{color:var(--rec)}
+  .fig.ok .n{color:var(--verified)}
+  .caption{font-family:var(--mono); font-size:11.5px; color:var(--soft); margin:0}
+
+  .catch{
+    background:var(--rec-wash); border-left:3px solid var(--rec);
+    padding:20px 22px; margin:24px 0;
+  }
+  .catch h3{
+    font-family:var(--display); font-weight:600; font-size:17px;
+    margin:0 0 10px; color:var(--rec);
+  }
+  .catch p:last-child{margin-bottom:0}
+
+  .loop{
+    list-style:none; padding:0; margin:22px 0;
+    display:grid; gap:1px; background:var(--rule);
+    border:1px solid var(--rule);
+  }
+  .loop li{
+    background:var(--panel); padding:15px 18px;
+    display:flex; gap:15px; align-items:baseline;
+  }
+  .loop .step{
+    font-family:var(--mono); font-size:11px; color:var(--verified);
+    letter-spacing:.08em; flex:none; padding-top:2px;
+  }
+  .loop .what{margin:0; font-size:16px}
+  .loop .what b{font-weight:600; font-family:var(--display)}
+  .loop .note{
+    display:block; font-family:var(--mono); font-size:11.5px;
+    color:var(--soft); margin-top:5px; line-height:1.5;
+  }
+
+  table{
+    width:100%; border-collapse:collapse; margin:20px 0;
+    font-size:15px;
+  }
+  .scroller{overflow-x:auto}
+  th,td{
+    text-align:left; padding:11px 12px 11px 0;
+    border-bottom:1px solid var(--rule); vertical-align:top;
+  }
+  th{
+    font-family:var(--mono); font-size:11px; letter-spacing:.07em;
+    text-transform:uppercase; color:var(--soft); font-weight:500;
+    border-bottom:1.5px solid var(--ink);
+  }
+  td.hours{
+    font-family:var(--mono); font-size:13.5px; white-space:nowrap;
+    font-variant-numeric:tabular-nums; color:var(--cost);
+  }
+  td.phase{font-family:var(--display); font-weight:600; white-space:nowrap}
+
+  .rights{
+    border:1px solid var(--rule); background:var(--panel);
+    padding:20px 22px; margin:22px 0;
+  }
+  .rights h3{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--cost); margin:0 0 12px;
+  }
+  .rights ul{margin:0; padding-left:19px}
+  .rights li{margin-bottom:9px}
+  .rights li:last-child{margin-bottom:0}
+
+  .open{
+    border-top:2px solid var(--ink); margin-top:52px; padding-top:24px;
+  }
+  .open ol{padding-left:20px; margin:14px 0 0}
+  .open li{margin-bottom:13px}
+
+  footer{
+    margin-top:46px; padding-top:18px; border-top:1px solid var(--rule);
+    font-family:var(--mono); font-size:11.5px; color:var(--soft);
+    line-height:1.7;
+  }
+  @media (max-width:520px){
+    body{font-size:16px}
+    .loop li{flex-direction:column; gap:6px}
+  }
+</style>
+
+<div class="sheet">
+
+<header>
+  <div class="eyebrow"><span class="rec-dot"></span>Proposed · sibling project to Bonga</div>
+  <h1>Sheng Speech Corpus</h1>
+  <p class="thesis">Millions of people in Nairobi speak Sheng every day. <strong>No speech
+  recognition system can transcribe it</strong>, because no labelled corpus of it
+  exists. Building one is a smaller job than it sounds — and Bonga is already
+  most of the instrument.</p>
+</header>
+
+<h2>What we measured</h2>
+<p class="sub">From Bonga's own test runs, not from literature</p>
+
+<div class="figures">
+  <div class="fig bad"><span class="n">93%</span><span class="k">word error — stock Whisper on read Swahili</span></div>
+  <div class="fig ok"><span class="n">37%</span><span class="k">after a Swahili fine-tune, read speech</span></div>
+  <div class="fig bad"><span class="n">100%</span><span class="k">that same fine-tune on spontaneous Sheng</span></div>
+</div>
+<p class="caption">Eight clips, references written before speaking. The middle
+number is the good one.</p>
+
+<p>The fine-tune fixed <em>read Kiswahili</em> and did nothing for the way people
+actually talk. Sentences like <span class="rec">“imejaa soko sana saii”</span> or
+<span class="rec">“anakuboostia biashara”</span> come back as invented words,
+because Sheng is nowhere in any training set the model has seen. Existing
+Swahili corpora are read speech, largely Tanzanian, and grammatically standard —
+three ways of being the wrong data.</p>
+
+<h2>Podcasts: the idea, and the catch</h2>
+<p class="sub">Right instinct — wrong bottleneck</p>
+
+<p>Kenyan podcasts are close to a perfect source of <em>audio</em>: spontaneous,
+code-switched, in register, in quantity, recorded on decent microphones. Hours
+of exactly the speech that breaks every model we have tried.</p>
+
+<div class="catch">
+  <h3>The bottleneck is labels, not audio</h3>
+  <p>Training needs pairs — audio <em>and</em> what was said. The usual shortcut is
+  pseudo-labelling: run a large model over the audio and correct its output.
+  That works for English because a large model is already good at English.</p>
+  <p>It fails here, and it fails circularly: the reason we want Sheng data is
+  that no model can transcribe Sheng, so no model can pre-label Sheng either.
+  Pointing large-v3 at a podcast yields the same invented words, in bulk.</p>
+</div>
+
+<p>So the real cost is human transcription. Budget honestly: <strong>five to ten
+hours of work per hour of audio</strong> for an unfamiliar register with heavy
+code-switching. That number is what the whole project plan has to be built
+around — and it is also the number every design decision below is trying to
+shrink.</p>
+
+<h2>Bonga is already the collection tool</h2>
+<p class="sub">The parts exist; one mode is missing</p>
+
+<p>Everything needed to turn a podcast into training pairs is built and tested,
+for a different reason:</p>
+
+<ul class="loop">
+  <li><span class="step">HAVE</span><p class="what"><b>Utterance segmentation</b>
+    <span class="note">The VAD cuts long audio at natural pauses, with pre-roll so
+    onsets survive and a cap below Whisper's 30-second window. A podcast episode
+    becomes a few hundred clips of the right length, unattended.</span></p></li>
+  <li><span class="step">HAVE</span><p class="what"><b>A first-draft transcript</b>
+    <span class="note">Wrong in the ways we have documented — but correcting wrong
+    text is several times faster than typing from silence, even when half of it
+    gets deleted.</span></p></li>
+  <li><span class="step">HAVE</span><p class="what"><b>Scoring against a reference</b>
+    <span class="note">WER and CER with the failure type named — segmentation
+    error versus not-heard-at-all. That tells us which corrections actually
+    moved the model.</span></p></li>
+  <li><span class="step">NEED</span><p class="what"><b>A correction view</b>
+    <span class="note">Play the clip, fix the line, press enter, next clip.
+    Keyboard-first. This is the whole product, and the only measure that matters
+    is seconds of work per minute of audio.</span></p></li>
+  <li><span class="step">NEED</span><p class="what"><b>Export to training format</b>
+    <span class="note">Half-written already — <code>make_dataset.py</code> emits the
+    audiofolder layout and reports whether there is enough to be worth a run.</span></p></li>
+</ul>
+
+<p>Which produces the thing that makes this project viable rather than endless:
+every correction is training data, and each round of training makes the next
+round's first draft less wrong. The corpus and the model improve together.</p>
+
+<h2>Phases</h2>
+<p class="sub">Hours are the honest estimate, not the hopeful one</p>
+
+<div class="scroller">
+<table>
+  <thead>
+    <tr><th>Phase</th><th>What it produces</th><th>Effort</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="phase">Seed</td>
+      <td>2–3 hours of hand-transcribed Sheng, mixed speakers. Enough to fine-tune
+          something that is no longer useless at the register.</td>
+      <td class="hours">15–30 h</td>
+    </tr>
+    <tr>
+      <td class="phase">Bootstrap</td>
+      <td>Train on the seed, then use that model to pre-label the next batch.
+          First draft stops being nonsense; correction speeds up.</td>
+      <td class="hours">4–8 h</td>
+    </tr>
+    <tr>
+      <td class="phase">Correction tool</td>
+      <td>The keyboard-first review mode. Pays for itself if it saves even
+          20% per clip across everything after it.</td>
+      <td class="hours">6–10 h</td>
+    </tr>
+    <tr>
+      <td class="phase">Scale</td>
+      <td>10–20 hours labelled, several speakers, several podcasts. The point
+          where a fine-tune stops being personal and starts being useful to
+          other people.</td>
+      <td class="hours">60–120 h</td>
+    </tr>
+    <tr>
+      <td class="phase">Release</td>
+      <td>Published dataset and model card. As far as we can tell, the first
+          open Sheng speech corpus.</td>
+      <td class="hours">8–12 h</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>Seed phase alone gets Bonga working for you. Everything past it is building
+something other people can use — a different and larger ambition, worth being
+deliberate about rather than drifting into.</p>
+
+<h2>Rights, before any audio is downloaded</h2>
+<p class="sub">Cheap to settle now, expensive to settle later</p>
+
+<div class="rights">
+  <h3>Where the ground is solid, and where it is not</h3>
+  <ul>
+    <li><strong>Podcast audio is copyrighted.</strong> Whether training on it is
+      fair use is genuinely unsettled and varies by jurisdiction. A corpus you
+      intend to publish cannot rest on that question.</li>
+    <li><strong>Creative Commons and public broadcasters</strong> are the clean
+      path — licensed for reuse, no permission needed, no ambiguity in the model
+      card.</li>
+    <li><strong>Ask the podcasters.</strong> The likeliest outcome is yes. Being
+      credited in the first open Sheng dataset is a good trade for audio they
+      have already released for free, and it takes one email.</li>
+    <li><strong>Speakers are not the same as rights-holders.</strong> People
+      recorded casually did not consent to being training data. For anything
+      beyond licensed or permissioned material, that consent has to be real.</li>
+  </ul>
+</div>
+
+<div class="open">
+  <h2 style="margin-top:0">Open questions</h2>
+  <p class="sub">To settle before phase one, not during it</p>
+  <ol>
+    <li><strong>How is Sheng spelled?</strong> It has no standard orthography.
+      Two transcribers will write the same word differently, and the model
+      learns the inconsistency as noise. A spelling convention has to be decided
+      and written down before the first hour is transcribed — this is the
+      decision most likely to quietly waste the seed phase.</li>
+    <li><strong>Where does Sheng end and Swahili begin?</strong> They sit on a
+      continuum. Does the corpus label the language per utterance, per word, or
+      not at all?</li>
+    <li><strong>How much does register actually matter?</strong> Worth testing
+      cheaply: fine-tune on two hours of spontaneous Kenyan Swahili with no
+      Sheng at all. If that alone closes most of the gap, the expensive part of
+      this project is unnecessary.</li>
+    <li><strong>Who else is doing this?</strong> Sunbird AI, Mozilla Common Voice
+      Kenya and several university groups work on African-language speech. Worth
+      an afternoon of searching before a hundred hours of transcribing.</li>
+  </ol>
+</div>
+
+<footer>
+  Split out of Bonga · real-time multilingual speech translation<br>
+  Figures measured on an Intel CPU, whisper-small int8, references written before
+  each clip was spoken.
+</footer>
+
+</div>

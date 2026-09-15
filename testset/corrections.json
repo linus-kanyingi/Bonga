@@ -1,0 +1,14 @@
+{
+  "free-01-000425.wav": {
+    "text": "Waa my morning was really slow leo imagine nimeenda meeting hiyo meeting hakuna kitu tumeambiwa ya maana nikakuja nimepika lakini saa hii nimechoka I want to go and sleep infact i think hii recording ni ya mwisho because i'm not really feeling well",
+    "lang": "sw",
+    "checked": true,
+    "scenario": "Describe your morning — how you got here, what the traffic was like."
+  },
+  "free-02-000503.wav": {
+    "text": "Basically hii hai ina transcribe audio from audio yenye we haujui to language yenye we unajua.",
+    "lang": "sw",
+    "checked": true,
+    "scenario": "Explain to a friend what Bonga does and why you are building it."
+  }
+}
