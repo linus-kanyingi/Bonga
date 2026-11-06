@@ -40,6 +40,7 @@ from bonga.config import (
     SAMPLE_RATE,
     get_language,
     is_known,
+    can_translate,
 )
 from bonga.lid import Span, default_identifier, summarize
 from bonga.mt.base import Translator, looks_degenerate
@@ -264,6 +265,25 @@ class BongaPipeline:
 
         # 5. translate only what is not already in the output language
         translate_started = time.perf_counter()
+        pieces = self._translate_spans(spans, target, notes)
+        translate_latency = time.perf_counter() - translate_started
+        output_text = " ".join(p.text for p in pieces if p.text).strip()
+
+        return PipelineResult(
+            transcript=transcript,
+            output_text=output_text,
+            output_lang=target,
+            pieces=pieces,
+            spans=spans,
+            audio_seconds=audio_seconds,
+            transcribe_latency=transcript.latency,
+            translate_latency=translate_latency,
+            total_latency=time.perf_counter() - started,
+            notes=notes,
+        )
+
+    def _translate_spans(self, spans, target: str, notes: List[str]):
+        """Turn language spans into output pieces, translating what needs it."""
         pieces: List[OutputPiece] = []
 
         for span in spans:
@@ -278,6 +298,17 @@ class BongaPipeline:
                 notes.append(
                     f"skipped a span detected as '{span.lang}', which Bonga "
                     f"has no mapping for."
+                )
+                pieces.append(OutputPiece(span.text, span.lang, False))
+                continue
+
+            if not can_translate(span.lang):
+                # Recognisable but with no translation model — Patwa is the
+                # case. Showing it as spoken is the honest outcome; the
+                # alternative is inventing a translation nobody can check.
+                notes.append(
+                    f"{get_language(span.lang).name} has no translation "
+                    f"model, so that part is shown as spoken."
                 )
                 pieces.append(OutputPiece(span.text, span.lang, False))
                 continue
@@ -305,21 +336,29 @@ class BongaPipeline:
                 )
                 pieces.append(OutputPiece(span.text, span.lang, False))
 
-        translate_latency = time.perf_counter() - translate_started
-        output_text = " ".join(p.text for p in pieces if p.text).strip()
+        return pieces
 
-        return PipelineResult(
-            transcript=transcript,
-            output_text=output_text,
-            output_lang=target,
-            pieces=pieces,
-            spans=spans,
-            audio_seconds=audio_seconds,
-            transcribe_latency=transcript.latency,
-            translate_latency=translate_latency,
-            total_latency=time.perf_counter() - started,
-            notes=notes,
-        )
+    def translate_text(self, text: str, output_lang: Optional[str] = None,
+                       default_lang: str = "en"):
+        """Translate already-written text, skipping recognition entirely.
+
+        This exists to measure the ceiling. Running it on a hand-written
+        reference gives the output a listener would see if recognition were
+        perfect — so comparing the real output against THIS separates the
+        damage done by mishearing from the damage the translator was always
+        going to do. Comparing against the reference itself conflates the
+        two and blames the whole thing on the ASR.
+        """
+        target = output_lang or self.config.output_lang
+        notes: List[str] = []
+        if not text.strip():
+            return "", notes
+        if target == ORIGINAL:
+            return text, notes
+
+        spans = self.lid.split(text, default=default_lang)
+        pieces = self._translate_spans(spans, target, notes)
+        return " ".join(p.text for p in pieces if p.text).strip(), notes
 
     def close(self) -> None:
         self.asr.close()

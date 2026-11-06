@@ -115,6 +115,15 @@ class NLLBTranslator(Translator):
 
         src = get_language(source_lang).nllb
         tgt = get_language(target_lang).nllb
+        for code, flores, role in ((source_lang, src, "source"),
+                                   (target_lang, tgt, "target")):
+            if flores is None:
+                raise ValueError(
+                    f"NLLB has no code for {get_language(code).name} "
+                    f"({code}), so it cannot be used as a {role} language. "
+                    f"Bonga can still recognise it; use output_lang="
+                    f"'original' to show it as spoken."
+                )
 
         sentences = split_sentences(text)
         if not sentences:

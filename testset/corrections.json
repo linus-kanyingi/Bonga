@@ -10,5 +10,53 @@
     "lang": "sw",
     "checked": true,
     "scenario": "Explain to a friend what Bonga does and why you are building it."
+  },
+  "free-01-224512.wav": {
+    "text": "My morning was amazing. I had a busy day. I had to do like three classes, I had a meeting, there was no traffic coz i was walking and aah it's good",
+    "lang": "sw",
+    "checked": true,
+    "scenario": "Describe your morning — how you got here, what the traffic was like."
+  },
+  "free-02-224545.wav": {
+    "text": "Bonga is an up to transcribe audio inaweza kuzungumza Kiswahili ama lugha yoyote.",
+    "lang": "sw",
+    "checked": true,
+    "scenario": "Explain to a friend what Bonga does and why you are building it."
+  },
+  "free-03-224632.wav": {
+    "text": "How much is this? Hii ya hamsini ndugu na I don't know Swahili. Ok, this is 50. No,I only have 20. No,just 20. Ok,you can take it.",
+    "lang": "sw",
+    "checked": true,
+    "scenario": "Haggle for something at a market. Play both sides if you like."
+  },
+  "free-04-224721.wav": {
+    "text": "Unoana vile umesimama hapa kanyaga wa kubwa kubwa hadi kwa ile post ya stima, utaona light hapo chini uende hiyo barabara utaona duka",
+    "lang": "sw",
+    "checked": true,
+    "scenario": "Give someone directions from where you are to the nearest shop."
+  },
+  "free-05-224806.wav": {
+    "text": "eeh umeona linda mwananchi karibu inataka kusambaratika",
+    "lang": "sw",
+    "checked": true,
+    "scenario": "Talk about a news story you read this week."
+  },
+  "free-06-224838.wav": {
+    "text": "So right now I'm trying to build this AI and it doesnt have data. Coz there's no like sheng corpus around the  internet for me to train it. So sijui nitafanya nini.",
+    "lang": "sw",
+    "checked": true,
+    "scenario": "Explain a work problem you are stuck on, the way you would to a colleague."
+  },
+  "free-07-224915.wav": {
+    "text": "So  I went to New York.I was alone, I had a blast, I had good time, I saw a lot, this place is beautiful it's just beautiful, And I want to go back again.",
+    "lang": "sw",
+    "checked": true,
+    "scenario": "Tell someone about a trip you took — where, who with, what happened."
+  },
+  "free-08-224949.wav": {
+    "text": "now you want me to complain? kwanza tuanze na ruto huyo msee mazee hapana ametufilisisha  mbaya tuingie sasa prices sasa inflation ndio hiyo, kila, bei kila kitu imepanda, sasa unashangaa kutaendaje na bei ya mafuta bado imepanda lakini kwa barabara bado traffic. unashangaa hawawatu wanatoa ya wapi pesa ya kununua gari umekaa Kwa traffic ndio hizo lights hazipandi kidogo kidogo ndio hiyo mvua, na uko kwa matatu na now you wonder, tutaomoka lini?",
+    "lang": "sw",
+    "checked": true,
+    "scenario": "Complain about something. Prices, traffic, weather, anything."
   }
 }

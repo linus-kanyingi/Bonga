@@ -24,8 +24,10 @@ What it sends back:
 from __future__ import annotations
 
 import asyncio
+import glob
 import json
 import os
+import re
 import threading
 from typing import Optional
 
@@ -53,6 +55,106 @@ from bonga.stream import StreamEvent, StreamingSession
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 INDEX = os.path.join(HERE, "static", "index.html")
+PROJECT = os.path.dirname(os.path.dirname(HERE))
+
+# Folders of recorded clips. The page can play one through the pipeline
+# instead of listening to a microphone, which is what makes the interface
+# demonstrable: the clips are the same ones every measurement in this
+# project is run on, so what the page shows is what the numbers describe,
+# and a demo of code-switched Spanish does not depend on the presenter
+# speaking Spanish.
+CLIP_FOLDERS = "testset*"
+
+
+def result_payload(result) -> dict:
+    """The shape the page expects for one finished turn.
+
+    Shared by the live session and the clip player on purpose: a demo that
+    travels down its own display path proves nothing about the thing being
+    demonstrated.
+    """
+    return {
+        "spoken": result.transcript.text,
+        "output": result.output_text,
+        "output_lang": result.output_lang,
+        "code_switched": result.is_code_switched,
+        "languages": [
+            {"code": code,
+             "name": LANGUAGES[code].name if code in LANGUAGES else code,
+             "chars": chars}
+            for code, chars in result.languages_heard
+        ],
+        "pieces": [
+            {"text": piece.text, "lang": piece.source_lang,
+             "translated": piece.translated}
+            for piece in result.pieces
+        ],
+        "timings": {
+            "audio": round(result.audio_seconds, 2),
+            "transcribe": round(result.transcribe_latency, 2),
+            "translate": round(result.translate_latency, 2),
+            "total": round(result.total_latency, 2),
+            "realtime": round(result.realtime_factor, 2),
+        },
+        "notes": result.notes,
+    }
+
+
+def clip_catalogue() -> list:
+    """Every recorded clip under the project's testset folders.
+
+    The reference language and register come along where a references.json
+    knows them, so the picker can say what a clip is rather than only what
+    it is called.
+    """
+    catalogue = []
+    for folder in sorted(glob.glob(os.path.join(PROJECT, CLIP_FOLDERS))):
+        if not os.path.isdir(folder):
+            continue
+        references = {}
+        ref_path = os.path.join(folder, "references.json")
+        if os.path.exists(ref_path):
+            try:
+                with open(ref_path, "r", encoding="utf-8") as fh:
+                    references = json.load(fh)
+            except Exception:
+                references = {}      # a corrupt file must not hide the clips
+        for path in sorted(glob.glob(os.path.join(folder, "*.wav"))):
+            name = os.path.basename(path)
+            entry = references.get(name)
+            if not isinstance(entry, dict):
+                entry = {}
+            catalogue.append({
+                "id": f"{os.path.basename(folder)}/{name}",
+                "folder": os.path.basename(folder),
+                "name": name,
+                "lang": entry.get("lang") or "",
+                "kind": entry.get("kind") or "",
+            })
+    return catalogue
+
+
+def clip_path(clip_id: str):
+    """A catalogue id back to a path on disk, or None.
+
+    The id arrives over a socket, so it is treated as untrusted input: only
+    a "<testset folder>/<name>.wav" pair that really exists under the
+    project folder resolves. An absolute path, a "..", or a backslash
+    resolves to None rather than to somewhere on the filesystem.
+    """
+    parts = (clip_id or "").replace("\\", "/").split("/")
+    if len(parts) != 2:
+        return None
+    folder, name = parts
+    if not re.fullmatch(r"testset[A-Za-z0-9_.-]*", folder):
+        return None
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+\.wav", name):
+        return None
+    root = os.path.abspath(PROJECT)
+    path = os.path.abspath(os.path.join(root, folder, name))
+    if os.path.commonpath([root, path]) != root:
+        return None
+    return path if os.path.isfile(path) else None
 
 
 class SessionManager:
@@ -85,6 +187,11 @@ class SessionManager:
             "patience": 1.6,
             "routing": True,
         }
+        # Clip playback keeps its own pipeline so pressing Play on five
+        # clips in a row loads the models once.
+        self.clip_pipeline: Optional[BongaPipeline] = None
+        self.clip_key = None
+        self.clip_thread: Optional[threading.Thread] = None
         self._lock = threading.Lock()
 
     # --- talking to the page ---------------------------------------------
@@ -131,16 +238,38 @@ class SessionManager:
             return self.settings["asr_model"]
         if self.settings.get("routing", True):
             entries = load_registry()
+            # A registry entry whose model IS the first-pass model is a
+            # measurement, not a specialist. Including it produced the
+            # label "small, then small per sentence".
             tuned = sorted({entries[c].model for c in self.settings["expect"]
-                            if c in entries})
+                            if c in entries and entries[c].model != "small"})
             if tuned:
                 return f"small, then {', '.join(tuned)} per sentence"
+            return "small — no tuned model for these languages"
         return model_for_session(self.settings["expect"], "small")
+
+    @property
+    def clip_running(self) -> bool:
+        return self.clip_thread is not None and self.clip_thread.is_alive()
 
     def start(self) -> None:
         with self._lock:
             if self.running:
                 return
+            if self.clip_running:
+                self.broadcast({"type": "warning",
+                                "text": "a clip is still playing"})
+                return
+
+            # Two Whisper models and two translators in memory at once is
+            # how a 16GB laptop runs out during a demo. The clip pipeline
+            # is rebuilt on the next Play.
+            if self.clip_pipeline is not None:
+                try:
+                    self.clip_pipeline.close()
+                except Exception:
+                    pass
+                self.clip_pipeline, self.clip_key = None, None
 
             settings = dict(self.settings)
             model = self.resolved_model()
@@ -214,6 +343,109 @@ class SessionManager:
         if self.session is not None:
             self.session.stop()
 
+    # --- playing a recorded clip ------------------------------------------
+
+    def _clip_pipeline_for(self, settings: dict):
+        """A pipeline for clip playback, reused while the settings hold.
+
+        Keyed on the settings that decide what gets loaded, so a settings
+        change drops the old pipeline instead of quietly demonstrating the
+        previous configuration.
+        """
+        key = (self.resolved_model(), settings["output_lang"],
+               tuple(settings["expect"]), settings["mt"],
+               int(settings["beam"]), (settings["hotwords"] or "").strip(),
+               bool(settings.get("routing", True)))
+        if self.clip_pipeline is not None and key == self.clip_key:
+            return self.clip_pipeline
+        if self.clip_pipeline is not None:
+            try:
+                self.clip_pipeline.close()
+            except Exception:
+                pass
+            self.clip_pipeline, self.clip_key = None, None
+
+        config = BongaConfig(
+            audio=AudioConfig(device=settings["device"]),
+            asr=ASRConfig(
+                model_size=self.resolved_model(),
+                beam_size=int(settings["beam"]),
+                hotwords=(settings["hotwords"] or "").strip() or None,
+            ),
+            mt=MTConfig(backend=settings["mt"]),
+            output_lang=settings["output_lang"],
+            expected_langs=tuple(settings["expect"]),
+            route_by_language=bool(settings.get("routing", True)),
+        )
+        pipeline = BongaPipeline(config=config)
+        pipeline.warmup(settings["output_lang"])
+        self.clip_pipeline, self.clip_key = pipeline, key
+        return pipeline
+
+    def play(self, clip_id: str) -> None:
+        """Run one recorded clip through the pipeline, as if just spoken.
+
+        Same pipeline, same events, same display as the microphone — only
+        the source of the samples differs. That is the point: it makes the
+        interface demonstrable on the exact audio the measurements use, and
+        testable on a machine with no microphone at all.
+        """
+        path = clip_path(clip_id)
+        if path is None:
+            self.broadcast({"type": "warning",
+                            "text": f"no such clip: {clip_id}"})
+            self.broadcast({"type": "clip_done", "clip": clip_id})
+            return
+
+        with self._lock:
+            if self.running:
+                self.broadcast({
+                    "type": "warning",
+                    "text": "stop listening first — one CPU decode at a time"})
+                self.broadcast({"type": "clip_done", "clip": clip_id})
+                return
+            if self.clip_running:
+                return
+            settings = dict(self.settings)
+
+            def run() -> None:
+                from bonga.audio.capture import load_audio
+
+                self.broadcast({"type": "status", "state": "loading",
+                                "text": f"loading {self.model_label()}"})
+                try:
+                    pipeline = self._clip_pipeline_for(settings)
+                    audio = load_audio(path)
+                except Exception as exc:
+                    self.broadcast({"type": "status", "state": "error",
+                                    "text": f"{type(exc).__name__}: {exc}"})
+                    self.broadcast({"type": "clip_done", "clip": clip_id})
+                    return
+
+                seconds = len(audio) / float(AudioConfig().sample_rate)
+                self.broadcast({"type": "status", "state": "working",
+                                "seconds": round(seconds, 1),
+                                "pieces": 1, "backlog": 0})
+
+                def heard(text, language=None):
+                    self.broadcast({"type": "transcript", "text": text,
+                                    "language": language or ""})
+
+                try:
+                    result = pipeline.process(
+                        audio, output_lang=settings["output_lang"],
+                        on_transcript=heard)
+                    self.broadcast({"type": "result",
+                                    **result_payload(result)})
+                except Exception as exc:
+                    self.broadcast({"type": "status", "state": "error",
+                                    "text": f"{type(exc).__name__}: {exc}"})
+                finally:
+                    self.broadcast({"type": "clip_done", "clip": clip_id})
+
+            self.clip_thread = threading.Thread(target=run, daemon=True)
+            self.clip_thread.start()
+
     # --- events from the listening session --------------------------------
 
     def _on_event(self, event: StreamEvent) -> None:
@@ -245,33 +477,8 @@ class SessionManager:
                             "language": event.meta.get("language", "")})
 
         elif event.kind == "result":
-            result = event.result
-            self.broadcast({
-                "type": "result",
-                "spoken": result.transcript.text,
-                "output": result.output_text,
-                "output_lang": result.output_lang,
-                "code_switched": result.is_code_switched,
-                "languages": [
-                    {"code": code,
-                     "name": LANGUAGES[code].name if code in LANGUAGES else code,
-                     "chars": chars}
-                    for code, chars in result.languages_heard
-                ],
-                "pieces": [
-                    {"text": piece.text, "lang": piece.source_lang,
-                     "translated": piece.translated}
-                    for piece in result.pieces
-                ],
-                "timings": {
-                    "audio": round(result.audio_seconds, 2),
-                    "transcribe": round(result.transcribe_latency, 2),
-                    "translate": round(result.translate_latency, 2),
-                    "total": round(result.total_latency, 2),
-                    "realtime": round(result.realtime_factor, 2),
-                },
-                "notes": result.notes,
-            })
+            self.broadcast({"type": "result",
+                            **result_payload(event.result)})
 
         elif event.kind == "backlog":
             self.broadcast({"type": "warning", "text": event.text})
@@ -283,8 +490,9 @@ class SessionManager:
 def create_app():
     if FASTAPI_ERROR is not None:
         raise RuntimeError(
-            "The web UI needs FastAPI.\n"
-            "  pip install fastapi uvicorn"
+            "The web UI needs FastAPI, and uvicorn needs a WebSocket "
+            "library:\n"
+            '  pip install fastapi "uvicorn[standard]"'
         ) from FASTAPI_ERROR
 
     app = FastAPI(title="Bonga")
@@ -315,6 +523,10 @@ def create_app():
             "settings": manager.settings,
             "model": manager.model_label(),
         })
+
+    @app.get("/api/clips")
+    def clips():
+        return JSONResponse({"clips": clip_catalogue()})
 
     @app.websocket("/ws")
     async def socket(websocket: WebSocket):
@@ -366,6 +578,9 @@ def create_app():
 
                 elif action == "stop":
                     manager.stop()
+
+                elif action == "play":
+                    manager.play(str(message.get("clip") or ""))
 
         except WebSocketDisconnect:
             pass

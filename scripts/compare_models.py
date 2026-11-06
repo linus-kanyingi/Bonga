@@ -39,6 +39,7 @@ from bonga.metrics import (  # noqa: E402
     verdict_for,
     word_error_rate,
 )
+from bonga.prompts import REGISTERS  # noqa: E402
 from bonga.registry import model_for  # noqa: E402
 
 DEFAULT_REFERENCES = os.path.join("recordings", "references.json")
@@ -104,6 +105,7 @@ def load_references(path: str) -> dict:
             out[key] = {
                 "text": str(value.get("text", "")),
                 "lang": value.get("lang") or None,
+                "kind": value.get("kind") or None,
             }
     return out
 
@@ -114,6 +116,108 @@ def reference_text(references: dict, key: str) -> str:
 
 def reference_lang(references: dict, key: str, fallback):
     return references.get(key, {}).get("lang") or fallback
+
+
+#: The three ways a clip can be produced, in the order they get harder.
+#: Two variables move between 'read' and 'free' at once — the speech stops
+#: being careful, AND it starts mixing languages — so a single read-vs-free
+#: gap cannot say which one is doing the damage. 'read-mixed' holds the
+#: register sets: code-switched, but still read off a prompt. It pins
+#: language-mixing down while carefulness is held constant, which is the
+#: only way to tell "the model can't handle spontaneous speech" from
+#: "the model can't handle two languages in one sentence".
+KINDS = ("read", "read-mixed", "free")
+
+KIND_LABELS = {
+    "read": "read, 1 lang",
+    "read-mixed": "read, mixed",
+    "free": "talking",
+}
+
+
+def reference_kind(references: dict, key: str) -> str:
+    """How the clip was produced. One of KINDS.
+
+    This is the comparison that decides whether a data-collection project
+    is worth starting. Read speech is careful and well-punctuated; free
+    speech is fast, hesitant and code-switched. If a model handles both
+    equally, register is not the problem and there is nothing to collect.
+    """
+    kind = references.get(key, {}).get("kind")
+    if kind in KINDS:
+        return kind
+    # Clips recorded before the tag existed: the name still says how they
+    # were made, and guessing wrong here would silently ruin the very
+    # comparison this function exists for.
+    name = os.path.basename(key)
+    if name.startswith("free-"):
+        return "free"
+    if any(name.startswith(f"{reg}-") for reg in REGISTERS):
+        return "read-mixed"
+    return "read"
+
+
+def save_run(path: str, all_results: dict, references: dict, sizes, args) -> None:
+    """Write every transcript, with the reference beside it.
+
+    Enough to recompute any score offline: per-clip WER by language, by
+    register, by prompt set, by clip length. None of that needs the models
+    again, and a question that costs nothing to ask actually gets asked.
+    """
+    payload = {
+        "when": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "models": list(sizes),
+        "source": args.source,
+        "beam": args.beam,
+        "fallback": bool(args.fallback),
+        "clips": {},
+    }
+    keys = sorted({k for rows in all_results.values() for k in rows})
+    for key in keys:
+        entry = {
+            "reference": reference_text(references, key),
+            "lang": reference_lang(references, key, args.source),
+            "kind": reference_kind(references, key),
+            "models": {},
+        }
+        for size in sizes:
+            row = all_results.get(size, {}).get(key)
+            if not row:
+                continue
+            entry["models"][size] = {
+                "text": row["text"],
+                "seconds": round(row.get("audio_seconds", 0.0), 2),
+                "latency": round(row.get("latency", 0.0), 2),
+            }
+        payload["clips"][key] = entry
+
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, ensure_ascii=False, indent=2)
+    print(f"\n  transcripts saved to {path}")
+
+    # ...and keep a copy that the next run cannot overwrite.
+    #
+    # Four languages were measured back to back, each run writing to
+    # last_run.json, and when they finished only the fourth existed. The
+    # summary numbers survived on screen but the per-clip transcripts —
+    # the thing needed to count how many Nepali clips came out in the
+    # wrong script, or to slice Swahili by clip length — were gone, and
+    # getting them back meant running every model again. A run is cheap
+    # to keep and expensive to repeat.
+    languages = sorted({(e.get("lang") or "??") for e in
+                        payload["clips"].values()})
+    label = "-".join(languages)[:20] or "unknown"
+    models = "_".join(os.path.basename(str(m)) for m in sizes)[:40]
+    safe = "".join(c if (c.isalnum() or c in "-_") else "_"
+                   for c in f"{label}-{models}")
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    archive = os.path.join(os.path.dirname(path) or ".", "runs",
+                           f"{stamp}-{safe}.json")
+    os.makedirs(os.path.dirname(archive), exist_ok=True)
+    with open(archive, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, ensure_ascii=False, indent=2)
+    print(f"  kept as {archive}")
 
 
 def init_references(clips, path: str) -> int:
@@ -202,6 +306,8 @@ def main() -> int:
                    help="references file (default recordings\\references.json)")
     p.add_argument("--init-references", action="store_true",
                    help="create the references template and exit")
+    p.add_argument("--save", default=os.path.join("testset", "last_run.json"),
+                   help="where to write every transcript (empty to skip)")
     p.add_argument("--only-referenced", action="store_true",
                    help="skip clips with no reference written. Clips without "
                         "one cannot be scored, and on a slow model they are "
@@ -307,6 +413,13 @@ def main() -> int:
         except Exception as exc:
             print(f"    FAILED: {type(exc).__name__}: {exc}")
 
+    # Keep the transcripts. Decoding 26 clips across two models costs
+    # minutes; every follow-up question about WHY a number moved otherwise
+    # costs those minutes again, which in practice means the question does
+    # not get asked and the number gets believed instead.
+    if all_results and args.save:
+        save_run(args.save, all_results, references, sizes, args)
+
     # --- side by side ---
     print()
     print("=" * 72)
@@ -380,6 +493,88 @@ def main() -> int:
         print("  the ratio above looks far worse than it does on real")
         print("  sentences. Compare short clips against short clips only.")
 
+    # --- read speech versus real speech ---------------------------------
+    # Split by language before comparing registers. Read and free clips are
+    # almost never the same mix of languages — you read prompts in two
+    # languages and then talk freely in one — so a single read-vs-spoken
+    # number compares "English and Swahili, read" against "Swahili, spoken"
+    # and reports the language difference as a register gap. Comparing only
+    # within one language is the whole point of the table.
+    kinds = {reference_kind(references, os.path.basename(c)) for c in clips}
+    if len(kinds) > 1 and measured:
+        print()
+        print("  REGISTER   (within one language — see note below)")
+        print("  " + "-" * 78)
+        print(f"  {'model':<22} {'lang':>5}" +
+              "".join(f" {KIND_LABELS[k]:>12}" for k in KINDS) +
+              f"  {'n':>9}")
+        print("  " + "-" * 78)
+
+        register_langs = sorted({
+            reference_lang(references, os.path.basename(c), args.source)
+            for c in clips
+        } - {None})
+        seen_kinds = {code: set() for code in register_langs}
+        # Keep the per-cell scores so the diagnosis below reasons about the
+        # measured numbers rather than restating a generic caution.
+        table = {}
+
+        for code in register_langs:
+            for size in sizes:
+                rows = all_results.get(size)
+                if not rows:
+                    continue
+                scores, counts = {}, {}
+                for kind in KINDS:
+                    keys = [k for k in rows
+                            if reference_kind(references, k) == kind
+                            and reference_lang(references, k,
+                                               args.source) == code
+                            and reference_text(references, k)]
+                    if keys:
+                        counts[kind] = len(keys)
+                        scores[kind] = sum(
+                            word_error_rate(reference_text(references, k),
+                                            rows[k]["text"]).wer
+                            for k in keys) / len(keys)
+
+                if not scores:
+                    continue
+                seen_kinds[code] |= set(scores)
+                table[(code, size)] = scores
+                label = size if len(size) <= 22 else "..." + size[-19:]
+                cells = "".join(
+                    f" {scores[k]:11.0%}" if k in scores else f" {'-':>12}"
+                    for k in KINDS)
+                n = "/".join(str(counts.get(k, 0)) for k in KINDS)
+                print(f"  {label:<22} {code:>5}{cells}  {n:>9}")
+
+        print()
+        print("  Two things change between 'read, 1 lang' and 'talking': the")
+        print("  speech stops being careful, and it starts mixing languages.")
+        print("  'read, mixed' holds carefulness constant and changes only the")
+        print("  language mixing, so the two effects can be told apart:")
+        print()
+        print("    mixed ~ 1 lang, talking much worse -> SPONTANEITY is the")
+        print("      problem. Record free speech; reading prompts will not help.")
+        print("    mixed much worse, talking similar  -> CODE-SWITCHING is the")
+        print("      problem. Mixed-language training data is the fix, and it")
+        print("      can be read from prompts, which is far cheaper to collect.")
+        print("    both worse -> both, and the gaps say how much each costs.")
+
+        for code in register_langs:
+            missing = [k for k in KINDS if k not in seen_kinds[code]]
+            if missing:
+                names = ", ".join(f"'{KIND_LABELS[k]}'" for k in missing)
+                print()
+                print(f"  '{code}' has no {names} clips, so that comparison")
+                print("  cannot be made. Until it exists, any claim about why")
+                print(f"  {code} degrades is a guess, not a measurement.")
+
+        print()
+        print("  Read a gap only where the counts are healthy. Eight clips")
+        print("  against ten is a direction, not a measurement.")
+
     # --- per-language breakdown ----------------------------------------
     # This is the check that matters after registering a specialised model.
     # A Swahili fine-tune buys Swahili accuracy by SPECIALISING, and what it
@@ -450,18 +645,103 @@ def main() -> int:
         langs = {reference_lang(references, os.path.basename(c), args.source)
                  for c in clips}
         langs.discard(None)
-        code = sorted(langs)[0] if len(langs) == 1 else "<lang>"
+        mixed_kinds = len({reference_kind(references, os.path.basename(c))
+                           for c in clips}) > 1
+
+        # A registry entry is per LANGUAGE. An average over two languages,
+        # or over both careful reading and real speech, describes neither —
+        # and a wrong number in the registry is worse than an empty field,
+        # because every later decision trusts it.
+        if len(langs) != 1 or mixed_kinds:
+            reasons = []
+            if len(langs) != 1:
+                reasons.append(f"{len(langs)} languages")
+            if mixed_kinds:
+                reasons.append("both read and spoken clips")
+            print()
+            print(f"  NOT offering a --register line: this run mixes "
+                  f"{' and '.join(reasons)},")
+            print(f"  so {best_wer:.0%} is an average that describes no single")
+            print("  language or register. Re-run over one language and one")
+            print("  kind of clip to get a number worth recording:")
+            print()
+            print("    python scripts\\compare_models.py --clips "
+                  "\"testset\\sw-*.wav\" --source sw")
+            print()
+            return 0
+
+        code = sorted(langs)[0]
+
+        # The registry answers "which recogniser should Bonga use for this
+        # language". Offering to overwrite a better entry with a worse one
+        # is how a measured improvement gets thrown away by a later run
+        # that was only ever meant to be a baseline — and the suggested
+        # command looks identical either way.
+        existing = {}
+        registry_path = os.path.join("models", "registry.json")
+        if os.path.exists(registry_path):
+            try:
+                with open(registry_path, "r", encoding="utf-8") as fh:
+                    existing = json.load(fh).get(code) or {}
+            except Exception:
+                existing = {}
+        held = existing.get("measured_wer")
+        held_model = existing.get("model")
+
+        # A note naming the clips, so the registry records WHAT was
+        # measured and not only the number.
+        label = os.path.basename(str(args.clips)).replace("*", "").strip("-_.")
+        note = f"{scored} clips, {label or args.clips}"
 
         print()
-        print(f"  Best here: {best_model} at {best_wer:.0%} WER. To record it:")
-        print()
-        print(f"    python scripts\\languages.py --register {code} "
-              f"{best_model} --wer {best_wer:.2f}")
-        print()
-        print("  Copy that line — do not type a number by hand. A registry")
-        print("  entry is only worth having if it came from a measurement,")
-        print("  and a plausible-looking guess in there is worse than an")
-        print("  empty field, because later decisions will trust it.")
+        # Same model, different number: the registry holds one WER per
+        # language, so this would replace a measurement on one test set
+        # with a measurement on another. That is how a 30% figure from 60
+        # read FLEURS sentences gets silently overwritten by 72% from 16
+        # code-switched market clips — both correct, about different
+        # things, and indistinguishable once stored.
+        if (held is not None and str(held_model) == str(best_model)
+                and abs(held - best_wer) > 0.02):
+            print(f"  Best here: {best_model} at {best_wer:.0%} WER on "
+                  f"these {scored} clips.")
+            print(f"  {code} is already registered to the SAME model at "
+                  f"{held:.0%}, measured")
+            print(f"  on different material{': ' + repr(existing.get('note')) if existing.get('note') else ''}.")
+            print()
+            print("  The registry keeps one number per language, so these")
+            print("  cannot both live there. Register whichever test set")
+            print("  represents the use case, and say which in the note:")
+            print()
+            print(f"    python scripts\\languages.py --register {code} "
+                  f"{best_model} --wer {best_wer:.2f} --note \"{note}\"")
+            print()
+            print("  Keeping the existing entry is also a decision, and")
+            print("  often the right one — a harder test set producing a")
+            print("  worse number is not news about the model.")
+        elif (held is not None and held < best_wer
+                and str(held_model) != str(best_model)):
+            print(f"  Best here: {best_model} at {best_wer:.0%} WER — but")
+            print(f"  {code} is already registered to {held_model}")
+            print(f"  at {held:.0%}, which is better. NOT offering a")
+            print("  --register line: it would replace a stronger model")
+            print("  with a weaker one, and nothing would warn you later.")
+            print()
+            print(f"  This run measured the baseline, not a replacement. To")
+            print(f"  compare them on the same clips, name both models:")
+            print(f"    --models \"{best_model},{held_model}\"")
+        else:
+            print(f"  Best here: {best_model} at {best_wer:.0%} WER. "
+                  f"To record it:")
+            print()
+            print(f"    python scripts\\languages.py --register {code} "
+                  f"{best_model} --wer {best_wer:.2f} --note \"{note}\"")
+            print()
+            print("  Copy that line — do not type a number by hand. A "
+                  "registry")
+            print("  entry is only worth having if it came from a "
+                  "measurement,")
+            print("  and a plausible-looking guess in there is worse than an")
+            print("  empty field, because later decisions will trust it.")
     print()
     return 0
 

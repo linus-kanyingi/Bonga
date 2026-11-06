@@ -20,6 +20,12 @@ class Segment:
     start: float
     end: float
     text: str
+    #: The decoder's own mean log-probability for this segment. Whisper
+    #: computes it on every decode and we used to throw it away. It is the
+    #: only signal available for "how well did this language fit the
+    #: audio", which is a different question from the language detector's
+    #: argmax and, measured, a better-answered one.
+    avg_logprob: Optional[float] = None
 
 
 @dataclass
@@ -42,6 +48,26 @@ class Transcript:
     @property
     def is_empty(self) -> bool:
         return not self.text.strip()
+
+    @property
+    def score(self) -> Optional[float]:
+        """Duration-weighted mean log-probability over the segments.
+
+        Weighted by duration because Whisper segments the same audio
+        differently depending on which language it decodes into, so an
+        unweighted mean would compare two different segmentations and
+        call the difference a language difference.
+        """
+        total_seconds, total = 0.0, 0.0
+        for segment in self.segments:
+            if segment.avg_logprob is None:
+                continue
+            span = max(segment.end - segment.start, 0.0)
+            total_seconds += span
+            total += segment.avg_logprob * span
+        if total_seconds <= 0:
+            return None
+        return total / total_seconds
 
 
 class ASREngine(ABC):

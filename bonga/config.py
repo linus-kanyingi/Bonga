@@ -30,8 +30,18 @@ class Language:
     name: str
     native_name: str
     whisper: str
-    nllb: str
+    #: FLORES-200 code, or None when NLLB has no code for this language.
+    #: Jamaican Patois is the case this exists for: it is in neither
+    #: Whisper's nor NLLB's inventory, so it can be recognised (badly,
+    #: through the English decoder) but not translated out of. Marking that
+    #: honestly in the table beats leaving the language out and pretending
+    #: the question does not arise.
+    nllb: Optional[str]
     rtl: bool = False
+
+    @property
+    def translatable(self) -> bool:
+        return self.nllb is not None
 
 
 LANGUAGES: Dict[str, Language] = {
@@ -56,6 +66,15 @@ LANGUAGES: Dict[str, Language] = {
     "bn": Language("bn", "Bengali", "বাংলা", "bn", "ben_Beng"),
     "ur": Language("ur", "Urdu", "اردو", "ur", "urd_Arab", rtl=True),
     "ta": Language("ta", "Tamil", "தமிழ்", "ta", "tam_Taml"),
+    "ne": Language("ne", "Nepali", "नेपाली", "ne", "npi_Deva"),
+
+    # --- Caribbean ---
+    # Patwa has no Whisper language and no FLORES-200 code. Published
+    # results put stock Whisper Large at 0.89 WER on Patois against ~0.05 on
+    # English (arXiv:2507.16834), so the English decoder is the documented
+    # starting point, not a good one. nllb=None keeps the pipeline from
+    # silently translating it as though a model existed.
+    "jam": Language("jam", "Jamaican Patois", "Patwa", "en", None),
     "id": Language("id", "Indonesian", "Bahasa Indonesia", "id", "ind_Latn"),
     "vi": Language("vi", "Vietnamese", "Tiếng Việt", "vi", "vie_Latn"),
     "th": Language("th", "Thai", "ไทย", "th", "tha_Thai"),
@@ -227,3 +246,15 @@ class BongaConfig:
             self.asr = ASRConfig()
         if self.mt is None:
             self.mt = MTConfig()
+
+
+def can_translate(code: str) -> bool:
+    """Whether Bonga has a translation model for this language.
+
+    Distinct from is_known(): a language can be recognisable and still have
+    no translation target. Callers that skip this check end up handing None
+    to the translator and failing deep inside it, with an error that names
+    a tokenizer rather than the real limitation.
+    """
+    entry = LANGUAGES.get(code)
+    return bool(entry and entry.nllb)

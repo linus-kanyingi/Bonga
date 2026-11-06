@@ -385,6 +385,50 @@ def test_lid():
     check("two words are NOT enough to overrule Whisper",
           lid.split("ok", default="sw")[0].lang == "sw")
 
+    # Regression: the rule that let clear English through was an absolute
+    # confidence of 0.75, and lingua normalises confidence across the
+    # candidate set. So the same sentence scored en=1.00 against Swahili
+    # alone and en=0.57 against all thirty languages — the threshold
+    # quietly stopped working as soon as the identifier was not narrowed,
+    # which is when clean English got labelled Swahili and sent through a
+    # Swahili translation. And on the narrow set "Mimi ni customer wa
+    # kawaida" sat at en=0.70: the right answer by five hundredths.
+    loanword = "Mimi ni customer wa kawaida"
+    check("one English loanword does not relabel a Swahili sentence",
+          lid.split(loanword, default="sw")[0].lang == "sw",
+          str(lid.split(loanword, default="sw")))
+    # This case used to assert that the whole sentence stayed Swahili,
+    # and that expectation did not survive contact with data. Scored
+    # against the Bangor Miami corpus's per-word labels, judging each
+    # sentence as a single language found 1.4% of real switches; scanning
+    # word by word finds 22.8%. The sentence below genuinely is mixed —
+    # "hundred shillings" is English — so splitting it is the better
+    # answer, and passing that span through untranslated is the point of
+    # having spans at all. What must still hold is the first span: the
+    # Swahili frame stays Swahili, and one loanword does not flip it.
+    mixed = lid.split("Nataka kununua airtime ya hundred shillings",
+                      default="sw")
+    check("a code-switched sentence is now split rather than flattened",
+          len(mixed) > 1, str(mixed))
+    check("...and its Swahili frame is still labelled Swahili",
+          mixed[0].lang == "sw", str(mixed))
+    check("one English loanword does not flip the frame to English",
+          lid.split(loanword, default="sw")[0].lang == "sw",
+          str(lid.split(loanword, default="sw")))
+    votes = lid._word_votes(lid._build(), loanword)
+    check("the word vote reads that sentence as mostly Swahili",
+          votes.get("sw", 0) > votes.get("en", 0), str(votes))
+
+    wide = LanguageIdentifier()
+    if wide.available:
+        check("clear English overrules Whisper with every language in play",
+              wide.split("Ruto is becoming so unpopular.",
+                         default="sw")[0].lang == "en",
+              "a fixed confidence threshold fails here: thirty candidates "
+              "divide the score between them")
+        check("the loanword sentence survives the wide set too",
+              wide.split(loanword, default="sw")[0].lang == "sw")
+
 
 def test_repetition_guard():
     """Regression: NLLB emitted "clean your bags" thirty times on noisy input."""
@@ -863,11 +907,55 @@ def test_model_routing():
           tuned2.calls == 1 and out2.text == "Bei ya hii ni shilingi ngapi",
           out2.text)
 
-    weak = engine("small", "mmm", "sw", 0.31)
-    spare = engine("sw-ct2", "x", "sw", 0.9)
-    RoutingASR(weak, {"sw": spare},
-               identifier=_StubLID([("sw", "mmm")])).transcribe(audio)
-    check("a weak guess does not buy a second decode", spare.calls == 0)
+    # This used to assert the opposite — that a weak guess must NOT buy a
+    # second decode. Measured over 29 Swahili clips, the ones held back by
+    # that rule scored 98% WER against 46% for the ones allowed through, and
+    # every clip in the bad group was there because of it. A model unsure
+    # what language it just heard is telling you it is out of its depth,
+    # which is the case for asking the specialist, not against it.
+    weak = engine("small", "Biyahinish lingingapi", "sw", 0.31)
+    spare = engine("sw-ct2", "Bei ya hii ni shilingi ngapi", "sw", 0.9)
+    weak_out = RoutingASR(
+        weak, {"sw": spare},
+        identifier=_StubLID([("sw", "Biyahinish lingingapi")]),
+    ).transcribe(audio)
+    check("a weak guess on Swahili-looking text DOES reach the specialist",
+          spare.calls == 1 and weak_out.text.startswith("Bei ya hii"),
+          weak_out.text)
+
+    # ...but only when the text does not already read as a language we have
+    # no specialist for. A quiet English sentence can come back at 30%
+    # confidence, and routing that to a Swahili model would wreck a turn the
+    # general model had right.
+    quiet = engine("small", "I am hungry and very tired today", "en", 0.30)
+    unused = engine("sw-ct2", "Sielewi", "sw", 0.9)
+    quiet_out = RoutingASR(
+        quiet, {"sw": unused}, expected=("sw", "en"),
+        identifier=_StubLID([("en", "I am hungry and very tired today")]),
+    ).transcribe(audio)
+    check("a weak guess on English text stays on the general model",
+          unused.calls == 0 and quiet_out.text.startswith("I am hungry"),
+          f"{unused.calls} / {quiet_out.text}")
+
+    # Routing now fires on the hardest audio in the session, which is where
+    # a specialist is likeliest to return nothing at all.
+    stuck = engine("small", "Biyahinish lingingapi", "sw", 0.28)
+    silent = engine("sw-ct2", "", "sw", 0.9)
+    stuck_out = RoutingASR(
+        stuck, {"sw": silent},
+        identifier=_StubLID([("sw", "Biyahinish lingingapi")]),
+    ).transcribe(audio)
+    check("an empty specialist result does not erase the transcript",
+          stuck_out.text.startswith("Biyahinish"), repr(stuck_out.text))
+
+    looped = engine("small", "Biyahinish lingingapi", "sw", 0.28)
+    looping = engine("sw-ct2", "ni mwazu " * 9, "sw", 0.9)
+    loop_out = RoutingASR(
+        looped, {"sw": looping},
+        identifier=_StubLID([("sw", "Biyahinish lingingapi")]),
+    ).transcribe(audio)
+    check("a looping specialist result does not erase the transcript",
+          loop_out.text.startswith("Biyahinish"), loop_out.text[:40])
 
     class Broken(ASREngine):
         name = "broken"
@@ -891,6 +979,47 @@ def test_model_routing():
     plain = engine("small", "hello", "en", 0.9)
     check("with no specialists, nothing is routed",
           RoutingASR(plain, {}).transcribe(audio).text == "hello")
+
+    # Regression: stock Whisper rendered Swahili as Portuguese —
+    # "O de mim e o que eu te vou ler naquele" — and since Portuguese has
+    # no specialist, that garbage was kept. A language nobody in the room
+    # speaks means the general model failed, not that it found Portuguese.
+    astray = engine("small", "O de mim e o que eu te vou ler", "pt", 0.58)
+    rescue = engine("sw-ct2", "Mayai yao wanakushika ulimi", "sw", 0.9)
+    out4 = RoutingASR(astray, {"sw": rescue},
+                      identifier=_StubLID([("pt", "O de mim e o que")]),
+                      expected=("sw", "en")).transcribe(audio)
+    check("an impossible language is handed to the specialist",
+          rescue.calls == 1 and out4.text.startswith("Mayai"), out4.text)
+
+    # Regression: a text verdict used to count however weak it was, and
+    # since a text verdict BLOCKS the low-confidence fallback, a dead heat
+    # could shut down the only mechanism able to catch the error. sw-01 was
+    # Swahili decoded as Portuguese; the identifier split the garbage 18
+    # characters English to 18 Swahili, max() broke the tie toward English,
+    # and the router concluded nothing needed doing.
+    tied = _StubLID([("en", "Habear e assuboir."), ("sw", "O mesmo card eleu.")])
+    muddle = engine("small", "Habear e assuboir. O mesmo card eleu.", "sw", 0.50)
+    saved = engine("sw-ct2", "Habari ya asubuhi, umeamkaje leo?", "sw", 0.9)
+    out_tie = RoutingASR(muddle, {"sw": saved}, identifier=tied,
+                         expected=("sw", "en")).transcribe(audio)
+    check("a tied text verdict does not block the fallback",
+          out_tie.text.startswith("Habari"), out_tie.text)
+
+    fine = engine("small", "We are also refining the funding model", "en", 0.93)
+    unused = engine("sw-ct2", "nonsense", "sw", 0.9)
+    RoutingASR(fine, {"sw": unused},
+               identifier=_StubLID([("en", "We are also refining")]),
+               expected=("sw", "en")).transcribe(audio)
+    check("an EXPECTED language without a specialist is kept as-is",
+          unused.calls == 0, str(unused.calls))
+
+    loose = engine("small", "alguma coisa", "pt", 0.8)
+    spare2 = engine("sw-ct2", "x", "sw", 0.9)
+    RoutingASR(loose, {"sw": spare2},
+               identifier=_StubLID([("pt", "alguma coisa")])).transcribe(audio)
+    check("without a declared language set, nothing is force-routed",
+          spare2.calls == 0)
 
 
 def test_wer():
@@ -932,6 +1061,49 @@ def test_wer():
           verdict_for(0.05) == "excellent" and verdict_for(0.9) == "unusable")
 
 
+def test_web_clip_player():
+    """The page can play a recorded clip. Check what it is allowed to play.
+
+    The clip id arrives from a browser over a socket, so it is untrusted
+    input that gets turned into a path on disk. These are the cases that
+    must not resolve.
+    """
+    from bonga.web.server import clip_catalogue, clip_path, result_payload
+
+    for hostile in ("../bonga/config.py", "testset/../bonga/config.py",
+                    "/etc/passwd", "C:\\Windows\\win.ini",
+                    "models/registry.json", "testset/x.wav/../../y",
+                    "testset", "", "testset/notes.txt"):
+        check(f"a clip id of {hostile!r} resolves to nothing",
+              clip_path(hostile) is None)
+
+    catalogue = clip_catalogue()
+    if catalogue:
+        first = catalogue[0]
+        check("a real clip id resolves to a file",
+              clip_path(first["id"]) is not None, first["id"])
+        check("every catalogue id resolves",
+              all(clip_path(c["id"]) for c in catalogue[:40]))
+        check("the catalogue says what a clip is",
+              set(first) >= {"id", "folder", "name", "lang", "kind"})
+
+    # The live session and the clip player must hand the page the same
+    # shape, or a demo on a clip would be exercising different display
+    # code from a demo on the microphone.
+    pipeline = BongaPipeline(
+        asr=FakeASR("necesito un medico", "es", 0.9),
+        translator=FakeMT(),
+        config=BongaConfig(output_lang="en"))
+    payload = result_payload(
+        pipeline.process(np.zeros(16_000, dtype=np.float32)))
+    check("the result payload carries everything the page reads",
+          set(payload) >= {"spoken", "output", "output_lang", "code_switched",
+                           "languages", "pieces", "timings", "notes"},
+          ", ".join(sorted(payload)))
+    check("the payload is JSON, not objects",
+          isinstance(__import__("json").dumps(payload), str))
+
+
 def main() -> int:
     print()
     print("=" * 60)
@@ -958,6 +1130,7 @@ def main() -> int:
     test_live_caption_path()
     test_partial_audio()
     test_model_routing()
+    test_web_clip_player()
     test_reference_resolution()
     test_wer()
 
