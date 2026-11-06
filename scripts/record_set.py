@@ -51,6 +51,34 @@ from bonga.prompts import (  # noqa: E402
 OUTDIR = "testset"
 
 
+def default_lang(set_name: str) -> str:
+    """Which language to label a prompt set's clips with.
+
+    A clean set is named after its language, so it names itself. A register
+    set is code-switched and gets the language it is mostly in. Guessing
+    "sw" for everything, as this used to, silently labelled Spanish clips
+    Swahili — and a wrong language label is worse than none, because the
+    benchmark then pins the decoder to the wrong language and reports the
+    result as a recognition failure.
+    """
+    if set_name in CLEAN:
+        return set_name
+    mostly = {"spanglish": "es", "hinglish": "hi",
+              "hinepali": "ne", "patwa": "jam"}
+    return mostly.get(set_name, "sw")
+
+
+def set_kind(name: str) -> str:
+    """Which measurement bucket a prompt set belongs in.
+
+    The register sets are read off a prompt like the clean sets, but they
+    code-switch. Filing them as plain 'read' would average code-switched
+    speech into the one-language number and quietly ruin it — the clean
+    read score is the baseline every other number is compared against.
+    """
+    return "read-mixed" if name in REGISTERS else "read"
+
+
 def load_json(path: str) -> dict:
     if not os.path.exists(path):
         return {}
@@ -106,7 +134,7 @@ def capture(cfg, label: str) -> "tuple":
 
 def run_prompts(args, cfg) -> int:
     prompts = prompt_set(args.set)
-    lang = args.lang or ("en" if args.set == "en" else "sw")
+    lang = args.lang or default_lang(args.set)
     ref_path = os.path.join(args.outdir, "references.json")
     references = load_json(ref_path)
 
@@ -137,7 +165,8 @@ def run_prompts(args, cfg) -> int:
                 continue
 
             save_wav(audio, os.path.join(args.outdir, name), SAMPLE_RATE)
-            references[name] = {"text": sentence, "lang": lang}
+            references[name] = {"text": sentence, "lang": lang,
+                                "kind": set_kind(args.set)}
             save_json(ref_path, references)
             recorded += 1
             print(f"  {level}\n")
@@ -204,6 +233,7 @@ def run_free(args, cfg) -> int:
                 "text": transcript.text,
                 "lang": args.lang or transcript.language,
                 "checked": False,
+                "kind": "free",
                 "scenario": scenario,
             }
             save_json(corrections_path, corrections)
@@ -254,7 +284,8 @@ def run_import(args) -> int:
         if not text:
             empty += 1
             continue
-        references[name] = {"text": text, "lang": entry.get("lang") or "sw"}
+        references[name] = {"text": text, "lang": entry.get("lang") or "sw",
+                            "kind": entry.get("kind", "free")}
         imported += 1
 
     save_json(ref_path, references)

@@ -105,7 +105,10 @@ class FasterWhisperASR(ASREngine):
         started = time.perf_counter()
         segments, info = self._run(audio, forced)
         collected = [
-            Segment(start=s.start, end=s.end, text=s.text.strip())
+            Segment(start=s.start, end=s.end, text=s.text.strip(),
+                    avg_logprob=(float(s.avg_logprob)
+                                 if getattr(s, "avg_logprob", None) is not None
+                                 else None))
             for s in segments                      # generator — consuming it does the work
         ]
         latency = time.perf_counter() - started

@@ -27,15 +27,32 @@ def main() -> int:
     p.add_argument("--host", default="127.0.0.1",
                    help="0.0.0.0 to reach it from other devices on your wifi")
     p.add_argument("--port", type=int, default=8000)
-    p.add_argument("--reload", action="store_true")
     args = p.parse_args()
 
     try:
         import uvicorn
     except ImportError:
         print("\n  The web UI needs FastAPI and uvicorn:")
-        print("    pip install fastapi uvicorn\n")
+        print("    pip install fastapi \"uvicorn[standard]\"\n")
         return 1
+
+    # uvicorn only serves WebSockets if `websockets` or `wsproto` is
+    # installed, and plain `pip install uvicorn` installs neither. The
+    # whole page runs over one socket, so without it the page loads, the
+    # socket answers 404, the browser says "disconnected" and the only
+    # clue is a warning buried in this terminal. Checked here so the
+    # failure says what is wrong and how to fix it.
+    try:
+        import websockets        # noqa: F401
+    except ImportError:
+        try:
+            import wsproto       # noqa: F401
+        except ImportError:
+            print("\n  uvicorn is installed but cannot serve WebSockets,")
+            print("  and the entire page runs over one. Install either:")
+            print("    pip install \"uvicorn[standard]\"")
+            print("    pip install websockets\n")
+            return 1
 
     from bonga.web.server import create_app
 
@@ -48,9 +65,12 @@ def main() -> int:
     if args.host == "0.0.0.0":
         print("  also reachable from other devices on this network")
     print("  models load when you press Start, not now")
+    print("  no microphone? the page can play a testset clip instead")
     print("  Ctrl+C to stop")
     print()
 
+    # No --reload: uvicorn's reloader needs an import string, not the app
+    # object, and re-importing would reload the models with it.
     uvicorn.run(create_app(), host=args.host, port=args.port,
                 log_level="warning")
     return 0

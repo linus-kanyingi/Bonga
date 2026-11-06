@@ -189,3 +189,56 @@ def word_error_rate(reference: str, hypothesis: str) -> WERResult:
         substitutions=subs, deletions=dels, insertions=ins,
         reference_words=len(ref),
     )
+
+
+def _char_ngrams(text: str, n: int) -> "Counter":
+    from collections import Counter
+    squeezed = "".join(normalize(text).split())
+    return Counter(squeezed[i:i + n] for i in range(len(squeezed) - n + 1))
+
+
+def chrf(reference: str, hypothesis: str, max_n: int = 6, beta: float = 2.0) -> float:
+    """Character n-gram F-score: 1.0 is identical, 0.0 shares nothing.
+
+    WER is the wrong yardstick for Bonga and it took us a while to see it.
+    WER asks "are the word boundaries in the same places", which for an
+    agglutinative language is close to a coin toss — "nishuke nitembee"
+    heard as "ni shuka ni tambae" scores 100% wrong while sharing almost
+    every sound. We measured a 72% WER against a 25% CER on the same
+    clips, which is that gap and nothing else.
+
+    What Bonga actually owes the listener is the MEANING, in the language
+    they chose. So the honest measurement runs the whole pipeline and
+    compares the English the listener reads against the English they would
+    have read from a perfect transcript. chrF does that comparison without
+    caring where the spaces fell, and beta=2 weights recall over precision
+    because a translation that drops half the sentence is worse than one
+    that adds a stray word.
+
+    This is not a substitute for reading the output. An automatic score
+    cannot tell you that "he is not coming" and "he is coming" differ by
+    one word and mean opposite things. Sort by it; judge by eye.
+    """
+    if not reference.strip() and not hypothesis.strip():
+        return 1.0
+    if not reference.strip() or not hypothesis.strip():
+        return 0.0
+
+    precisions, recalls = [], []
+    for n in range(1, max_n + 1):
+        ref_grams = _char_ngrams(reference, n)
+        hyp_grams = _char_ngrams(hypothesis, n)
+        if not ref_grams or not hyp_grams:
+            continue
+        overlap = sum((ref_grams & hyp_grams).values())
+        precisions.append(overlap / max(1, sum(hyp_grams.values())))
+        recalls.append(overlap / max(1, sum(ref_grams.values())))
+
+    if not precisions:
+        return 0.0
+    precision = sum(precisions) / len(precisions)
+    recall = sum(recalls) / len(recalls)
+    if precision + recall == 0:
+        return 0.0
+    beta_sq = beta * beta
+    return (1 + beta_sq) * precision * recall / (beta_sq * precision + recall)

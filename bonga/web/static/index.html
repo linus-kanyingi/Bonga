@@ -19,6 +19,11 @@
     }
   }
   *{box-sizing:border-box}
+  /* An author `display` beats the browser's rule for [hidden], so .live
+     and .orclip stayed on screen as empty strips however often the code
+     set hidden=true. This is the fix for a bug that looks like a layout
+     accident and is really a specificity one. */
+  [hidden]{display:none !important}
   html,body{height:100%}
   body{
     margin:0; background:var(--bg); color:var(--ink);
@@ -81,6 +86,17 @@
     margin:0; overflow-wrap:break-word;
   }
   .pendingtxt{opacity:.55; font-style:italic}
+  .tag{
+    display:inline-block; font-size:11px; font-weight:640;
+    letter-spacing:.06em; text-transform:uppercase; vertical-align:1px;
+    background:var(--accent-soft); color:var(--accent);
+    border-radius:5px; padding:1px 6px; margin-right:4px;
+  }
+  .tag.kept{background:var(--warn-soft); color:var(--warn)}
+  .orclip{display:flex; gap:8px; align-items:center;
+          font-size:13px; color:var(--muted)}
+  .orclip select{max-width:240px}
+  .empty p + p{margin-top:12px}
   .divider{border:0; border-top:1px dashed var(--line); margin:26px 0}
 
   .note{
@@ -129,8 +145,17 @@
 
   @media (max-width:560px){
     header{gap:10px; padding:12px 14px}
-    main{padding:18px 14px 150px}
+    main{padding:18px 14px 210px}
     .flow-out{font-size:19px}
+    /* One row of controls does not fit a phone: let it wrap, give the
+       clip picker the width it needs, and put the timing line on its
+       own line underneath instead of off the edge of the screen. */
+    footer{flex-wrap:wrap; gap:8px; padding:12px 14px}
+    footer button{white-space:nowrap}
+    footer .hint{flex-basis:100%; text-align:center; order:3}
+    .orclip{flex:1 1 auto; min-width:0}
+    .orclip select{flex:1 1 auto; min-width:0; max-width:none}
+    .live{bottom:128px}
   }
 </style>
 </head>
@@ -151,6 +176,10 @@
       <p>Speak in any mix of languages. Whatever you say arrives in the one
          language you picked above. Pause when you finish a thought — that
          pause is how Bonga knows a turn is over.</p>
+      <p>No microphone, or showing off a language you do not speak? Pick a
+         recorded clip at the bottom instead. It goes through the same
+         pipeline as the microphone — these are the clips every number in
+         this project was measured on.</p>
     </div>
 
     <div id="flow" hidden>
@@ -158,6 +187,10 @@
       <section class="spoken-block" id="spokenBlock">
         <h4>As spoken</h4>
         <p class="flow-spoken" id="spokenFlow"></p>
+      </section>
+      <section class="spoken-block" id="heardBlock" hidden>
+        <h4>Languages in the last turn</h4>
+        <p class="flow-spoken" id="heardFlow"></p>
       </section>
     </div>
 
@@ -171,6 +204,10 @@
 
 <footer>
   <button class="primary" id="toggle">Start listening</button>
+  <span class="orclip" id="orclip">or
+    <select id="clip" title="Run a recorded clip through the pipeline"></select>
+    <button id="playClip">Play it</button>
+  </span>
   <span class="hint" id="hint"></span>
 </footer>
 
@@ -191,8 +228,10 @@
   <div class="row">
     <label for="model">Recogniser</label>
     <input type="text" id="model" readonly>
-    <p class="why">Chosen from the languages above. The weakest language
-       decides, because only one model runs per turn.</p>
+    <p class="why">With per-sentence routing on — it is, below — this is
+       the model that listens first and decides the language. With routing
+       off, one model runs per whole turn and the weakest language above
+       decides which.</p>
   </div>
 
   <div class="row">
@@ -274,7 +313,8 @@
 
 <script>
 const $ = id => document.getElementById(id);
-let socket = null, running = false, settings = {}, rtl = new Set();
+let socket = null, running = false, clipBusy = false, settings = {},
+    rtl = new Set();
 let spokenText = "", outText = "";
 
 function setStatus(state, text){
@@ -310,7 +350,8 @@ function handle(msg){
     }
     else if (msg.state === "loading") setStatus("working", msg.text);
     else if (msg.state === "error"){
-      setStatus("error", msg.text); running = false; hideLive();
+      setStatus("error", msg.text); running = false; clipBusy = false;
+      hideLive();
     }
     paint();
   }
@@ -318,6 +359,12 @@ function handle(msg){
   else if (msg.type === "transcript") beginTurn(msg);
   else if (msg.type === "result") completeTurn(msg);
   else if (msg.type === "warning") addNote(msg.text);
+  else if (msg.type === "clip_done"){
+    clipBusy = false;
+    hideLive();
+    if (!$("dot").className.includes("error")) setStatus("", "clip finished");
+    paint();
+  }
   else if (msg.type === "stopped"){
     running = false;
     hideLive();
@@ -390,12 +437,49 @@ function completeTurn(msg){
   if (rtl.has(msg.output_lang)) $("outFlow").setAttribute("dir", "rtl");
   else $("outFlow").removeAttribute("dir");
 
+  renderHeard(msg);
+
   const t = msg.timings;
   $("hint").textContent = `${t.audio}s spoken · ${t.total}s to translate`
     + (msg.code_switched ? " · code-switched" : "");
 
   (msg.notes || []).forEach(addNote);
   scrollDown();
+}
+
+// A code-switched turn is the project's central claim, and until now the
+// server sent the per-span languages and the page threw them away. On a
+// mixed turn this shows where one language stopped and the next began, and
+// which spans were translated rather than passed through unchanged.
+function renderHeard(msg){
+  const block = $("heardBlock"), flow = $("heardFlow");
+  const langs = msg.languages || [], pieces = msg.pieces || [];
+  // Either source alone is enough: the languages come from the spans, the
+  // spans from the identifier, and a turn split into pieces without spans
+  // would otherwise hide the very thing worth showing.
+  if (!langs.length && pieces.length < 2){ block.hidden = true; return; }
+  block.hidden = false;
+  flow.textContent = "";
+
+  if (pieces.length > 1){
+    pieces.forEach(piece => {
+      const tag = document.createElement("span");
+      tag.className = piece.translated ? "tag" : "tag kept";
+      tag.textContent = piece.translated ? piece.lang
+                                         : piece.lang + " kept";
+      flow.appendChild(tag);
+      flow.appendChild(document.createTextNode(piece.text + "   "));
+    });
+    return;
+  }
+
+  langs.forEach(lang => {
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = lang.name;
+    flow.appendChild(tag);
+    flow.appendChild(document.createTextNode(`${lang.chars} characters   `));
+  });
 }
 
 function addNote(text){
@@ -426,6 +510,12 @@ function newSection(){
 function paint(){
   $("toggle").textContent = running ? "Stop" : "Start listening";
   $("toggle").className = running ? "stop" : "primary";
+  // One CPU decode at a time, so the two sources are mutually exclusive
+  // in the interface as well as in the server.
+  $("toggle").disabled = clipBusy;
+  $("clip").disabled = running || clipBusy;
+  $("playClip").disabled = running || clipBusy;
+  $("playClip").textContent = clipBusy ? "Playing…" : "Play it";
 }
 
 function applySettings(){
@@ -482,6 +572,29 @@ async function boot(){
     expect.appendChild(new Option(label, l.code));
   });
 
+  try {
+    const found = await (await fetch("/api/clips")).json();
+    const groups = new Map();
+    (found.clips || []).forEach(clip => {
+      if (!groups.has(clip.folder)) groups.set(clip.folder, []);
+      groups.get(clip.folder).push(clip);
+    });
+    const picker = $("clip");
+    [...groups.keys()].sort().forEach(folder => {
+      const group = document.createElement("optgroup");
+      group.label = `${folder} — ${groups.get(folder).length} clips`;
+      groups.get(folder).forEach(clip => {
+        const detail = [clip.lang, clip.kind].filter(Boolean).join(" ");
+        group.appendChild(new Option(
+          detail ? `${clip.name} — ${detail}` : clip.name, clip.id));
+      });
+      picker.appendChild(group);
+    });
+    if (!picker.options.length) $("orclip").hidden = true;
+  } catch (err) {
+    $("orclip").hidden = true;      // no catalogue, no picker
+  }
+
   connect();
 
   $("toggle").onclick = () => {
@@ -493,6 +606,16 @@ async function boot(){
       setTimeout(() => send("start"), 120);
     }
   };
+  $("playClip").onclick = () => {
+    if (running || clipBusy) return;
+    pushSettings();
+    newSection();
+    $("hint").textContent = "";
+    clipBusy = true;
+    paint();
+    setTimeout(() => send("play", {clip: $("clip").value}), 120);
+  };
+
   $("outputLang").onchange = pushSettings;
   ["expect","batch","patience","silence","sensitivity","beam","hotwords",
    "partials","routing","mt"].forEach(id => { $(id).onchange = pushSettings; });

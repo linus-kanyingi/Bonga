@@ -55,6 +55,55 @@ CLEAN: Dict[str, List[str]] = {
         "Sorry, I did not hear what you said.",
         "Please write your name down here.",
     ],
+    "es": [
+        # Short, phonetically plain sentences. These are for a reader who
+        # knows how Spanish is pronounced but does not speak it fluently —
+        # a long clause read haltingly measures hesitation, not Spanish.
+        "Buenos días, ¿cómo estás hoy?",
+        "¿Me puedes ayudar, por favor?",
+        "¿Cuánto cuesta esto?",
+        "No entiendo, repite más despacio.",
+        "La comida estaba muy rica, gracias.",
+        "¿Dónde está la estación de autobuses?",
+        "Voy a llegar a las diez de la mañana.",
+        "Tengo hambre y estoy muy cansado.",
+        "Mi coche se dañó en el camino.",
+        "¿Podemos vernos mañana por la tarde?",
+        "Lo siento, no escuché lo que dijiste.",
+        "Escribe tu nombre aquí, por favor.",
+    ],
+    # NOTE FOR ADITYA: these were written to be short and ordinary rather
+    # than literary. Please rewrite anything that is not something you would
+    # actually say — a prompt that has to be performed measures performance,
+    # not recognition.
+    "hi": [
+        "नमस्ते, आप कैसे हैं?",
+        "कृपया मेरी मदद कीजिए।",
+        "यह कितने का है?",
+        "मुझे समझ नहीं आया, धीरे बोलिए।",
+        "खाना बहुत अच्छा था, धन्यवाद।",
+        "बस स्टैंड किधर है?",
+        "मैं सुबह दस बजे पहुँचूँगा।",
+        "मुझे भूख लगी है और मैं थक गया हूँ।",
+        "मेरी गाड़ी रास्ते में खराब हो गई।",
+        "क्या हम कल शाम को मिल सकते हैं?",
+        "माफ़ कीजिए, मैंने सुना नहीं।",
+        "अपना नाम यहाँ लिख दीजिए।",
+    ],
+    "ne": [
+        "नमस्ते, तपाईंलाई कस्तो छ?",
+        "कृपया मलाई सहयोग गर्नुहोस्।",
+        "यो कति पर्छ?",
+        "मैले बुझिनँ, बिस्तारै भन्नुहोस्।",
+        "खाना धेरै मीठो थियो, धन्यवाद।",
+        "बस स्टप कता छ?",
+        "म बिहान दस बजे आउँछु।",
+        "मलाई भोक लाग्यो र म थाकें।",
+        "मेरो गाडी बाटोमा बिग्रियो।",
+        "भोलि बेलुका भेट्न सकिन्छ?",
+        "माफ गर्नुहोस्, मैले सुनिनँ।",
+        "तपाईंको नाम यहाँ लेख्नुहोस्।",
+    ],
 }
 
 
@@ -123,6 +172,58 @@ REGISTERS: Dict[str, Dict[str, object]] = {
             "Hii topic itakuja kwa exam, so msiipitishe haraka.",
             "Group discussion iwe ya watu watano, si zaidi ya hapo.",
             "Nimeweka hizo slides kwa portal, mnaweza download saa hii.",
+        ],
+    },
+    "spanglish": {
+        "about": "Spanish-English code-switching — the first non-Swahili pair",
+        "prompts": [
+            "Oye, ¿me pasas el charger? Mine is not working.",
+            "Tengo una meeting a las tres, so I cannot come.",
+            "This place es muy caro, vamos a otro lado.",
+            "¿Puedes send me el link? Lo necesito ahora.",
+            "El traffic estaba terrible, that is why I am late.",
+            "Vamos a split la cuenta, ¿te parece bien?",
+            "Mi laptop está muy slow desde el update.",
+            "¿Cuánto es? Doscientos is too much, baja un poco.",
+        ],
+    },
+    "hinglish": {
+        "about": "Hindi-English code-switching — the pattern across South Asia",
+        "prompts": [
+            "मुझे तीन बजे एक meeting है, so मैं नहीं आ सकता।",
+            "यह जगह बहुत expensive है, चलो कहीं और चलते हैं।",
+            "क्या तुम मुझे वो link send कर सकते हो?",
+            "Traffic बहुत बुरा था, that is why मुझे देर हो गई।",
+            "मेरा laptop update के बाद बहुत slow हो गया है।",
+            "कितने का है? दो सौ is too much, थोड़ा कम करो।",
+            "मैंने report भेज दी है, please check कर लेना।",
+            "Weekend पर क्या plan है? कहीं बाहर चलें?",
+        ],
+    },
+    "hinepali": {
+        "about": "Hindi-Nepali — two close languages in one script, the hardest split",
+        "prompts": [
+            "म काठमाडौँ जाँदैछु, आप भी चलिए।",
+            "यो कति पर्छ? मुझे दो चाहिए।",
+            "भोलि भेटौं, ठीक है ना?",
+            "मलाई भोक लाग्यो, कुछ खाने को मिलेगा?",
+            "तपाईंको नाम के हो? मेरा नाम राहुल है।",
+            "बाटो कता छ? मुझे रास्ता नहीं पता।",
+            "धेरै राम्रो छ, बहुत अच्छा लगा।",
+            "म बिहान आउँछु, आप कब आएँगे?",
+        ],
+    },
+    "patwa": {
+        "about": "Jamaican Patois with English — recognition only, no translation model",
+        "prompts": [
+            "Mi deh pon di road, I will reach soon.",
+            "Weh yuh deh? Mi a wait right here.",
+            "Dat too dear, gi mi a betta price nuh.",
+            "Mi nuh understand, chat slow likkle.",
+            "Di food did nice, thank yuh.",
+            "Mi soon come, just hold on a minute.",
+            "A weh di bus stop deh? Mi lost.",
+            "Mi tired bad, mi a go home now.",
         ],
     },
     "news": {

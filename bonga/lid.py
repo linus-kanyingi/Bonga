@@ -159,21 +159,64 @@ class LanguageIdentifier:
         if len(spans) == 1:
             only = spans[0]
             if default and only.lang != default:
-                if self._confident(detector, only.text):
+                if self._overrules(detector, only.text, only.lang, default):
                     return [only]
             return [Span(default or only.lang, only.text)]
 
         return self._merge_short(spans, min_span_chars)
 
-    #: Below this many characters, text identification is a coin flip and
-    #: Whisper's audio evidence is worth more.
+    #: Below this many characters, whole-string identification is close to
+    #: a coin flip and Whisper's audio evidence is worth more.
     MIN_CONFIDENT_CHARS = 20
-    #: lingua's own confidence, 0..1. It reports a value for every
-    #: candidate; we only overrule Whisper when the winner is clear.
-    MIN_CONFIDENCE = 0.75
+    #: How far ahead of the RUNNER-UP the winner has to be.
+    #:
+    #: This used to be an absolute 0.75 and that was a mistake: lingua
+    #: normalises its confidence values across the candidate set, so the
+    #: same sentence scores differently depending on how many languages
+    #: are in play. "Ruto is becoming so unpopular." reaches en=1.00
+    #: against Swahili alone and only en=0.57 against all thirty — so a
+    #: fixed threshold silently stopped overruling Whisper as soon as the
+    #: identifier was not narrowed, which is exactly when clean English
+    #: was being labelled Swahili and sent through a Swahili translation.
+    #: A ratio against the runner-up does not move with the set size.
+    MIN_CONFIDENCE_RATIO = 2.0
+    #: ...with a floor, so winning 0.30 to 0.10 on thin evidence is not
+    #: enough on its own.
+    MIN_CONFIDENCE = 0.30
+    #: How many identifiable words a unanimous vote needs before it counts
+    #: as evidence in its own right.
+    MIN_UNANIMOUS_WORDS = 3
+    #: Above this many characters, a sentence is scanned word by word for
+    #: a switch inside it; at or below, it is judged as a single language.
+    #:
+    #: This was a hardcoded 120 and it made intra-sentential switching
+    #: undetectable, because conversational turns are 25-35 characters.
+    #: Scored against the Bangor Miami corpus's own per-word labels, the
+    #: detector found 1.4% of 2,879 real switches and scored 0.1% BELOW
+    #: the baseline of labelling every word with the matrix language.
+    #: It is a constant so the trade it controls — missed switches against
+    #: false ones — can be measured with scripts\score_spans.py instead of
+    #: argued about. Measured on 2,879 mixed and 3,000 monolingual Miami
+    #: utterances:
+    #:
+    #:     threshold   embedded words   switches found   monolingual kept
+    #:           120             9.1%             1.4%            100.0%
+    #:            60            26.0%            10.4%             99.8%
+    #:            30            41.4%            21.9%             99.5%
+    #:             0            43.1%            22.8%             99.5%
+    #:
+    #: Zero means every sentence is scanned word by word. It buys 16x the
+    #: switch recall for 0.5% more false splits, so it is the default. Note
+    #: what it does NOT buy: 22.8% recall is still poor, and the remaining
+    #: ceiling is the word-level scan itself, not this threshold.
+    WORD_SCAN_OVER_CHARS = 0
+
+    #: Words long enough to be worth identifying on their own. Two-letter
+    #: function words ("ni", "wa", "is") carry almost no signal.
+    _WORD = re.compile(r"[^\W\d_]{3,}", re.UNICODE)
 
     def _confident(self, detector, text: str) -> bool:
-        """Is the text identifier sure enough to overrule Whisper?"""
+        """Is the whole-string identifier clear enough to be worth using?"""
         if len(text.strip()) < self.MIN_CONFIDENT_CHARS:
             return False
         try:
@@ -182,8 +225,61 @@ class LanguageIdentifier:
             return False
         if not values:
             return False
-        top = values[0]
-        return float(getattr(top, "value", 0.0)) >= self.MIN_CONFIDENCE
+        top = float(getattr(values[0], "value", 0.0))
+        if top < self.MIN_CONFIDENCE:
+            return False
+        runner_up = (float(getattr(values[1], "value", 0.0))
+                     if len(values) > 1 else 0.0)
+        if runner_up <= 0.0:
+            return True
+        return top / runner_up >= self.MIN_CONFIDENCE_RATIO
+
+    def _word_votes(self, detector, text: str) -> dict:
+        """What language does each individual word point to?
+
+        A loanword is one word; a language switch is most of the words.
+        "Mimi ni customer wa kawaida" is Swahili with one English noun in
+        it, and the whole-string detector put English at 0.70 against the
+        old 0.75 threshold — the right answer by five hundredths. Counting
+        words makes it two Swahili to one English, which is not close.
+        """
+        votes: dict = {}
+        for word in self._WORD.findall(text):
+            try:
+                result = detector.detect_language_of(word)
+            except Exception:
+                continue
+            if result is None:
+                continue
+            code = self._iso_to_code.get(result.iso_code_639_1.name.lower())
+            if code:
+                votes[code] = votes.get(code, 0) + 1
+        return votes
+
+    def _overrules(self, detector, text: str, proposed: str,
+                   default: Optional[str]) -> bool:
+        """May the text identifier overrule the language Whisper heard?
+
+        Whisper heard the audio and is usually right about which language
+        it was; what it cannot do is represent a switch. So the text
+        identifier only wins when it is clear AND the individual words
+        agree with it. Both halves earn their keep: the margin alone lets
+        one English loanword relabel a Swahili sentence, and the word vote
+        alone calls "Nataka kununua airtime ya hundred shillings" English
+        three words to two.
+        """
+        if not default or proposed == default:
+            return True
+        votes = self._word_votes(detector, text)
+        mine, theirs = votes.get(proposed, 0), votes.get(default, 0)
+        if mine <= theirs:
+            return False
+        # A unanimous vote over several words is evidence in its own
+        # right, so a short but unmistakable utterance ("Thank you so
+        # much.") is not held back by the length gate above.
+        if theirs == 0 and mine >= self.MIN_UNANIMOUS_WORDS:
+            return True
+        return self._confident(detector, text)
 
     def _sentence_spans(self, detector, text: str,
                         default: Optional[str]) -> List[Span]:
@@ -208,7 +304,7 @@ class LanguageIdentifier:
                 continue
 
             # Long enough to hold a switch inside it — scan within.
-            if len(piece) > 120:
+            if len(piece) > self.WORD_SCAN_OVER_CHARS:
                 spans.extend(self._word_spans(detector, piece, default))
                 continue
 
@@ -220,6 +316,13 @@ class LanguageIdentifier:
                         result.iso_code_639_1.name.lower())
             except Exception:
                 code = None
+
+            # Same rule inside a multi-sentence utterance: a sentence
+            # has to look like a switch by its words, not by one borrowed
+            # noun, before it is labelled away from what Whisper heard.
+            if code and default and code != default:
+                if not self._overrules(detector, piece, code, default):
+                    code = default
 
             spans.append(Span(code or default or "en", piece))
 
