@@ -1,0 +1,861 @@
+{
+  "when": "2026-09-16 00:55:16",
+  "output_lang": "en",
+  "rows": [
+    {
+      "clip": "en-01.wav",
+      "kind": "read",
+      "ref_lang": "en",
+      "detected": "en",
+      "detected_p": 0.567,
+      "backend": "faster-whisper:small",
+      "span_langs": [
+        "en"
+      ],
+      "misdetected": false,
+      "notes": [
+        "weak language detection (en @ 57%); short or noisy audio does this."
+      ],
+      "said": "Good morning, how did you sleep last night?",
+      "heard": "How did you sleep last night?",
+      "output": "How did you sleep last night?",
+      "ceiling": "Good morning, how did you sleep last night?",
+      "chrf": 0.699,
+      "transcript_wer": 0.25,
+      "seconds": 4.39
+    },
+    {
+      "clip": "en-02.wav",
+      "kind": "read",
+      "ref_lang": "en",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": true,
+      "notes": [],
+      "said": "Could you help me find the bus station?",
+      "heard": "Kundi huye hivyo kwa ndema bastion.",
+      "output": "The flock is similar to the black bastion.",
+      "ceiling": "Could you help me find the bus station?",
+      "chrf": 0.205,
+      "transcript_wer": 1.0,
+      "seconds": 16.83
+    },
+    {
+      "clip": "en-03.wav",
+      "kind": "read",
+      "ref_lang": "en",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": true,
+      "notes": [],
+      "said": "How much does this cost in shillings?",
+      "heard": "Hau mwacha na zip coast nklunzi.",
+      "output": "You don't leave with zip coast clutch.",
+      "ceiling": "How much does this cost in shillings?",
+      "chrf": 0.133,
+      "transcript_wer": 1.0,
+      "seconds": 8.68
+    },
+    {
+      "clip": "en-04.wav",
+      "kind": "read",
+      "ref_lang": "en",
+      "detected": "en",
+      "detected_p": 0.833,
+      "backend": "faster-whisper:small",
+      "span_langs": [
+        "en"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "I will be there at ten in the morning.",
+      "heard": "I will be there at 10 in the morning.",
+      "output": "I will be there at 10 in the morning.",
+      "ceiling": "I will be there at ten in the morning.",
+      "chrf": 0.793,
+      "transcript_wer": 0.111,
+      "seconds": 4.17
+    },
+    {
+      "clip": "en-05.wav",
+      "kind": "read",
+      "ref_lang": "en",
+      "detected": "en",
+      "detected_p": 0.715,
+      "backend": "faster-whisper:small",
+      "span_langs": [
+        "en"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "I don't understand, please repeat that slowly.",
+      "heard": "I don't understand. Please repeat that slowly.",
+      "output": "I don't understand. Please repeat that slowly.",
+      "ceiling": "I don't understand, please repeat that slowly.",
+      "chrf": 1.0,
+      "transcript_wer": 0.0,
+      "seconds": 4.08
+    },
+    {
+      "clip": "en-06.wav",
+      "kind": "read",
+      "ref_lang": "en",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "en"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "The food was delicious, thank you very much.",
+      "heard": "the food was delicious, thank you very much.",
+      "output": "the food was delicious, thank you very much.",
+      "ceiling": "The food was delicious, thank you very much.",
+      "chrf": 1.0,
+      "transcript_wer": 0.0,
+      "seconds": 8.7
+    },
+    {
+      "clip": "en-07.wav",
+      "kind": "read",
+      "ref_lang": "en",
+      "detected": "en",
+      "detected_p": 0.565,
+      "backend": "faster-whisper:small",
+      "span_langs": [
+        "en"
+      ],
+      "misdetected": false,
+      "notes": [
+        "weak language detection (en @ 57%); short or noisy audio does this."
+      ],
+      "said": "Can we meet tomorrow evening?",
+      "heard": "We meet tomorrow evening",
+      "output": "We meet tomorrow evening",
+      "ceiling": "Can we meet tomorrow evening?",
+      "chrf": 0.884,
+      "transcript_wer": 0.2,
+      "seconds": 6.02
+    },
+    {
+      "clip": "en-08.wav",
+      "kind": "read",
+      "ref_lang": "en",
+      "detected": "en",
+      "detected_p": 0.852,
+      "backend": "faster-whisper:small",
+      "span_langs": [
+        "en"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "I am hungry and very tired today.",
+      "heard": "I am hungry and very tired today.",
+      "output": "I am hungry and very tired today.",
+      "ceiling": "I am hungry and very tired today.",
+      "chrf": 1.0,
+      "transcript_wer": 0.0,
+      "seconds": 6.01
+    },
+    {
+      "clip": "free-01-000425.wav",
+      "kind": "free",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 0.672,
+      "backend": "faster-whisper:small",
+      "span_langs": [
+        "en"
+      ],
+      "misdetected": true,
+      "notes": [],
+      "said": "Waa my morning was really slow leo imagine nimeenda meeting hiyo meeting hakuna kitu tumeambiwa ya maana nikakuja nimepika lakini saa hii nimechoka I want to go and sleep infact i think hii recording ni ya mwisho because i'm not really feeling well",
+      "heard": "Well, my morning was really slow. Please imagine me at a meeting you're in the meeting and there's no one to know about your man I'm not sure if he'll be able to explain it But that's fine I won't go on sleep In fact i think here recording me a mutha because I am not really feeling well",
+      "output": "Well, my morning was really slow. Please imagine me at a meeting you're in the meeting and there's no one to know about your man I'm not sure if he'll be able to explain it But that's fine I won't go on sleep In fact i think here recording me a mutha because I am not really feeling well",
+      "ceiling": "Waa my morning was really slow leo imagine nimeenda meeting hiyo meeting I came to cook but this hour I am tired want to go and sleep infact i think hii recording It's the last because I'm not really feeling well",
+      "chrf": 0.554,
+      "transcript_wer": 0.93,
+      "seconds": 8.75
+    },
+    {
+      "clip": "free-01-224512.wav",
+      "kind": "free",
+      "ref_lang": "sw",
+      "detected": "en",
+      "detected_p": 0.783,
+      "backend": "faster-whisper:small",
+      "span_langs": [
+        "en"
+      ],
+      "misdetected": true,
+      "notes": [],
+      "said": "My morning was amazing. I had a busy day. I had to do like three classes, I had a meeting, there was no traffic coz i was walking and aah it's good",
+      "heard": "my morning was amazing had a busy day I had to do like through classes at the meeting there's no traffic cause i was just walking under it could",
+      "output": "my morning was amazing had a busy day I had to do like through classes at the meeting there's no traffic cause i was just walking under it could",
+      "ceiling": "My morning was amazing. I had a busy day. I had to do like three classes, I had a meeting, there was no traffic coz i was walking and aah it's good",
+      "chrf": 0.651,
+      "transcript_wer": 0.406,
+      "seconds": 6.86
+    },
+    {
+      "clip": "free-02-000503.wav",
+      "kind": "free",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 0.313,
+      "backend": "faster-whisper:small",
+      "span_langs": [
+        "en"
+      ],
+      "misdetected": true,
+      "notes": [
+        "weak language detection (sw @ 31%); short or noisy audio does this."
+      ],
+      "said": "Basically hii hai ina transcribe audio from audio yenye we haujui to language yenye we unajua.",
+      "heard": "Basically he has transcribed audio from language to language",
+      "output": "Basically he has transcribed audio from language to language",
+      "ceiling": "Basically this animation has transcribe audio from audio we don't know to language we know.",
+      "chrf": 0.473,
+      "transcript_wer": 0.688,
+      "seconds": 6.56
+    },
+    {
+      "clip": "free-02-224545.wav",
+      "kind": "free",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Bonga is an up to transcribe audio inaweza kuzungumza Kiswahili ama lugha yoyote.",
+      "heard": "Bonga is an up to transcribe audio inaweza kuzungumza Kiswahili ama lugha yoyote.",
+      "output": "Bonga is an up to transcribe audio can speak Swahili or any language.",
+      "ceiling": "Bonga is an up to transcribe audio can speak Swahili or any language.",
+      "chrf": 1.0,
+      "transcript_wer": 0.0,
+      "seconds": 13.28
+    },
+    {
+      "clip": "free-03-224632.wav",
+      "kind": "free",
+      "ref_lang": "sw",
+      "detected": "en",
+      "detected_p": 0.476,
+      "backend": "faster-whisper:small",
+      "span_langs": [
+        "en"
+      ],
+      "misdetected": true,
+      "notes": [
+        "weak language detection (en @ 48%); short or noisy audio does this."
+      ],
+      "said": "How much is this? Hii ya hamsini ndugu na I don't know Swahili. Ok, this is 50. No,I only have 20. No,just 20. Ok,you can take it.",
+      "heard": "How much is this? Healing I'm seeing in logo Now, i don't know so a healing Okay. This is 50 No I only have 20 No Just 20 You can take",
+      "output": "How much is this? Healing I'm seeing in logo Now, i don't know so a healing Okay. This is 50 No I only have 20 No Just 20 You can take",
+      "ceiling": "How much is this? This fifty brother and I don't know Swahili. Ok, this is 50. No,I only have 20. No,just 20. Ok,you can take it.",
+      "chrf": 0.611,
+      "transcript_wer": 0.4,
+      "seconds": 8.0
+    },
+    {
+      "clip": "free-04-224721.wav",
+      "kind": "free",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Unoana vile umesimama hapa kanyaga wa kubwa kubwa hadi kwa ile post ya stima, utaona light hapo chini uende hiyo barabara utaona duka",
+      "heard": "Uluna vilemesimama hapa kanyage wa kubwa kubwa alikoele post ya stima utawana light hapo chini kuondona hiyo barabara utaona duka",
+      "output": "Uluna stood here the cage of a big big slumped electrical post you'll find light below to remove that street you're going to see shop",
+      "ceiling": "You look like you're standing here on a cliff of huge up to ile post ya stima, utaona light Go down that street and you'll see a store.",
+      "chrf": 0.342,
+      "transcript_wer": 0.391,
+      "seconds": 15.92
+    },
+    {
+      "clip": "free-05-224806.wav",
+      "kind": "free",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "eeh umeona linda mwananchi karibu inataka kusambaratika",
+      "heard": "ee umeona linda mwana nchi karibu inataka kwa utambaratika",
+      "output": "Yeah you saw Linda son the country almost wants to crawl",
+      "ceiling": "eeh you see linda the citizen almost wants to break up",
+      "chrf": 0.43,
+      "transcript_wer": 0.714,
+      "seconds": 21.89
+    },
+    {
+      "clip": "free-06-224838.wav",
+      "kind": "free",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 0.724,
+      "backend": "faster-whisper:small",
+      "span_langs": [
+        "en",
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "So right now I'm trying to build this AI and it doesnt have data. Coz there's no like sheng corpus around the  internet for me to train it. So sijui nitafanya nini.",
+      "heard": "So right now I'm going to build this AI, and it doesn't have data because there's no like shell copers around the internet for me to trade it so sejuie nita fanya ni ni",
+      "output": "So right now I'm going to build this AI, and it doesn't have data because there's no like shell copers around the internet for me to trade it so I'm not sure I'll do it.",
+      "ceiling": "So right now I'm trying to build this AI and it doesnt have data. Coz there's no like sheng corpus around the  internet for me to train it. So I don't know what I'm going to do.",
+      "chrf": 0.679,
+      "transcript_wer": 0.344,
+      "seconds": 8.63
+    },
+    {
+      "clip": "free-07-224915.wav",
+      "kind": "free",
+      "ref_lang": "sw",
+      "detected": "en",
+      "detected_p": 0.753,
+      "backend": "faster-whisper:small",
+      "span_langs": [
+        "en"
+      ],
+      "misdetected": true,
+      "notes": [],
+      "said": "So  I went to New York.I was alone, I had a blast, I had good time, I saw a lot, this place is beautiful it's just beautiful, And I want to go back again.",
+      "heard": "so I went to New York, I was alone. I had a blast i had a good time I saw a note this place is beautiful it's just beautiful but I want go back again",
+      "output": "so I went to New York, I was alone. I had a blast i had a good time I saw a note this place is beautiful it's just beautiful but I want go back again",
+      "ceiling": "So  I went to New York.I was alone, I had a blast, I had good time, I saw a lot, this place is beautiful it's just beautiful, And I want to go back again.",
+      "chrf": 0.846,
+      "transcript_wer": 0.114,
+      "seconds": 5.13
+    },
+    {
+      "clip": "free-08-224949.wav",
+      "kind": "free",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "en",
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "now you want me to complain? kwanza tuanze na ruto huyo msee mazee hapana ametufilisisha  mbaya tuingie sasa prices sasa inflation ndio hiyo, kila, bei kila kitu imepanda, sasa unashangaa kutaendaje na bei ya mafuta bado imepanda lakini kwa barabara bado traffic. unashangaa hawawatu wanatoa ya wapi pesa ya kununua gari umekaa Kwa traffic ndio hizo lights hazipandi kidogo kidogo ndio hiyo mvua, na uko kwa matatu na now you wonder, tutaomoka lini?",
+      "heard": "nao yoyometi komplei kwanza tuanzo inaruto huyo msema nzee la pana ametufu ilisiwisha ambayo twengi sasa prasie sasa inflation ndio hiyo kila ibeya kila kitu yanapanda sasa unashangaa kutayenda ajee na bei ya mafuta bado mpada lakini kwa warabara badug trafik unashangaha watu wanatoa ya upipeza ya kunua ghali umekapa Kwa trafik iliyozolaita zipandi kidovidogo loyo uvua Loko kwa matatu na huyuanda tuteo mwaka lini",
+      "output": "nao yoyometi komplei First weanzuro naruto the old broad speaker dead it's over which many now prasie now inflation is that every page everything rises now you are wondering will go come with oil price still early but on the roads badug traffic you are surprised people give a quick drink expensive you got caught by traffic called zipandi little by little lo was loko for three and this train ready when year",
+      "ceiling": "now you want me to complain? First let's start with the ruto that Msee mazee no has done us wrong let' s go now prices now inflation is that, every price everything has gone up, now you wonder how it will go with oil prices still going up but on the road traffic still. You're wondering where these people are giving you money to buy a car. You've been sitting in traffic. These lights don't go up a little bit. now you wonder, when will we faint?",
+      "chrf": 0.413,
+      "transcript_wer": 0.671,
+      "seconds": 24.63
+    },
+    {
+      "clip": "market-01.wav",
+      "kind": "read-mixed",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Hii ni ngapi? Hapana, hiyo ni bei ya juu sana.",
+      "heard": "Hii ni ngapi.Apana hiyo ni beya juu sana.",
+      "output": "This is a lot. The width is very high.",
+      "ceiling": "How much is this? No, that is a very high price.",
+      "chrf": 0.331,
+      "transcript_wer": 0.3,
+      "seconds": 10.55
+    },
+    {
+      "clip": "market-02.wav",
+      "kind": "read-mixed",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Nipe ya mia mbili, nitachukua tatu.",
+      "heard": "Ni tami ambili nchafuwa dwezi.",
+      "output": "It's a two-legged clawed duck.",
+      "ceiling": "Give me two hundred, I'll take three.",
+      "chrf": 0.126,
+      "transcript_wer": 1.0,
+      "seconds": 10.0
+    },
+    {
+      "clip": "market-03.wav",
+      "kind": "read-mixed",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Unaweza punguza kidogo? Mimi ni customer wa kawaida.",
+      "heard": "Unezanapunguzia kidogo, minikastoma waka waida.",
+      "output": "You're getting a little less, and my customers are getting more and more familiar.",
+      "ceiling": "Can you cut back a little? Mimi ni customer wa kawaida.",
+      "chrf": 0.302,
+      "transcript_wer": 0.875,
+      "seconds": 11.3
+    },
+    {
+      "clip": "market-04.wav",
+      "kind": "read-mixed",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Nataka kilo mbili za nyanya na vitunguu ya hamsini.",
+      "heard": "Nataka kilumbili za nyanya na vituunguia hamsini.",
+      "output": "I want two cups of tomatoes and fifty shots.",
+      "ceiling": "I want two kilos of tomatoes and fifty garlic.",
+      "chrf": 0.651,
+      "transcript_wer": 0.444,
+      "seconds": 11.65
+    },
+    {
+      "clip": "market-05.wav",
+      "kind": "read-mixed",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Hii mboga ni fresh? Ya jana au ya leo asubuhi?",
+      "heard": "Himbo gani fresh ya jana au yaleo asubuhi.",
+      "output": "What fresh time of yesterday or the morning.",
+      "ceiling": "Is this vegetable fresh? Yesterday or today morning?",
+      "chrf": 0.453,
+      "transcript_wer": 0.5,
+      "seconds": 11.7
+    },
+    {
+      "clip": "market-06.wav",
+      "kind": "read-mixed",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Nimebeba mia tano tu, hakuna change hapa?",
+      "heard": "Ni mbeba mia tano tu, hakuna chienge hapa. Hakuna chienje hapa?",
+      "output": "It's only five hundred carriages, there is no stake here. Is there no crevice here?",
+      "ceiling": "I only have five hundred, no change here?",
+      "chrf": 0.413,
+      "transcript_wer": 0.857,
+      "seconds": 11.49
+    },
+    {
+      "clip": "market-07.wav",
+      "kind": "read-mixed",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Wacha nizunguke kwanza, nitarudi baadaye.",
+      "heard": "Wacha ni zunguka kuanza, mtarundi baadaye.",
+      "output": "Let it go round to start, turn later.",
+      "ceiling": "Let me go around first, I'll come back later.",
+      "chrf": 0.246,
+      "transcript_wer": 0.8,
+      "seconds": 10.93
+    },
+    {
+      "clip": "market-08.wav",
+      "kind": "read-mixed",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Kama utaniuzia elfu moja na mia tano tunamalizana.",
+      "heard": "Kama utanyuzia elfu moja na mia tano tunamali sana.",
+      "output": "If you sell 1,500, we're out of business.",
+      "ceiling": "If you sell me 1,500 we're done.",
+      "chrf": 0.586,
+      "transcript_wer": 0.375,
+      "seconds": 10.83
+    },
+    {
+      "clip": "matatu-01.wav",
+      "kind": "read-mixed",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Manze hii mat imejaa, nitasimama tu mpaka Ngara.",
+      "heard": "Maanzai imati imejaa.Mtasema matumba kangara.",
+      "output": "Start with a crowded crowd. You'll say kangaroo.",
+      "ceiling": "This mat is full, I'll just stand until Ngara.",
+      "chrf": 0.153,
+      "transcript_wer": 0.875,
+      "seconds": 21.99
+    },
+    {
+      "clip": "matatu-02.wav",
+      "kind": "read-mixed",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Fare ni ngapi mpaka town? Jana ilikuwa hamsini.",
+      "heard": "Kwa ya ni ingapi mpaka tauni njana ilikuwa msini.",
+      "output": "By then, the yellow plague was still raging.",
+      "ceiling": "How much fare is to town? Yesterday was fifty.",
+      "chrf": 0.136,
+      "transcript_wer": 0.75,
+      "seconds": 10.08
+    },
+    {
+      "clip": "matatu-03.wav",
+      "kind": "read-mixed",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 0.291,
+      "backend": "faster-whisper:small",
+      "span_langs": [
+        "en",
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [
+        "Whisper was unsure of the language (sw @ 29%) — expected, you switched languages mid-clip."
+      ],
+      "said": "Shukisha hapa mbele, hapo kwa hiyo bump.",
+      "heard": "hibisha apu nbeli. Apu kwa yubambti",
+      "output": "hibisha apu nbeli. Apu by the youth",
+      "ceiling": "Shake it up here, there so bump.",
+      "chrf": 0.15,
+      "transcript_wer": 0.857,
+      "seconds": 5.44
+    },
+    {
+      "clip": "matatu-04.wav",
+      "kind": "read-mixed",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Dere punguza speed bwana, hii ni too much.",
+      "heard": "Derepunguza spidwa nao.Hii ni tu machi.",
+      "output": "Reduce spiders with them. This is just a march.",
+      "ceiling": "Driver slow down master, this is too much.",
+      "chrf": 0.239,
+      "transcript_wer": 0.75,
+      "seconds": 8.32
+    },
+    {
+      "clip": "matatu-05.wav",
+      "kind": "read-mixed",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Umenipatia change ya kumi tu, nilikupatia mia mbili.",
+      "heard": "Umelipatia tinge ya kumi tu inalilikopatiamu ya mbili.",
+      "output": "You gave it only the tenth digit in the second digit.",
+      "ceiling": "You gave me only ten change, I gave you two hundred.",
+      "chrf": 0.277,
+      "transcript_wer": 0.5,
+      "seconds": 8.43
+    },
+    {
+      "clip": "matatu-06.wav",
+      "kind": "read-mixed",
+      "ref_lang": "sw",
+      "detected": "en",
+      "detected_p": 0.211,
+      "backend": "faster-whisper:small",
+      "span_langs": [
+        "en"
+      ],
+      "misdetected": true,
+      "notes": [
+        "weak language detection (en @ 21%); short or noisy audio does this."
+      ],
+      "said": "Hii route inapitia Westlands ama inaenda direct?",
+      "heard": "The route in the previous lands, I might end up direct",
+      "output": "The route in the previous lands, I might end up direct",
+      "ceiling": "Does this route go through the Westlands or does it go straight?",
+      "chrf": 0.216,
+      "transcript_wer": 1.286,
+      "seconds": 4.45
+    },
+    {
+      "clip": "matatu-07.wav",
+      "kind": "read-mixed",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Beba mzigo yangu carefully, kuna vitu breakable ndani.",
+      "heard": "Baba mzingo yangu kiafuni, kuna vitu breakable ndani.",
+      "output": "Father round my back, there are breakable things inside.",
+      "ceiling": "Carry my load carefully, there are breakable things inside.",
+      "chrf": 0.625,
+      "transcript_wer": 0.375,
+      "seconds": 8.41
+    },
+    {
+      "clip": "matatu-08.wav",
+      "kind": "read-mixed",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Tumekwama hapa nusu saa, si bora nishuke nitembee.",
+      "heard": "Tumekuwa maapa nusu sana si bora ni shuka ni tambae.",
+      "output": "We've been halfway too bad not to be a good shed is a cobweb.",
+      "ceiling": "We've been stuck here for half an hour, so I don't want to go down and walk.",
+      "chrf": 0.259,
+      "transcript_wer": 0.875,
+      "seconds": 8.8
+    },
+    {
+      "clip": "sw-01.wav",
+      "kind": "read",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Habari ya asubuhi, umeamkaje leo?",
+      "heard": "habari ya asubuhi umeamka ajeleo",
+      "output": "morning news you've woken up for breakfast",
+      "ceiling": "Good morning, how are you doing today?",
+      "chrf": 0.24,
+      "transcript_wer": 0.4,
+      "seconds": 7.72
+    },
+    {
+      "clip": "sw-02.wav",
+      "kind": "read",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Naomba unisaidie kufika kituo cha basi.",
+      "heard": "Naomba unisaidie kufika kituo cha basi.",
+      "output": "Please help me get to the bus station.",
+      "ceiling": "Please help me get to the bus station.",
+      "chrf": 1.0,
+      "transcript_wer": 0.0,
+      "seconds": 7.75
+    },
+    {
+      "clip": "sw-03.wav",
+      "kind": "read",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Bei ya hii ni shilingi ngapi?",
+      "heard": "Bia hii ni shilingi ngapi.",
+      "output": "This beer is a few shillings.",
+      "ceiling": "How much does this cost?",
+      "chrf": 0.131,
+      "transcript_wer": 0.333,
+      "seconds": 7.61
+    },
+    {
+      "clip": "sw-04.wav",
+      "kind": "read",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Nitakuwa hapo saa nne asubuhi.",
+      "heard": "Nitakuwa hapo saa nne ya subui.",
+      "output": "I'll be there at four in the morning.",
+      "ceiling": "I'll be there at four in the morning.",
+      "chrf": 1.0,
+      "transcript_wer": 0.4,
+      "seconds": 8.05
+    },
+    {
+      "clip": "sw-05.wav",
+      "kind": "read",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Sielewi vizuri, tafadhali rudia polepole.",
+      "heard": "Sielewi vizuri, gafadhali rudia polepole.",
+      "output": "I don't understand, please repeat slowly.",
+      "ceiling": "I don't understand, please repeat slowly.",
+      "chrf": 1.0,
+      "transcript_wer": 0.2,
+      "seconds": 9.54
+    },
+    {
+      "clip": "sw-06.wav",
+      "kind": "read",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Chakula kilikuwa kitamu sana, asante.",
+      "heard": "Kakula kilikuwa kitamu sana, athante.",
+      "output": "The food was delicious, athante.",
+      "ceiling": "The food was delicious, thank you.",
+      "chrf": 0.742,
+      "transcript_wer": 0.4,
+      "seconds": 10.42
+    },
+    {
+      "clip": "sw-07.wav",
+      "kind": "read",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Tunaweza kukutana kesho jioni?",
+      "heard": "Tunaweza kukutaa na kesho jioni.",
+      "output": "We can call you tomorrow night.",
+      "ceiling": "Can we meet tomorrow night?",
+      "chrf": 0.587,
+      "transcript_wer": 0.5,
+      "seconds": 10.38
+    },
+    {
+      "clip": "sw-08.wav",
+      "kind": "read",
+      "ref_lang": "sw",
+      "detected": "sw",
+      "detected_p": 1.0,
+      "backend": "faster-whisper:small -> faster-whisper:models\\ASR-Swahili-Small-ct2",
+      "span_langs": [
+        "sw"
+      ],
+      "misdetected": false,
+      "notes": [],
+      "said": "Nina njaa na nimechoka sana leo.",
+      "heard": "Nina njaa na nimechoka sana leo.",
+      "output": "I'm hungry and very tired today.",
+      "ceiling": "I'm hungry and very tired today.",
+      "chrf": 1.0,
+      "transcript_wer": 0.0,
+      "seconds": 10.85
+    }
+  ]
+}

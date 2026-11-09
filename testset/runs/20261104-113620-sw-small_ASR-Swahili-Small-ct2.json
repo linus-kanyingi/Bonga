@@ -1,0 +1,284 @@
+{
+  "when": "2026-11-04 11:36:20",
+  "models": [
+    "small",
+    "models\\ASR-Swahili-Small-ct2"
+  ],
+  "source": "sw",
+  "beam": 1,
+  "fallback": false,
+  "clips": {
+    "market-01.wav": {
+      "reference": "Hii ni ngapi? Hapana, hiyo ni bei ya juu sana.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "small": {
+          "text": "Hini ngapi apa na hiyo nibeya juusana.",
+          "seconds": 7.44,
+          "latency": 4.93
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Hii ni ngapi.Apana hiyo ni bei ajuu sana.",
+          "seconds": 7.44,
+          "latency": 6.29
+        }
+      }
+    },
+    "market-02.wav": {
+      "reference": "Nipe ya mia mbili, nitachukua tatu.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "small": {
+          "text": "ni tamia mbeili, ni katkwa dwad",
+          "seconds": 5.43,
+          "latency": 1.86
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Ni kame ambili nchafuwa tu.",
+          "seconds": 5.43,
+          "latency": 4.68
+        }
+      }
+    },
+    "market-03.wav": {
+      "reference": "Unaweza punguza kidogo? Mimi ni customer wa kawaida.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "small": {
+          "text": "Unezana punguziaki dogu. Mini kastumawa ka laida",
+          "seconds": 7.2,
+          "latency": 1.81
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Uneza napunguzia kidogo, minikastoma waka waida.",
+          "seconds": 7.2,
+          "latency": 4.39
+        }
+      }
+    },
+    "market-04.wav": {
+      "reference": "Nataka kilo mbili za nyanya na vitunguu ya hamsini.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "small": {
+          "text": "Nataka kilubili zanyanya na butungu yahamsini",
+          "seconds": 7.38,
+          "latency": 1.76
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Nataka kilumbili za nyanya na vituunguia hamsini.",
+          "seconds": 7.38,
+          "latency": 9.07
+        }
+      }
+    },
+    "market-05.wav": {
+      "reference": "Hii mboga ni fresh? Ya jana au ya leo asubuhi?",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "small": {
+          "text": "Himboga ni fresh Yajana awi alaosa boy",
+          "seconds": 8.55,
+          "latency": 1.95
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Himboggani fresh ya jana au yaliyosubui.",
+          "seconds": 8.55,
+          "latency": 8.56
+        }
+      }
+    },
+    "market-06.wav": {
+      "reference": "Nimebeba mia tano tu, hakuna change hapa?",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "small": {
+          "text": "Nimebibba miataan utu, akuna change apa?",
+          "seconds": 6.69,
+          "latency": 1.75
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Ni mbeba mia tano tu, hakuna chenja apa? Hakuna chenzaapa?",
+          "seconds": 6.69,
+          "latency": 6.49
+        }
+      }
+    },
+    "market-07.wav": {
+      "reference": "Wacha nizunguke kwanza, nitarudi baadaye.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "small": {
+          "text": "Ochanizungu kakwaanza, entirely bad day.",
+          "seconds": 4.65,
+          "latency": 1.81
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Wacha ni zunguka kuanza, mtarundi baadaye.",
+          "seconds": 4.65,
+          "latency": 4.61
+        }
+      }
+    },
+    "market-08.wav": {
+      "reference": "Kama utaniuzia elfu moja na mia tano tunamalizana.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "small": {
+          "text": "kama utanyu zia elfmoya na meyatano tu namalizana",
+          "seconds": 6.63,
+          "latency": 1.92
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kama utanyuzia elfu moja na mia tano tunamali sana.",
+          "seconds": 6.63,
+          "latency": 4.3
+        }
+      }
+    },
+    "matatu-01.wav": {
+      "reference": "Manze hii mat imejaa, nitasimama tu mpaka Ngara.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "small": {
+          "text": "maanze imati meja intasima matubakangaara",
+          "seconds": 6.27,
+          "latency": 1.77
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Maanzai imati imejaa.Mtasimama tumbaka ngara.",
+          "seconds": 6.27,
+          "latency": 4.62
+        }
+      }
+    },
+    "matatu-02.wav": {
+      "reference": "Fare ni ngapi mpaka town? Jana ilikuwa hamsini.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "small": {
+          "text": "kwa ya ni inga pimba katun, njana iliku wa msini",
+          "seconds": 5.73,
+          "latency": 4.25
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kwa ya ni ngapi mpaka tauni njana ilikuwa msini.",
+          "seconds": 5.73,
+          "latency": 4.66
+        }
+      }
+    },
+    "matatu-03.wav": {
+      "reference": "Shukisha hapa mbele, hapo kwa hiyo bump.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "small": {
+          "text": "kwa wajibisha apu mwede, apu kwa yubambti",
+          "seconds": 5.52,
+          "latency": 8.12
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Hibisho ya pwenda hilo, hapo kwenye Obamke.",
+          "seconds": 5.52,
+          "latency": 4.58
+        }
+      }
+    },
+    "matatu-04.wav": {
+      "reference": "Dere punguza speed bwana, hii ni too much.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "small": {
+          "text": "Dere punguza speed war na Ini too much",
+          "seconds": 6.66,
+          "latency": 4.52
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Derepunguza spidwa nao.Hii ni tu machi.",
+          "seconds": 6.66,
+          "latency": 4.7
+        }
+      }
+    },
+    "matatu-05.wav": {
+      "reference": "Umenipatia change ya kumi tu, nilikupatia mia mbili.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "small": {
+          "text": "wumeni patiati njiakumu ito na nilukupatiamia mil",
+          "seconds": 6.15,
+          "latency": 4.47
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Umelipatia tinge ya kumi tu inalilikopati yame ambili.",
+          "seconds": 6.15,
+          "latency": 4.79
+        }
+      }
+    },
+    "matatu-06.wav": {
+      "reference": "Hii route inapitia Westlands ama inaenda direct?",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "small": {
+          "text": "kiruht na priyawes lands ama inenda direct",
+          "seconds": 6.0,
+          "latency": 4.56
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "kirut ina piti ya wastelance ama ndaye ndaa direkt",
+          "seconds": 6.0,
+          "latency": 4.83
+        }
+      }
+    },
+    "matatu-07.wav": {
+      "reference": "Beba mzigo yangu carefully, kuna vitu breakable ndani.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "small": {
+          "text": "Bebam zigoango carefully. Kuna witu breakable nani.",
+          "seconds": 7.53,
+          "latency": 4.61
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Baba mzingo yangu kiafuni kuna vitu breakable ndani.",
+          "seconds": 7.53,
+          "latency": 4.74
+        }
+      }
+    },
+    "matatu-08.wav": {
+      "reference": "Tumekwama hapa nusu saa, si bora nishuke nitembee.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "small": {
+          "text": "Tume kwa maa panusiyusa. Sii mora nishukeni tembe.",
+          "seconds": 5.73,
+          "latency": 4.27
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Tumekuwa maapanosusa si bora ni shuka ni tambae.",
+          "seconds": 5.73,
+          "latency": 4.58
+        }
+      }
+    }
+  }
+}

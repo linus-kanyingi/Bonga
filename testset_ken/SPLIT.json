@@ -1,0 +1,19 @@
+{
+  "source": "Kencorpus/KenSpeech",
+  "licence": "CC BY 4.0",
+  "eval_speakers": [
+    "speaker_16",
+    "speaker_5"
+  ],
+  "train_speakers": [
+    "speaker_1",
+    "speaker_17",
+    "speaker_18",
+    "speaker_2",
+    "speaker_3",
+    "speaker_4"
+  ],
+  "eval_share": 0.25,
+  "eval_dir": "testset_ken",
+  "eval_clips": 114
+}

@@ -26,3 +26,17 @@ benchmarks/*.json
 .vscode/
 Thumbs.db
 desktop.ini
+
+# downloaded corpora caches (gigabytes, and rebuildable)
+cache/
+
+# Bangor Miami: TalkBank media and transcripts sit behind a login and are
+# NOT ours to redistribute. Each person runs scripts/fetch_miami.py after
+# downloading the recordings themselves. This covers the raw corpus and
+# everything derived from it.
+Miami/
+testset_miami/
+testset_miami_audio/
+
+# archives — we share via this repository, not by passing zips around
+*.zip

@@ -1,0 +1,1032 @@
+{
+  "when": "2026-11-02 15:11:11",
+  "models": [
+    "small",
+    "models\\ASR-Swahili-Small-ct2"
+  ],
+  "source": "sw",
+  "beam": 1,
+  "fallback": false,
+  "clips": {
+    "fl-sw-f-00005.wav": {
+      "reference": "Wiki iliyopita, METI ilitangaza kwamba Apple ilikuwa imewaarifu kuhusu matukio 34 ya ziada ya utoaji wa joto jingi, ambayo kampuni hiyo ilisema \"hayakuwa makubwa.\"",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Wiki ilio Peter, meti ilitanga za kwa mba Apple ilikua imewa rifu kusumatu kiyo Dalatini nani aziyada ya utwaji wa ujoto jingi Ambiocamponi hiyo ilisema hayakuwa makubo",
+          "seconds": 13.8,
+          "latency": 4.17
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "wiki iliyopita ameti ilitangaza kwamba epol ilikuwa imewarifu kuhusu matukio dhaladhini nane ya ziada ya utoaji wa ujoto jingi ambayo kampuni hiyo ilisema hayakuwa makubwa",
+          "seconds": 13.8,
+          "latency": 5.58
+        }
+      }
+    },
+    "fl-sw-f-00013.wav": {
+      "reference": "Kundi la uokoaji wa moto hatimaye walizima moto huo saa 11:35 usiku.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Kundila wakwaji wa moto atimai wa lizima moto uo sa kumi na moja nukta deladina tanu usiku.",
+          "seconds": 9.24,
+          "latency": 2.01
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kundi la uwakoaji wa moto hatimaye walizima moto huo saa kumi na moja nuktaa thelathini na tano usiku",
+          "seconds": 9.24,
+          "latency": 3.51
+        }
+      }
+    },
+    "fl-sw-f-00014.wav": {
+      "reference": "Mabadiliko ya uchangaji ya utengaji na uchanganyaji tena huku na huko kati ya vidimbwi hivyo viwili kwa kila kizazi.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Mabadili kwa yawu tangaji na utanganya, jitena huku na hukoka tia, vibdim wehi o iwi o viwili kwa kila wiki zazi.",
+          "seconds": 11.52,
+          "latency": 3.03
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Mabadiliko ya Uchangaji na Utanganyaji tena huku na huko kati ya vibimwi hiyo hivyo viwili kwakila vikizazi",
+          "seconds": 11.52,
+          "latency": 3.8
+        }
+      }
+    },
+    "fl-sw-f-00015.wav": {
+      "reference": "Mkuu wa polisi Chandra Shekar Solanki alisema mshtakiwa alitokea mahakamani na uso uliofunikwa.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Mkwa polisi kandraseka solanki alise mamustaki wa ali tokema kamani na usu liofunikua.",
+          "seconds": 10.02,
+          "latency": 4.64
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Mkuu wa polisi cha Kanrasheka Solanki alisema mshtakiwa alitokea makamani na uso uliofunikwa",
+          "seconds": 10.02,
+          "latency": 3.76
+        }
+      }
+    },
+    "fl-sw-f-00019.wav": {
+      "reference": "Katika baadhi ya njia, kampuni kubwa zina ndege zao wenyewe, lakini kwa njia nyingine na kampuni ndogo kulikuwa na shida.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Kachika bati anja, kampuni kubazi na regeza wenewe lakini kwanjiya nyingine na kampuni logo kulikuwa na shida",
+          "seconds": 9.84,
+          "latency": 3.9
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Katika baadhi ya njiaa kampuni kubwa zinaendege zao wenyewe lakini kwa nchia nyingine na kampuni ndogo kulikuwa na shida",
+          "seconds": 9.84,
+          "latency": 3.94
+        }
+      }
+    },
+    "fl-sw-f-00021.wav": {
+      "reference": "Inajulikana kwa kuwa kitovu cha anasa ilianza takribani 400 A.D. na ilidumu hadi karibu 1100 A.D.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Inajulikana kwa kuwakito wu cha anasa Elianza takriban miyanne edi na ilidomuhadi karibu elfu moja miyamoja edi.",
+          "seconds": 11.88,
+          "latency": 3.38
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Inajulikana kwa kuwa kitovu cha anasa ilianza takriban mia nne edi na ilidumu hadi karibu elfu moja mia moja edi",
+          "seconds": 11.88,
+          "latency": 3.41
+        }
+      }
+    },
+    "fl-sw-f-00028.wav": {
+      "reference": "Cuomo, mwenye umri wa miaka 53, alianza ugavana wake mapema mwaka huu na kutia saini mswada mwezi uliopita wa kuhalalisha ndoa za jinsia moja.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Kwa ma, mwenye umru wa mihaka amsilina tatu. Ali anza wugavana wake mape mama kahu na kutia sayini Muswada muizulio pita wa ku alalisha nroa zahdinsi ya moja",
+          "seconds": 13.86,
+          "latency": 3.72
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kwao maamu mwenye umri wa miaka hamsini na tatu alianza ugavana wake mapema mwaka huu na kutia saini Mswada mwezi uliopita wa kuwalilisha ndoa za jinsi ya moja",
+          "seconds": 13.86,
+          "latency": 3.84
+        }
+      }
+    },
+    "fl-sw-f-00031.wav": {
+      "reference": "Mimea hupata chakula chao kutoka kwa jua kupitia usanisinuru. Pia hupatia kuvuli",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Nimea wapata chakula chaukutoka wa juwaku piti ya usani sinuru piya wapati ya kivuli",
+          "seconds": 9.12,
+          "latency": 3.18
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Nimea upata chakula chao kutoka kwa jua kupitia usanisonuru pia upatia kivuli",
+          "seconds": 9.12,
+          "latency": 3.43
+        }
+      }
+    },
+    "fl-sw-f-00045.wav": {
+      "reference": "Uroma ulikuwa na kipengele kikubwa cha maamuzi ya kitamaduni yaliyochochewa na waandishi kama vile Goethe, Fichte na Schlegel.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "U Roma uli kwa nakipengele ki kubocha maamuzia kitama dumu yali o chochewa Nawa andishi kama wili goeda fich na singel gel",
+          "seconds": 16.44,
+          "latency": 3.52
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Uroma ulikuwa na kipengele kikubwa cha maamuzi ya kitamadumu yaliyochochewa na waandishi kama vile Goethe Fitch na Singelgell",
+          "seconds": 16.44,
+          "latency": 3.56
+        }
+      }
+    },
+    "fl-sw-f-00047.wav": {
+      "reference": "Hati hiyo, kulingana na fununu, itarejelea mzozo wa mipaka, ambayo Palestina inataka iwe na msingi wa mipaka kabla ya Vita vya 1967 vya Mashariki ya Kati.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Hati hiyo kulingana na foununu ili itatero jam zozo wa mipaka ambayo palestina inotakaiwa na misingi wa mipa kakabliya vitavia Moka wa elfu moja miatisa si chininasaaba via mashariki ya katii",
+          "seconds": 16.74,
+          "latency": 3.62
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Hati hiyo kulingana nafununu ilitateria mzozo wa Mipaka ambayo Palestina inataka iwe na misingi wa Mipakka kabla ya vita vya mwaka wa elfu moja mia tisa si chini na saba vya mashariki ya kati",
+          "seconds": 16.74,
+          "latency": 5.74
+        }
+      }
+    },
+    "fl-sw-f-00049.wav": {
+      "reference": "Inaweza kuwa manufaa kwa mtu kununua Kadi Mbugani, ambayo hutoa kiingilio kwa baadhi ya mbuga za Afrika Kusini au Mbuga zote za Kitaifa za Afrika Kusini.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Inawazaku wa manufa kwa mutuku kununu akadim bugani ambayo utua kingili yukwa badi ambugaza Afrika Kusini Ambuga zoteza kitahifa za Afrika Kuseini",
+          "seconds": 14.46,
+          "latency": 3.07
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Inaweza kuwa mna manufaa kwa mtu kukununua kadhi Mbughani ambayo uteo kingilia kwa baadhi ya Mbuga za Afrika Kusini au Mbuga zote za kitaifa za Afrika kusini",
+          "seconds": 14.46,
+          "latency": 3.7
+        }
+      }
+    },
+    "fl-sw-f-00050.wav": {
+      "reference": "Siku hizi, wadudu pekee ambao hawawezi kukunja mabawa yao kwenda nyuma ni kerengende na kipupe.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Siku hizi wa dudu peke ambayo hawawezi kukunja mabawaya o kwenda nyuma ni ki rege gende na kipupe",
+          "seconds": 12.0,
+          "latency": 2.76
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Siku hizi wadudu pekee ambayo hawawezi kukunja mabao yao kwenda nyuma na ni Kiregeende na Kipupe",
+          "seconds": 12.0,
+          "latency": 3.6
+        }
+      }
+    },
+    "fl-sw-f-00052.wav": {
+      "reference": "Haiko peke yake hata hivyo, majaribio, na jaribio ni upimaji ambao hutumiwa kuondoa nadharia moja au mbili zinazowezekana, kuuliza maswali, na kufanya uchunguzi pia huongoza utafiti wa kisayansi.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Haiko peki ya keha tahivio. Majaribiyo na jaribiyo ni upimaji ambao utumima kondwa na adariya moja awmbeliz nasowezekana, kuuliza ma suali na kufanya uchunguzipia uongoza utafiti wa ki sayansi",
+          "seconds": 19.08,
+          "latency": 3.25
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Haiko peke yake hata hivyo. Majaribio na jaribio ni upimaji ambao utumiwa kuondoa nadharia moja au mbili zinazowezekana kuhuliza maswali na kufanya uchunguzi pia uongoza utafiti wa kisayansi",
+          "seconds": 19.08,
+          "latency": 3.79
+        }
+      }
+    },
+    "fl-sw-f-00059.wav": {
+      "reference": "Kinywaji moto cha chokoleti kinafikia viwango vya Ubelgiji. Sharubati za matunda ni bei ghali lakini ni bora.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Kiniwaji moto cha chokoleti kina fikiya wiyoango via ubelgiji, sharubati zamatunda ni beigali lakini ni bora.",
+          "seconds": 11.7,
+          "latency": 2.82
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kinyoji moto cha chokoleti kinafikia viwango vya Ubelgiji, Sharubati za Matunda ni Beigali lakini bora.",
+          "seconds": 11.7,
+          "latency": 3.38
+        }
+      }
+    },
+    "fl-sw-m-00000.wav": {
+      "reference": "Sauti ya piramidi na onyesho la nuru ni mojawapo ya mambo yanayofurahisha zaidi katika eneo la watoto.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Sauti ya piramidi na onyesho la nuru ni mojawa po yama mbo ya na ufura isya zahidi katika eneola ototo",
+          "seconds": 12.96,
+          "latency": 2.87
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Sauti ya piramidi na onyesho la nuru ni mojawapo ya mambo yanaofurahisha zaidi katika eneo la watoto",
+          "seconds": 12.96,
+          "latency": 3.34
+        }
+      }
+    },
+    "fl-sw-m-00001.wav": {
+      "reference": "Kungali kuna wanaume na wanawake wengi walio hai walioishi muda wao hapa, na wengine wengi ambao wapendwa wao waliuawa au walifanyishwa kazi hadi kufa, Wayahudi na wasio Wayahudi vilevile.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "kongali kunawana wame na wanawa kewenge walio hi, walio ishi muda wao hapa nawengine wengi ambao wampendwa wao wali wawa awalifanishu akazi hadikufa wajahudi nawasi wajahudibili bili",
+          "seconds": 24.12,
+          "latency": 3.4
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kungali kunda wanaume na wanawake waliowahi walioishi muda wao hapa na wengine wengi ambao wampendwa wao waliwawa au walifanishwa kazi hadi kufaa Wayahudi na wasio Wayahudi vilevile",
+          "seconds": 24.12,
+          "latency": 3.76
+        }
+      }
+    },
+    "fl-sw-m-00002.wav": {
+      "reference": "Kila kitu katika ulimwengu kimeundwa kutokana na dutu. Dutu zote zimeundwa kutokana na chembe ndogo ndogo zinazoitwa atomi.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Kila kitu katika ulimuengu kimehundo kutokana na duto Duto zote zimehundo, kutokanana chende ndogo ndogo zinazoi itua atomi",
+          "seconds": 14.28,
+          "latency": 2.99
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kila kitu katika ulimwengu kimeundwa kutokana na nduto Tutuzote zimeundwa Kutokana nachembe ndogo ndogo zinazoitwa atomi",
+          "seconds": 14.28,
+          "latency": 3.43
+        }
+      }
+    },
+    "fl-sw-m-00003.wav": {
+      "reference": "Wanasayansi waliweza kuhitimisha kuwa udusi mweusi unaathiri udusi mwingine mweusi kwa njia ile ile ya kawaida.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Manasaianzi waliweza kuwaiti mihshaku wa oduzimu yusi unatero duzimigine muyusu kwenjiya iliiile ya kawairan",
+          "seconds": 9.96,
+          "latency": 2.8
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "wanasayansi waliweza kuitimisha kuwa udusi miusi unaathiri udusi mwingine muyusi kwa njia ili ile ya kawaida",
+          "seconds": 9.96,
+          "latency": 3.35
+        }
+      }
+    },
+    "fl-sw-m-00004.wav": {
+      "reference": "Kwa mfano, kila mwaka wanafunzi kutoka Shule ya Bennet katika Karolina Kaskazini hubuni tovuti kuhusu safari yao katika Mji Mkuu wa Jimbo, kila mwaka tovuti hiyo hurekebishwa, lakini matoleo ya zamani hubaki mtandaoni kutumika kama kitabu chakavu.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Kwaumfano kila muwaka oana fuziku tokashule ya benetikatika karoine kakadini oguni tafoti kuhusu saveria wakati kamili iku wa jimbo. Kila muwata tafoti hiyo ureki bishua, yakini mataleo ia zamani ubaki mitandami kutamiki kama kitabu yakabu.",
+          "seconds": 24.9,
+          "latency": 3.51
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kwa mfano kila mwaka wanafunzi kutoka shule ya mbene katika Karolini akapagini uliyotefuti kuhusu saadari yao katikamiji nkuu wa jimbo kila mweka tafuti hiyo urekilishwa Akini matoleo ya zamani ubaki mitandoni kutamiki kama kitabu cha kabla",
+          "seconds": 24.9,
+          "latency": 4.15
+        }
+      }
+    },
+    "fl-sw-m-00006.wav": {
+      "reference": "Aerosmith wameghairi maonyesho yaliyobaki katika ziara yao.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Aero Smith wome gayrimawne sho el yubaki kati ka ziaraya aw",
+          "seconds": 10.26,
+          "latency": 2.64
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Ayrus Smith wamegairi maonyesho yaliobaki katika ziara yao",
+          "seconds": 10.26,
+          "latency": 3.02
+        }
+      }
+    },
+    "fl-sw-m-00007.wav": {
+      "reference": "Kwa sababu ya topolojia ya chini ya maji, yale yanayorudi huwa yamelimbikizia katika maeneo machache ya kina, na mawimbi ya kasi kwa maji ya kina yanaweza kuundika hapo.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Kwa sababu ya topologia, ya chinia maji Yala ya nerodi huwai yame Bilikiziya katika maineo machaichi ya kina Nama wimbi ya kasih kuma Maji ya kina ya naweza kuhundi kahabo",
+          "seconds": 17.76,
+          "latency": 3.57
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kwa sababu ya topolojia ya chini ya maji, yale yanayorudi huo yamembilikizia katika maeneo machache ya kina na mawimbi ya kasi kwa maji ya kina yanaweza kuundika habu.",
+          "seconds": 17.76,
+          "latency": 3.83
+        }
+      }
+    },
+    "fl-sw-m-00008.wav": {
+      "reference": "Martelly aliapisha Baraza mpya la muda la Uchaguzi la (CEP) la wanachama tisa jana.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Mateli ali apishwa bara zampe la mudala uchungu zela CEP Lawana cha matisa jana",
+          "seconds": 13.2,
+          "latency": 2.68
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Mateli aliyapishwa baraza mpya la muda la uchunguzi la C.E.P. la wanachama tisa jana",
+          "seconds": 13.2,
+          "latency": 3.3
+        }
+      }
+    },
+    "fl-sw-m-00009.wav": {
+      "reference": "Kisiwa cha Hong Kong hulipatia eneo la Hong Kong jina lake na ni mahali ambapo watalii wengi huangazia sana.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Kisi wacha Hong Kong, hulipatia eneo la Hong Kong jina lakene Nani mahali amba pwata li wengi wangazi asana",
+          "seconds": 10.62,
+          "latency": 2.77
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kisiwa cha Hong Kong hulipatia eneo la Hong Kong jina lake na ni mahali ambapo watalii wengi uangazia sana",
+          "seconds": 10.62,
+          "latency": 5.8
+        }
+      }
+    },
+    "fl-sw-m-00010.wav": {
+      "reference": "Simba ni baadhi ya wanyama wa jamii ya paka wanaopenda ujamii zaidi, na wanaishi katika vikundi vikubwa vinavyoitwa prides.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Sinbani baha viya onyama, onjemmi yu apaka, wa na ofenda ujemi izahidi Na onayishi katika vikondivi kubua wina view itwa",
+          "seconds": 16.74,
+          "latency": 3.48
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Simba ni baadhi ya wanyama wa jamii ya paka wanaopenda ujamii zaidi na wanahishi katika vikundi vikubwa vinavyoitwa proizi",
+          "seconds": 16.74,
+          "latency": 6.53
+        }
+      }
+    },
+    "fl-sw-m-00011.wav": {
+      "reference": "Sharubati ya kabichi hubadilisha rangi kulingana na uasidi au ubesi (ualkali) wa kemikali.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Sharubati ya kibiti, wabadili sharaangi kulingana na wa sidi wa ubesi. Wa wakali wa kemikali",
+          "seconds": 13.5,
+          "latency": 2.84
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Sharubati ya kibiti ubadilisha rangi kulingana na Wasidi wa Ubesi. Wakali wakemikali.",
+          "seconds": 13.5,
+          "latency": 3.36
+        }
+      }
+    },
+    "fl-sw-m-00012.wav": {
+      "reference": "Kulingana na shirika la nyuklia la Japan, mionzi, cesiamu na iodini zimetambuliwa kiwandani.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Kulingara na shirika la njupiliya la japan mionzi Sesi yamo la iodini zime tabuliwa kikwandani",
+          "seconds": 13.74,
+          "latency": 2.82
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kulingara na shirika la nyuklia la Japan mionzi, sesiamu la iodini zimetambuliwa kiwandani.",
+          "seconds": 13.74,
+          "latency": 3.35
+        }
+      }
+    },
+    "fl-sw-m-00016.wav": {
+      "reference": "Mabondia wenzake pia walimuombeleza Luna.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Mabondia wa enzake piya wali muo mbeleza luna",
+          "seconds": 8.4,
+          "latency": 2.54
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Mabondia wenzake pia walimuombeleza luna",
+          "seconds": 8.4,
+          "latency": 3.04
+        }
+      }
+    },
+    "fl-sw-m-00017.wav": {
+      "reference": "Maeneo mapana upande wa juu wa kaskazini hayana idadi kubwa ya watu na baadhi yake nyika isiyokuwa na watu.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Maine mapana upande waju wa kaskazeni haiana i dadi kubo yawatu na bahadze ya ke mika isiukua nawat.",
+          "seconds": 13.8,
+          "latency": 2.88
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Maeneo mapana upande wa juu wakaskazini hayanahidadi kubwa ya watu na baadhi yake nika isiyokuwa na watu",
+          "seconds": 13.8,
+          "latency": 3.85
+        }
+      }
+    },
+    "fl-sw-m-00018.wav": {
+      "reference": "Kipindi ambacho matukio yalitokea kwa kawaida hujulikana kama Enzi za Juu za kati, kipindi katika historia ya Ulaya katika Karne za 11, 12, na 13 (1000-1300 Baada ya Kristo).",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Kipindi ambacha maduki ya li tokia kukawida hujulika nakama enzi za juza kati Kipindi katika istoliya yawlaia, katika karne za kumina moja, komina beli na kuminatatu Moka elfumoja haddi elfumoja miyatatu bada ya kristo",
+          "seconds": 21.48,
+          "latency": 4.6
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kipindi ambacho matokeo yalitokea kwa kawaida hujulikana kama enzi za juu za kati Kipindi katika historia ya Ulaya katika karne za kumi na moja kumi na mbili na kumi na tatu",
+          "seconds": 21.48,
+          "latency": 3.71
+        }
+      }
+    },
+    "fl-sw-m-00020.wav": {
+      "reference": "Watoto huwekwa kwenye Huduma ya Malezi kwa sababu nyingine nyingi ambazo huanzia kutelekezwa hadi kudhulumiwa na hata unyang’anyi.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Wachutu wakwa kwenye hudumu maia melezi kwa sababun ningi na ningi ambazo huwanzea kuchike lezu wa hadiku dulumi wa nahata unyangani.",
+          "seconds": 12.42,
+          "latency": 5.11
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Watoto huwekwa kwenye huduma ya malezi kwa sababu nyingine nyingi ambazo huanzia kutkelezwa hadi kuthulumiwa na hata unyangaji",
+          "seconds": 12.42,
+          "latency": 3.5
+        }
+      }
+    },
+    "fl-sw-m-00022.wav": {
+      "reference": "Nomino zote, ikiwemo Sie kwa wewe, daima huanza kwa herufi kubwa, hata katika katikati mwa sentensi.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Numinozote ikivemo siya kwawewe daima huwanza kuhirufi kubua hata katika katikati moa sentensii.",
+          "seconds": 14.4,
+          "latency": 3.69
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Numino zote ikiwemo siye kwa wewe daima huanza kwa herufi kubwa hata katika katikati mwasintensi.",
+          "seconds": 14.4,
+          "latency": 3.35
+        }
+      }
+    },
+    "fl-sw-m-00023.wav": {
+      "reference": "Hali kali ya hewa ni neno la kawaida kwa hali yoyote hatari ya hali ya hewa na ina uwezo wa kusababisha uharibifu, usumbufu mkubwa wa kijamii, au kupotea kwa maisha ya mwanadamu.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Hali kali ya hewa, nineno lakawida ku hali yote hatari ya hali ya he wa Ina wezo waksababisha, uharibifu, usumbufu, umkubo wa kijami Ako poteya kumaisya ya onadamu",
+          "seconds": 15.9,
+          "latency": 4.18
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Halikali ya hewa ni neno la kawaida kwa hali yoyote hatari ya hali ya heva ina uwezo wa kusababisha uharibifu kusumbufu mkubwa wa kijamii au kupotea kwa maisha ya wanadamu.",
+          "seconds": 15.9,
+          "latency": 3.81
+        }
+      }
+    },
+    "fl-sw-m-00024.wav": {
+      "reference": "Tafsiri nyingi za udhibitisho wa kiteknolojia zinashirikisha maoni mawili ya jumla: kwamba maendeleo ya teknolojia yenyewe hufuata njia zaidi ya ushawishi wa kitamaduni au kisiasa, na teknolojia hiyo kwa upande ina \"athari\" kwa jamii ambazo ni za asili, badala ya hali ya kijamii.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Tafsiri ningiza wadibiti shu wa ki teknologia zena shirikisha maoni mawili ya jumla Kwa mba mendelio ya teknologia inyewe kufua tengia zeydi yawusha wishi wa kitema duni awkisi asa Na teknologia hiyo kuopanen na atari kuwa jamini ambazeni zaasili badalaya halia tijami",
+          "seconds": 23.34,
+          "latency": 4.34
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kafsiri nyingi za utikitisho wa kitakiniolojia zinashirikisha maoni mawili ya jumla kwamba maendeleo ya teknolojia yenyewe hufuata injia zaidi ya ushawishi wakitamaduni au kisiasa na teknolojio hiyo kwa upande na hatari kuwa jamii ambazo ni za asili badala ya hali ya kijamii",
+          "seconds": 23.34,
+          "latency": 4.33
+        }
+      }
+    },
+    "fl-sw-m-00025.wav": {
+      "reference": "Pia alishambulia chochote kilichoingia majini; hata dinosau mkubwa kama vile T. rex hangejimudu dhidi yake.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "tia alishambuliya chuchu tu keli chiungi ya majinin hatadi nasaum kubo kamawile 3 reks hangi jimudo vedi ake",
+          "seconds": 13.62,
+          "latency": 3.54
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Pia alishambulia chochote kilichoingia majini hata dinasao mkubwa kama vile terex hangi jimudu vidhi yake",
+          "seconds": 13.62,
+          "latency": 3.35
+        }
+      }
+    },
+    "fl-sw-m-00026.wav": {
+      "reference": "Japo kwa kiwango kizuri Goma ni salama, ziara zozote nje ya Goma zinapaswa kuchunguzwa ili kufahamu hali ya mapigano yanayoendelea katika jimbo la Kaskazini mwa Kivu.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "ya ko kwa kiwam gukizuri goma ni salama ya razazote hendze yagoma na taso ako kunduzua dikufahamu halia mu pindamo naiyendelea katika jimbo wala katsukafi mwaki",
+          "seconds": 17.16,
+          "latency": 3.74
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "japo kuwakiwa mgu kizuri ngoma ni salama jarazozote nje ya ngoma zinapaswa kufinguzi wa likufahamu hali yaa mpindamo inayondelea katika jimbo walakatikafini mwakili",
+          "seconds": 17.16,
+          "latency": 3.94
+        }
+      }
+    },
+    "fl-sw-m-00027.wav": {
+      "reference": "Uropa ni bara ambalo ni dogo kiasi lakini lina nchi nyingi huru. Katika hali ya kawaida, kusafiri kupitia nchi nyingi kungemaanisha kulazimika kufanya maombi ya visa na udhibiti wa pasipoti mara nyingi.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Europa ni bara ambalo ni dogu kiasi lakini li na nchi ningi huru Katika halia kawahida kusafiri kupiti anchi ningi, huru maalisha Kula zimnika kufanya maumbib Na visa na ubibi ti wa pasipoti maraningi",
+          "seconds": 20.34,
+          "latency": 3.97
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Uropa ni bara ambalo ni ndogo kiasi lakini linanchi nyingi huru.Katika hali ya kawaida kusafiri kupitia nchi nyingi hulimaanisha kulazimika kufanya maumbi na visa na uvibiti wa pasipoti mara nyingi",
+          "seconds": 20.34,
+          "latency": 3.99
+        }
+      }
+    },
+    "fl-sw-m-00029.wav": {
+      "reference": "Kwa mfano, umbizo la upigaji picha tuli wa kawaida zaidi duniani ni milimita 35, ambayo ndiyo iliyokuwa saizi kuu ya filamu katika zama za sinema za kikale.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Konfano, umbezo la upigaji pichu tuliu wa kawahida zahidi dunia ni milimeter telatina tanu Ambayon diyo ina yokuwa saizi kuya filamu katika zamaza sinema zaki kali",
+          "seconds": 19.56,
+          "latency": 3.63
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kwa mfano, umbezo la upigaji picha tuli wa kawaida zaidi duniani ni milimita thelathini na tano. Ambayo ndio inayokuwa saizi kuu ya filamu katika zama za sinema za Kikali",
+          "seconds": 19.56,
+          "latency": 3.74
+        }
+      }
+    },
+    "fl-sw-m-00030.wav": {
+      "reference": "Kwa kipindi cha majuma mawili tu vikosi vya Marekani na Ufaransa Huru vilikuwa vimekomboa Ufaransa kusini na vilikuwa vikielekea Ujerumani.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Kwa kipindi chamanjuma mawili tu vikosi vi Amerikanin na Faraensa Huru, vilikuva vi Mekomboa, Faraensa Kosene na vilikuva vikiya lekea Uje Romani.",
+          "seconds": 16.38,
+          "latency": 3.67
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kwa kipindi cha majuma mawili tu vikosi vya Marekani na Ufaransa huru vilikuwa Vimekomboa, Ufaransa Kusini na vilikuwa vikelekea Ujerumani.",
+          "seconds": 16.38,
+          "latency": 3.49
+        }
+      }
+    },
+    "fl-sw-m-00032.wav": {
+      "reference": "Mimea inaonekana bora ikiwa katika mazingira ya asili, kwa hivyo epuka kishawishi cha kutoa hata kiolezo \"kimoja tu\".",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "kwa hibyo e puka kisha wishi ja utoa ata ki elozo kimodya tu.",
+          "seconds": 13.2,
+          "latency": 3.29
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "naonekana bora ikiwa katika mazingira ya asili kwa hivyo ipuka kisha wishi cha kutoaata kielozo kimoja tu",
+          "seconds": 13.2,
+          "latency": 3.26
+        }
+      }
+    },
+    "fl-sw-m-00033.wav": {
+      "reference": "Hakuweka kiwango cha kukatwa, akisema itafanywa kulingana na pato la kiuchumi la China.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Ha kuweka kiwangu chaku katua Ali sema itafanya kulingana na pato la Kinchumi, Lachina",
+          "seconds": 12.78,
+          "latency": 3.2
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Hakuweka kiwango cha kukatu alisema itafanywa kulingana na pato la kimchumi la china",
+          "seconds": 12.78,
+          "latency": 3.18
+        }
+      }
+    },
+    "fl-sw-m-00034.wav": {
+      "reference": "Kama ilivyo na Mbuga zote za Wanyama za Kitaifa Kusini mwa Afrika, kuna malipo ya kila siku ya uhifadhi na kiingilio.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Kamai livo na mbuba zoteza wa nyama za kitaifu akusini muaafrika kunamalipo ya kilasi kuya ufadili waki ingilio",
+          "seconds": 14.46,
+          "latency": 3.32
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "kama ilivyo na mbuga zote za wanyama za kitaifa kusini Mwafrika kuna malipo ya kila siku ya ufadhili wa Kiingilio",
+          "seconds": 14.46,
+          "latency": 3.48
+        }
+      }
+    },
+    "fl-sw-m-00035.wav": {
+      "reference": "Bandari ilikuwa sehemu ya kutokabiliana maarufu kwa nevi mnamo 1889 wakati meli saba kutoka Ujerumani, Marekani na Uingereza zilikataa kuondoka kwenye bandari.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Bandari ilikuwa sehemu ya kutoka biliana maarufu kwanemi mnamo mo Moko elfmoja miyanani na temanini na tisa Wakati meili saba kutokaw ujeremani merekari na ingerreza zeli kata kuondoka kunye bandari",
+          "seconds": 19.32,
+          "latency": 3.87
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Bandari ilikuwa sehemu ya kutokabiliana maarufu kwa nevi mnamo mwaka elfu moja mia nane na themanini na tisa wakati meli saba kutoka ujerimani Marekani na Uingereza zilikataa kuondoka kwenye bandari",
+          "seconds": 19.32,
+          "latency": 3.88
+        }
+      }
+    },
+    "fl-sw-m-00036.wav": {
+      "reference": "Makanisa zaidi ya jadi huwa na Mkesha wa Pasaka usiku wa Jumamosi wakati wa wikendi ya Pasaka, waumini wakisherehekea saa sita kamili za usiku kuadhimisha ufufuo wa Kristo.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Makani sa zahidi ya jadi huwan namu keisha wa pasaka usikuwa juwamusi O katua wikendiya pa saka, omini wa kisherekea sa asita kamili Za usikuwa dirisha ufufuwa wa Cristo",
+          "seconds": 16.08,
+          "latency": 3.71
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Makanisa zaidi ya jadi huwa na mkesha wa Pasaka usiku wa juamusi wakati wa uikendi ya Pasaka umini Wakisherikea saa sita kamili za usiku kwa dhirisho ufufuwa Wakristo",
+          "seconds": 16.08,
+          "latency": 3.74
+        }
+      }
+    },
+    "fl-sw-m-00037.wav": {
+      "reference": "Hakuna ufafanuzi wa kijumla kuhusu ni bidhaa zipi za viwandani ni za kale. Baadhi ya mashirika ya ushuru hufafanua bidhaa zenye zaidi ya miaka 100 kuwa za kale.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Ako na wufofanuzi wa kijumla kuhusu bida ziti zafiwandani nizakale Bahari ya mashirekaya ushuru wufofanuwa bida zini zaidi yamaika miya mojaku wa zakale",
+          "seconds": 16.38,
+          "latency": 3.62
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "akuna hufufanuzi wa kijumla kuhusu bidhaa ziti za viwandani ni zakale baadhi ya mashirika ya ushuru hufufanyua bidhaa zenyezaidi yameka mia moja kuwa zakale",
+          "seconds": 16.38,
+          "latency": 3.73
+        }
+      }
+    },
+    "fl-sw-m-00038.wav": {
+      "reference": "Chini ya maria huwa nyembamba lakini nzito chini ya nyanda za juu.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Chiniya Maria Wanyembamba lakini nzito chini Zanyanda zaju",
+          "seconds": 9.72,
+          "latency": 3.12
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "chini ya maria wanyambamba lakini nzito chini za nyanda za juu",
+          "seconds": 9.72,
+          "latency": 3.03
+        }
+      }
+    },
+    "fl-sw-m-00039.wav": {
+      "reference": "Chakula rahisi cha jioni, hasa wakati wa kiangazi, huwa ni Pa ambi Oli: Mkate wa mafuta ya mizeituni, nyanya, na viungo vingine vinavyopatikana kama vile jibini na samakituna.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Chakula rahisi chagioni hasawa katua kiyangazi huwani pa ambi oli. Mkatiwa mafuta ya mizzei tuni, mianya na viungo vinginevi na biyapatikana kamavile jibini nasama kituna",
+          "seconds": 19.08,
+          "latency": 3.73
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Chakula rahisi cha jioni hasa wakati wa kiongazi huwa ni pa ambioli mkate wa mafuta ya mizeituni mianya na viungo vingine vinavyopatikana kama vile jibini na samaki tuna",
+          "seconds": 19.08,
+          "latency": 3.62
+        }
+      }
+    },
+    "fl-sw-m-00040.wav": {
+      "reference": "Uwe mwangalifu kitambaa kisiwe moto sana (kwani inaweza kusababisha urukaji, au katika hali mbaya zaidi, kuchoma).",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Uwe mongalifu kitamba kisiwe moto sana. Kwa ni inareza kusabubisha urukaji awka tika halimdaya zahidi kuchoma",
+          "seconds": 13.86,
+          "latency": 3.31
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Uwe mwangalifu kitambaa kisive moto sana kwani inaweza kusababisha urukaji au katika hali mbaya zaidi kuchoma",
+          "seconds": 13.86,
+          "latency": 3.36
+        }
+      }
+    },
+    "fl-sw-m-00041.wav": {
+      "reference": "Jinsi idadi ya Rossby inavyokuwa ndogo, ndivyo nyota zinapungua kuwa wa utendaji kwa kuzingatia mabadiliko ya sumaku.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Jinsi idadi ya rosbai ina viwa kua, ndawu gondivio nyotez na wupungo kua na tendaji kwa kuzingatia ma batili ko yasumaku",
+          "seconds": 13.2,
+          "latency": 3.39
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Jinsi idadi ya Roseby inavyokuwa ndogo ndivyo nyote zina vyopungua kuwa na tendaji kwa kuzingatia mabadiliko ya sumaku",
+          "seconds": 13.2,
+          "latency": 3.38
+        }
+      }
+    },
+    "fl-sw-m-00042.wav": {
+      "reference": "Katika baadhi ya maeneo mengine kuchemsha maji kwa dakika moja kunatosha, kwingineko dakika kadhaa zitahitajika.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Katika bahari ya maine o mengi kuchem shamaji kwa dakika moja kunatoza Kwingine ko dakika kada zina hitaji ka",
+          "seconds": 13.62,
+          "latency": 3.2
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Katika bahari ya maeneo mengi kuchemsha maji kwa dakika moja kunatosha kwingineko dakika kadhaa zinaitajika",
+          "seconds": 13.62,
+          "latency": 3.28
+        }
+      }
+    },
+    "fl-sw-m-00043.wav": {
+      "reference": "Yaelekea mbuzi walianza kufugwa takriban miaka 10,000 iliyopita katika Milima ya Zagrosi ya Irani.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "ya lekea mupuzi ualianza kufugwa takriban miakarefukumi ilopita katikamilema za zagrosi yairani.",
+          "seconds": 12.72,
+          "latency": 3.28
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "yalekea mbuzi walianza kufugwa takribanu ya karifukumi iliyopita katika milima za zagrosi ya irani",
+          "seconds": 12.72,
+          "latency": 3.49
+        }
+      }
+    },
+    "fl-sw-m-00044.wav": {
+      "reference": "Apia ni mji mkuu wa Samoa. Mji huo uko kwenye kisiwa cha Upolu na lina watu chini ya 40,000.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Apia ninjim ku wa sumoa Nmjihu uko kunye kisiwa chawpolo Na lina watu chinia elfo arbeini",
+          "seconds": 11.52,
+          "latency": 3.26
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "apia ni mji mkuu wa somoa mji huo huko kwenye kisiwa cha upolo na lina watu chini ya elfu arobaini",
+          "seconds": 11.52,
+          "latency": 3.35
+        }
+      }
+    },
+    "fl-sw-m-00046.wav": {
+      "reference": "Tangu mwaka wa 1966 Sandabani zimekuwa mbuga za wanyama pori, na inakadiriwa kuwa sasa kuna chui 400 wa Royal Bengal na kulungu takribani 30,000 katika eneo hilo.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "tangu muakawa ilsmoja miatisa sitina sita standabani ziniku wa mbuga za onyama bori naina kerdiva kuwasasa kunachui amiaine waroel pengal na kulungu takribani elfu salatini katikaine ohilo",
+          "seconds": 23.7,
+          "latency": 3.79
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Tangu mwaka wa alismoja mia tisa sitini na sita Sandabani zimekuwa mbuga za unyamamburi Naina ya kerdiwa kuwasasa kuna chui ameania wawaroe Alpengal na kunungu takribani elfu salafiri katika eneo hilo",
+          "seconds": 23.7,
+          "latency": 4.03
+        }
+      }
+    },
+    "fl-sw-m-00048.wav": {
+      "reference": "Kwa ujumla, tabia mbili zinaweza kuibuka wakati wasimamizi wanaanza kuwaongoza wenzao wa awali. Kwa upande mmoja watajaribu kujinasibisha kama ‘‘mmojawapo wa wanaume’’ (au wanawake).",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Kwao jumla tabi ambili zinaweza kui buka wakati wa simamizi wa naanza kuanguaza wenzawa wa awali Kupande moja watanjerebu kujinasi bisha kamama moja wa po wa wanawame Anguwanawake",
+          "seconds": 19.98,
+          "latency": 3.92
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kwa ujumla, tabia mbili zinaweza kuibuka wakati wa simamizi wanazawa kuwangoza wenzao wa awali. Kwa upande mmoja watajaribu kujinasidisha kama mojawapo wa wanaume au wanawake.",
+          "seconds": 19.98,
+          "latency": 3.67
+        }
+      }
+    },
+    "fl-sw-m-00051.wav": {
+      "reference": "Nadharia hizi huangalia ni nini kinachowahusu watu fulani ambacho huwafanya watake vitu wanavyofanya na ni mambo gani katika mazingira yao yanayowafanya kufanya au kutofanya mambo fulani.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Nadariya hizi huangalia ni nini, kinajo wahusu wa tufulani ampacho wafanya watakebitu wanavio fanyana nimambogani katika majengira yao yana yo afanya kufanya awkutufanya mambo fulani",
+          "seconds": 18.84,
+          "latency": 3.81
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Nadharia hizi huangalia nini kinajowahusu watu fulani ya mpacho wafanya watake vitu wanavyofanya na ni mambo gani katika majingira yao yanayowafanya kufanya au kutofanya mambo fulani",
+          "seconds": 18.84,
+          "latency": 3.89
+        }
+      }
+    },
+    "fl-sw-m-00053.wav": {
+      "reference": "Setalaiti ilitumwa angani kwa kutumia roketi. Wanasayansi hutumia darubini angani kwa sababu anga ya dunia huvuruga sehemu ya nuru na mtazamo wetu.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Sitalaiti ilitu muwa angani kwa kutumia roketi, muna sayansi utumia darubini angani kwasababu angaya ya duniya huvurugasi hemu ya nuru na mutazama weitu.",
+          "seconds": 13.08,
+          "latency": 3.95
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Sitlite ilitumwa angani kwa kutumia roketi mwanasayansi hutumia darubini angani kwasababu anga ya dunia huvuruga sehemu ya nuru na mtazama waitu",
+          "seconds": 13.08,
+          "latency": 3.56
+        }
+      }
+    },
+    "fl-sw-m-00054.wav": {
+      "reference": "Likiwa juu ya mojawapo ya milima kaskazini mwa Mecca, pango hilo limetengwa kabisa na ulimwengu.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Lekiwa ju mojawa po ya milima kaskazeni moa meka pango hilo li metiangu wa kabisa na ulimo yungu.",
+          "seconds": 12.9,
+          "latency": 3.84
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Likiwa juu mojawapo ya mlima kaskazini Mwameka pango hilo limetengwa kabisa na ulimwengo",
+          "seconds": 12.9,
+          "latency": 3.32
+        }
+      }
+    },
+    "fl-sw-m-00055.wav": {
+      "reference": "Pia pengine ungetaka kushauriana na ushauri wa serikali bali na yako, lakini ushauri wao umeundiwa raia wao.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Na pengene unge takak kushauriara na usyaori wa selekal yun bali na yako Nakini usyaori waw ume uliwa raya wawa",
+          "seconds": 11.88,
+          "latency": 4.19
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "na pengine uketaka kushauriana na ushauri wa serikali mbali na yako lakini ushauri wow umeundiwa raia wow",
+          "seconds": 11.88,
+          "latency": 3.3
+        }
+      }
+    },
+    "fl-sw-m-00056.wav": {
+      "reference": "Mwanariadha wa mambo anuwai, simbamarara anaweza kupanda (ingawa si vizuri), kuogelea, kuruka mbali sana na kuvuta kwa nguvu mara tano ya zile za mwanamume mwenye nguvu.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Monari yadama mamu anua'i, simba marara anaweza kupanda ingawa siwizuri kuogelea, kurukamba li sana na kuvota kwanguvu maratano yazile za muanaume monyengubu.",
+          "seconds": 17.82,
+          "latency": 4.33
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Mwanariedha wa mambo anuwahi Simba Mara anaweza kupanda ingawa sivizuri kuogelea kuruka mbali sana na kuvuta kwa nguvu maratano ya zile za mwanaume Mwenye nguvu",
+          "seconds": 17.82,
+          "latency": 3.96
+        }
+      }
+    },
+    "fl-sw-m-00057.wav": {
+      "reference": "Ripoti hiyo inashutumu vikali karibu kila kipengele cha sera ya sasa ya Mtendaji kuhusu Iraki na inahimiza ubadilishaji wa mwelekeo mara moja.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Hipoti hiwa inashutumu vikali karibu kila wipengale chasera ya sasa e amtendaji kuhusu iraki naina. Himiza u badilishaji wa moelike o maramoja",
+          "seconds": 15.24,
+          "latency": 3.96
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Hipoti hiyo inashutumu vikali karibu kila vipengele chasera ya sasa ya mtendaji kuhusu Iraki na inahimiza ubadilishaji wa moelekewa maramoja",
+          "seconds": 15.24,
+          "latency": 3.67
+        }
+      }
+    },
+    "fl-sw-m-00058.wav": {
+      "reference": "Baada ya bwawa kujengwa mwaka wa 1963, mafuriko ya msimu ambayo yangeenea kote yalisimamishwa.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Paada ya mabua waku jengu wa moka wa ilfumoja miya tisa siti na tatu Mufuriko yamisimu ambayangene kote alisi mamishwa",
+          "seconds": 13.86,
+          "latency": 3.87
+        },
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Baada ya mabowa kujengwa mwaka wa elfu moja mia tisa sitini na tatu mafuriko ya misimu ambayo yagenea kote alisimamishwa",
+          "seconds": 13.86,
+          "latency": 3.36
+        }
+      }
+    }
+  }
+}

@@ -28,6 +28,7 @@ from typing import Callable, Optional
 
 import numpy as np
 
+from bonga.agreement import LocalAgreement
 from bonga.audio.vad import UtteranceDetector, Utterance, VADConfig
 from bonga.config import AudioConfig, SAMPLE_RATE
 from bonga.pipeline import BongaPipeline, PipelineResult
@@ -128,6 +129,13 @@ class StreamingSession:
         # that is visibly provisional and gets replaced.
         self.partial_model = partial_model
         self.partial_every = partial_every
+        # Each partial decode re-reads the whole sentence so far, so the
+        # raw hypotheses rewrite themselves every tick. LocalAgreement
+        # turns that stream into a settled prefix plus a flickering tail,
+        # which is the difference between live captions you can read and
+        # live captions you cannot.
+        self.agreement = LocalAgreement()
+        self.partial_cost = 0.0
         self._partial_asr = None
         self._partial_thread: Optional[threading.Thread] = None
         self._partial_lock = threading.Lock()
@@ -263,12 +271,31 @@ class StreamingSession:
                 asr = self._ensure_partial_asr()
                 if asr is None:
                     return
+                began = time.perf_counter()
                 transcript = asr.transcribe(audio)
+                cost = time.perf_counter() - began
+                # The caption cannot refresh faster than one decode, and
+                # Whisper's encoder always runs on a 30-second window, so
+                # this number does not fall as the sentence gets shorter.
+                # It is the real ceiling on how live the captions feel,
+                # and it belongs on screen rather than in a comment.
+                self.partial_cost = cost
                 if transcript.text.strip():
+                    added = self.agreement.feed(transcript.text)
                     self._emit(StreamEvent(
-                        "partial", text=transcript.text,
-                        meta={"seconds": round(audio.size
-                                               / self.audio_config.sample_rate, 1)}))
+                        "partial", text=self.agreement.text,
+                        meta={
+                            "seconds": round(audio.size
+                                             / self.audio_config.sample_rate, 1),
+                            # The page draws these two differently, and a
+                            # translator may act on `added` knowing it
+                            # will never be withdrawn.
+                            "settled": self.agreement.committed,
+                            "tentative": self.agreement.tentative,
+                            "added": added,
+                            "raw": transcript.text,
+                            "decode_ms": int(cost * 1000),
+                        }))
             except Exception:
                 pass       # provisional text is never worth an error
             finally:
@@ -279,6 +306,10 @@ class StreamingSession:
 
     def _collect(self, utterance: Utterance) -> None:
         """Hold an utterance, and send once it is worth a decode."""
+        # The utterance is over, so the live caption for it is over too.
+        # Without this the next sentence would be appended to the last
+        # one's settled prefix and nothing would ever be committed again.
+        self.agreement.reset()
         self._pending.append(utterance)
         self._pending_seconds += utterance.seconds
 
