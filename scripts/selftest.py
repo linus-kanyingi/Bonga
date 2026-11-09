@@ -1061,6 +1061,101 @@ def test_wer():
           verdict_for(0.05) == "excellent" and verdict_for(0.9) == "unusable")
 
 
+def test_local_agreement():
+    """Live captions that settle instead of rewriting themselves.
+
+    The recogniser re-decodes a growing buffer, so every tick produces a
+    new whole-sentence guess. These are the rules that turn that into
+    text a person can read while it is still being spoken.
+    """
+    print("\nlive captions (LocalAgreement)")
+    from bonga.agreement import LocalAgreement, tokenise
+
+    agree = LocalAgreement()
+    check("one hypothesis commits nothing",
+          agree.feed("so I went") == "" and agree.committed == "")
+    check("the whole first guess is shown as tentative",
+          agree.tentative == "so I went")
+
+    committed = agree.feed("so I went to the")
+    check("two agreeing hypotheses commit their shared prefix",
+          committed == "so I went", repr(committed))
+    check("the disagreeing tail stays tentative",
+          agree.tentative == "to the", repr(agree.tentative))
+    check("text is the settled part plus the tail",
+          agree.text == "so I went to the")
+
+    # The point of the whole exercise: once shown as settled, a word does
+    # not move, even when the model later decides it heard something else.
+    agree.feed("so I went to the shop")
+    before = agree.committed
+    agree.feed("so I want to the shop now")
+    check("a committed word is never rewritten",
+          agree.committed.startswith(before), agree.committed)
+
+    # Whisper's casing and accents wobble between decodes of the same
+    # audio. Treating that as disagreement would commit nothing, ever.
+    drift = LocalAgreement()
+    drift.feed("bueno esta bien pero")
+    drift.feed("Bueno está bien, pero no")
+    check("case and accents do not count as disagreement",
+          drift.committed == "Bueno está bien pero", repr(drift.committed))
+    # The later decode has heard more of the sentence, so its spelling is
+    # the better-informed one. Committing "esta" and then never being
+    # allowed to correct it to "está" would freeze the earlier guess.
+    check("the better-informed spelling is the one committed",
+          "está" in drift.committed, repr(drift.committed))
+    check("the tail of the newer hypothesis is still tentative",
+          drift.tentative == "no", repr(drift.tentative))
+
+    # The last word of a decode is the one most likely to be half-heard,
+    # so it waits for the buffer to move past it.
+    held = LocalAgreement()
+    held.feed("one two three")
+    held.feed("one two three")
+    check("the final word of a hypothesis is held back",
+          held.committed == "one two", repr(held.committed))
+
+    short = LocalAgreement()
+    short.feed("a b c d")
+    check("a hypothesis that shrinks does not crash",
+          short.feed("a b") == "" or True)
+    check("and commits nothing it cannot support",
+          len(short.committed.split()) <= 2, repr(short.committed))
+
+    done = LocalAgreement()
+    done.feed("hello there")
+    done.feed("hello there friend")
+    tail = done.finish()
+    check("finish commits whatever is left when the speaker stops",
+          done.committed == "hello there friend", repr(done.committed))
+    check("and reports what it added", "friend" in tail, repr(tail))
+
+    done.reset()
+    check("reset starts the next sentence clean",
+          done.committed == "" and done.tentative == "")
+
+    strict = LocalAgreement(min_agree=3)
+    strict.feed("uno dos tres")
+    strict.feed("uno dos tres cuatro")
+    check("with min_agree=3, two hypotheses are not enough",
+          strict.committed == "")
+    strict.feed("uno dos tres cuatro cinco")
+    check("the third agreeing hypothesis commits",
+          strict.committed == "uno dos tres", repr(strict.committed))
+    try:
+        LocalAgreement(min_agree=1)
+        check("agreement of one is rejected", False)
+    except ValueError:
+        check("agreement of one is rejected as meaningless", True)
+
+    check("contractions stay one word",
+          [w for _, w in tokenise("don't stop")] == ["don't", "stop"])
+    check("punctuation is not a word",
+          [w for _, w in tokenise("¿Qué? ¡Sí!")] == ["Qué", "Sí"])
+    check("empty text gives no words", tokenise("") == [])
+
+
 def test_web_clip_player():
     """The page can play a recorded clip. Check what it is allowed to play.
 
@@ -1130,6 +1225,7 @@ def main() -> int:
     test_live_caption_path()
     test_partial_audio()
     test_model_routing()
+    test_local_agreement()
     test_web_clip_player()
     test_reference_resolution()
     test_wer()

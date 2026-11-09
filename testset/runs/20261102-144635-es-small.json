@@ -1,0 +1,731 @@
+{
+  "when": "2026-11-02 14:46:35",
+  "models": [
+    "small"
+  ],
+  "source": "es",
+  "beam": 1,
+  "fallback": false,
+  "clips": {
+    "fl-es-f-00003.wav": {
+      "reference": "Los equipos de rescate antincendios lograron extinguir el fuego a las 11:35 p. m.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Los esquipos de rescate anti-incendios lograron extinguir el fuego a las 11.35 pm",
+          "seconds": 8.64,
+          "latency": 4.77
+        }
+      }
+    },
+    "fl-es-f-00006.wav": {
+      "reference": "En apenas dos semanas, las fuerzas norteamericanas y las de la Francia Libre habían logrado la liberación del sur de Francia y seguían rumbo a Alemania.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "En apenas dos semanas las fuerzas norteamericanas y las de la Francia libre habrían logrado la liberación del sur de Francia, y seguían rumbo Alemania.",
+          "seconds": 10.56,
+          "latency": 4.75
+        }
+      }
+    },
+    "fl-es-f-00008.wav": {
+      "reference": "Para ejemplificar, el formato de fotografía de imagen fija más habitual a nivel global es el de 35 mm, que fue el tamaño de película más utilizado hacia el final de la era de las películas analógicas.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Para ejemplificar, el formato de fotografía de imagen fija más habitual a nivel global es el 35 milímetros que fue el tamaño de película más utilizado hacia el final del era de las películas analógicas.",
+          "seconds": 16.98,
+          "latency": 4.17
+        }
+      }
+    },
+    "fl-es-f-00010.wav": {
+      "reference": "Aún quedan muchos hombres y mujeres con vida que sobrevivieron a su estadía en este lugar y muchos más que tuvieron seres queridos a los que asesinaron o trabajaron allí hasta su muerte, tanto judíos como no judíos.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Aunque eran muchos hombres y mujeres con vida que sobrevivieron a su estadía en este lugar Y muchos más que tuvieron seres queridos los que asesinaron o trabajaron allí hasta su muerte Tantos judíos como unos judíos",
+          "seconds": 14.34,
+          "latency": 3.95
+        }
+      }
+    },
+    "fl-es-f-00016.wav": {
+      "reference": "El chocolate caliente está a la altura de los estándares belgas. Los jugos frutales son costosos, pero deliciosos.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "El chocolate caliente está a la altura de los estándares belgas. Los jugos frutales son costosos pero deliciosos",
+          "seconds": 9.24,
+          "latency": 3.69
+        }
+      }
+    },
+    "fl-es-f-00019.wav": {
+      "reference": "Todos los sustantivos, así como el vocablo Sie para significar 'usted', llevan siempre su letra inicial mayúscula, aunque estén ubicados en el medio de la oración.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Todos los sustantivos, así como el vocablo C para significar Usted, llevan siempre su letra inicial mayúscula aunque estén ubicados en el medio de la oración.",
+          "seconds": 12.36,
+          "latency": 3.98
+        }
+      }
+    },
+    "fl-es-f-00022.wav": {
+      "reference": "Europa es un continente relativamente pequeño, pero con muchos países independientes. Bajo circunstancias normales, viajar por varios países significaría tener que gestionar solicitudes de visa y controles de pasaporte varias veces.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Europa es un continente relativamente pequeño pero con muchos países independientes. Bajo circunstancias normales viajar por varios países significaría tener que gestionar solicitudes de visa y controles de pasaporte varias veces",
+          "seconds": 16.2,
+          "latency": 3.92
+        }
+      }
+    },
+    "fl-es-f-00024.wav": {
+      "reference": "El satélite fue enviado al espacio a través de un cohete. Los científicos utilizan telescopios en el espacio, dado que la luz de la atmósfera de la Terra distorsiona parte de la luz y vista que tenemos.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "El satélite fue enviado al espacio a través de un cohete. Los científicos utilizan telescopios en el espacio, dado que la luz de la hemófera de la terra distorsiona parte de la luz y visita qué tenemos",
+          "seconds": 17.88,
+          "latency": 4.07
+        }
+      }
+    },
+    "fl-es-f-00026.wav": {
+      "reference": "El alimento de las plantas se genera con la energía solar, gracias a la fotosíntesis. Además, ellas nos ofrecen sombra.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "El alimento de las plantas se genera con la energía solar gracias a la fotosíntesis. Además, ellas nos ofrecen sombra.",
+          "seconds": 8.76,
+          "latency": 3.82
+        }
+      }
+    },
+    "fl-es-f-00034.wav": {
+      "reference": "Su fama de ser epicentro del lujo comenzó aproximadamente en 400 a. C y se extendió hasta aproximadamente 1100 d. C.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Su fama de ser epicentro del lujo comenzó aproximadamente en 400 a.C., y se extendió hasta aproximadamente 1100 a.D.",
+          "seconds": 10.62,
+          "latency": 3.61
+        }
+      }
+    },
+    "fl-es-f-00036.wav": {
+      "reference": "Actualmente, los anisópteros y los efemerópteros son los únicos insectos incapaces de doblar sus alas.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Actualmente los anisócteros y los efmeróctoros son los únicos insectos incapaces de doblar sus jalas.",
+          "seconds": 10.02,
+          "latency": 3.65
+        }
+      }
+    },
+    "fl-es-f-00038.wav": {
+      "reference": "No ha un criterio universal que determine cuándo un bien manufacturado puede ser considerado una antigüedad. Algunas agencias impositivas tienen establecido que los objetos de más de 100 años son antigüedades.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "No hay un criterio universal que determine cuando un bienmanufaturado puede ser considerado una antigüedad. Algunas agencias impositivas tienen establecido que los objetos de más de 100 años son antiguidades",
+          "seconds": 15.24,
+          "latency": 3.99
+        }
+      }
+    },
+    "fl-es-f-00040.wav": {
+      "reference": "Los expertos llegaron a la conclusión de que las materias oscuras se afectan entre sí al igual que lo hace la materia regular.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Los expertos llegaron a la conclusión de que las materias oscuras se afectan entre sí al igual que lo hace la materia irregular.",
+          "seconds": 8.64,
+          "latency": 6.32
+        }
+      }
+    },
+    "fl-es-f-00041.wav": {
+      "reference": "La semana pasada, METI anunció que Apple les había informado de 34 incidentes adicionales de sobrecalentamiento, que la compañía catalogó como «no graves».",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "La semana pasada, Meti anunció que Apple les había informado de 34 incidentes adicionales sobre calentamiento. Que la compañía catalogó como no graves.",
+          "seconds": 12.36,
+          "latency": 3.81
+        }
+      }
+    },
+    "fl-es-f-00045.wav": {
+      "reference": "El territorio de Hong Kong toma el nombre de la isla homónima, que es el destino gran parte de los turistas considera la atracción principal.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "El territorio de Hong Kong toma el nombre de la isla homónima, que es el destino gran parte de los turistas considera la atracción principal.",
+          "seconds": 10.26,
+          "latency": 3.63
+        }
+      }
+    },
+    "fl-es-f-00046.wav": {
+      "reference": "Atleta integral, el tigre tiene la habilidad de trepar (pero no demasiado bien), nadar, dar extensos saltos y jalar cinco veces más fuerte que una persona robusta.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Atleta integral. El tigre tiene la habilidad de tepar, pero no demasiado bien. Nadar. Dar estensos saltos y jalar cinco veces más fuerte que una persona robusta",
+          "seconds": 13.68,
+          "latency": 3.37
+        }
+      }
+    },
+    "fl-es-f-00051.wav": {
+      "reference": "Los Sundarbans han sido, desde 1966, un templo de la vida silvestre y se calcula que en la actualidad existen en el área 400 tigres reales de Bengala y unos 30 000 ciervos moteados.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Los hundarbans han sido desde 1966 un templo de la vida silvestre y se calcula que en actualidad existen en el área 400 tigres reales de vengala y unos 30.000 siervos moteados",
+          "seconds": 16.38,
+          "latency": 3.27
+        }
+      }
+    },
+    "fl-es-f-00054.wav": {
+      "reference": "Es posible que quiera consultar las recomendaciones de otros gobiernos, pero están pensadas para sus propios ciudadanos.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Es posible que quiera consultar las recomendaciones de otros gobiernos, pero están pensadas para sus propios ciudadanos.",
+          "seconds": 8.4,
+          "latency": 2.81
+        }
+      }
+    },
+    "fl-es-f-00058.wav": {
+      "reference": "Atacaba también a cualquier criatura que entrara en el agua: ni siquiera un dinosaurio tan enorme como el T. Rex era una amenaza para él.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "atacaba también a cualquier criatura que entrar en el agua ni siquiera un dinosaurio tan enorme como el T-Rex era una amenaza para él",
+          "seconds": 11.58,
+          "latency": 3.07
+        }
+      }
+    },
+    "fl-es-m-00000.wav": {
+      "reference": "El color del jugo de repollo se verá alterado en función de cuán ácida o básica (alcalina) sea la sustancia química.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "El color del jugo de repollo se verá alterado en función de cuál ácida o básica alcalina sea la sustancia química.",
+          "seconds": 10.32,
+          "latency": 2.94
+        }
+      }
+    },
+    "fl-es-m-00001.wav": {
+      "reference": "No se trata, sin embargo, de una experimentación, es una prueba que se usa para descartar una o más de las posibles hipótesis, haciendo preguntas y observaciones que guían la investigación científica.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "No se trata, sin embargo de una experimentación. Es una prueba que se usa para descartar una o más de las posibles hipótesis haciendo preguntas y observaciones que guían la investigación científica.",
+          "seconds": 12.96,
+          "latency": 3.27
+        }
+      }
+    },
+    "fl-es-m-00002.wav": {
+      "reference": "Por ejemplo, todos los años, los alumnos de la escuela Bennet en Carolina del Norte diseñan una página web acerca de su viaje a la capital del Estado y cada año la página se actualiza, pero se conservan en línea las versiones previas que en la forma de álbum de recuerdos.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Por ejemplo, todos los años los alumnos de la escuela Bennett en Carolina del Norte diseñan una página web acerca de su viaje a la capital del Estado. Y cada año la página se actualiza pero se conserva en línea las versiones previas",
+          "seconds": 24.96,
+          "latency": 2.96
+        }
+      }
+    },
+    "fl-es-m-00004.wav": {
+      "reference": "El espectáculo de luces y el sonido piramidal son una de las cosas más interesantes para los niños en la zona.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "El espectáculo de luces y el sonido piramidal son una de las cosas más interesantes para los niños en la zona.",
+          "seconds": 8.34,
+          "latency": 2.62
+        }
+      }
+    },
+    "fl-es-m-00005.wav": {
+      "reference": "Según ha informado la agencia nuclear de Japón, se ha encontrado cesio y iodo radioactivos en la planta.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Según ha informado la agencia nuclear de Japón, se han encontrado cesio y yodo radioactivos en la planta.",
+          "seconds": 13.44,
+          "latency": 2.71
+        }
+      }
+    },
+    "fl-es-m-00007.wav": {
+      "reference": "Las compañías grandes tienen sus propios aviones en algunas rutas, pero hubo un problema para las empresas más pequeñas y otras rutas.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Las compañías grandes tienen sus propios aviones en algunas rutas, pero hubo un problema para las empresas más pequeñas y otras rutas.",
+          "seconds": 9.12,
+          "latency": 2.74
+        }
+      }
+    },
+    "fl-es-m-00009.wav": {
+      "reference": "En la cúspide de una de las montañas al norte de La Meca, yace una cueva totalmente abstraída del resto del planeta.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "En la cúspide de una de las montañas al norte de La Meca, ya se ve una cueva totalmente abstraída del resto del planeta.",
+          "seconds": 9.24,
+          "latency": 2.74
+        }
+      }
+    },
+    "fl-es-m-00011.wav": {
+      "reference": "A causa de la topología submarina, el flujo de retorno se reúne en ciertas zonas de mayor profundidad y allí puede originarse una corriente rápida con dirección a aguas profundas.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "A causa de la topología submarina, el flujo del retorno se reúne en ciertas zonas de mayor profundidad y allí puede originarse una corriente rápida con dirección a aguas profundas.",
+          "seconds": 13.44,
+          "latency": 2.86
+        }
+      }
+    },
+    "fl-es-m-00012.wav": {
+      "reference": "Las iglesias más tradicionales suelen ofrecer una Vigilia Pascual el día sábado en la noche durante el fin de semana de la Pascua y, por lo general, las congregaciones dan inicio a las celebraciones por la resurrección de Cristo apenas llega la medianoche.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Las iglesias más tradicionales suelen ofrecer una vigilia pascual el día sábado en la noche durante el fin de la semana y a la páscoa. Y por lo general las congregaciones dan inicio a las celebraciones, por la resurrección de Cristo apenas llega a la medianoche",
+          "seconds": 21.66,
+          "latency": 3.27
+        }
+      }
+    },
+    "fl-es-m-00013.wav": {
+      "reference": "Todo en el Universo está hecho de materia, compuesta por partículas pequeñas denominadas átomos.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Todo en el universo está hecho de materia, compuesta por partículas pequeñas denominadas átomos.",
+          "seconds": 8.4,
+          "latency": 3.11
+        }
+      }
+    },
+    "fl-es-m-00014.wav": {
+      "reference": "Procure no dejar que la tela se caliente demasiado, ya que podría encogerse o, en casos extremos, quemarse.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Procure no dejar que la tela se caliente demasiado ya que podrían cogerse o en casos extremos quemarse",
+          "seconds": 7.62,
+          "latency": 3.57
+        }
+      }
+    },
+    "fl-es-m-00015.wav": {
+      "reference": "La segregación y la recombinación barajan la variación entre uno y otro generación tras generación.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "La segregación y la recombinación varajan la variación entre uno y otro generación tras generación.",
+          "seconds": 7.68,
+          "latency": 3.04
+        }
+      }
+    },
+    "fl-es-m-00017.wav": {
+      "reference": "El informe es sumamente crítico con prácticamente cada aspecto de la política vigente del poder ejecutivo en Irak, y apela a un cambio inmediato de dirección.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "El informe es sumamente crítico con prácticamente cada aspecto de la política vigente del poder ejecutivo en Irak y apela a un cambio inmediato de dirección.",
+          "seconds": 12.3,
+          "latency": 3.37
+        }
+      }
+    },
+    "fl-es-m-00018.wav": {
+      "reference": "El término clima severo refiere, en general, a cualquier fenómeno climático riesgoso que sea capaz de provocar daños, alteraciones sociales graves o la muerte de personas.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "El término clima severo refiere en general a cualquier fenómeno climático riesgoso que sea capaz de provocar daños, alteraciones sociales graves o la muerte de personas.",
+          "seconds": 17.28,
+          "latency": 3.29
+        }
+      }
+    },
+    "fl-es-m-00020.wav": {
+      "reference": "Las grandes áreas más hacia el norte están poco pobladas y algunas son tierras silvestres, casi inhabitadas.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Las grandes áreas más hacia el norte están poco pobladas y algunas son tierras silvestres y casi inhabitados.",
+          "seconds": 11.16,
+          "latency": 2.76
+        }
+      }
+    },
+    "fl-es-m-00021.wav": {
+      "reference": "Como en todas las reservas naturales de Sudáfrica, existen tarifas diarias para la conservación y de acceso al parque.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Como en todas las reservas naturales de Sudáfrica, existen tarifas diarias para la conservación y el parque.",
+          "seconds": 9.12,
+          "latency": 2.82
+        }
+      }
+    },
+    "fl-es-m-00023.wav": {
+      "reference": "Según la información que se filtró, el documento tratará sobre el conflicto fronterizo, que Palestina pretende resolver basándose en los límites vigentes en forma previa a la Guerra del Medio Oriente de 1967.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Según la información que se filtró, el documento tratará sobre el conflicto fronterizo Que Palestina pretende resolver basándose en los límites vigientes En forma previa a la guerra del Medio Oriente de 1967",
+          "seconds": 15.72,
+          "latency": 2.99
+        }
+      }
+    },
+    "fl-es-m-00025.wav": {
+      "reference": "En algunos, lugares basta con hervir agua durante un minuto, en otros, son necesarios varios más.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "En algunos lugares basta con hervir agua durante un minuto, en otros son necesarios varios más.",
+          "seconds": 9.12,
+          "latency": 2.72
+        }
+      }
+    },
+    "fl-es-m-00027.wav": {
+      "reference": "A menor número de Rossby, menor es la actividad de la estrella en relación con sus inversiones magnéticas.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "A menor número de rossby, menor es la actividad de la estrella en relación con sus inversiones magnéticas.",
+          "seconds": 8.76,
+          "latency": 2.86
+        }
+      }
+    },
+    "fl-es-m-00028.wav": {
+      "reference": "El día de ayer, Martelly juró en un nuevo Consejo Electoral Provisional (CEP, por sus siglas en inglés) de nueve miembros.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "El día de ayer Marteshi juró en un nuevo consejo electoral provisional, CEP por sus siglas ingles de nueve miembros.",
+          "seconds": 10.2,
+          "latency": 2.73
+        }
+      }
+    },
+    "fl-es-m-00029.wav": {
+      "reference": "También puede ser conveniente comprar una Wild Card que permite la entrada a selecciones de parques en Sudáfrica o a todos los Parques Nacionales del país.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "También puede ser conveniente comprar una wildcard que permite la entrada a selecciones de parques en Sudáfrica o todos los parques nacionales del país.",
+          "seconds": 12.6,
+          "latency": 2.8
+        }
+      }
+    },
+    "fl-es-m-00030.wav": {
+      "reference": "En 1889, el puerto fue el escenario de un nefasto enfrentamiento naval cuando siete barcos alemanes, americanos y e ingleses se negaron a salir del puerto.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "En 1889 el puerto fue el escenario de un defasto enfrentamiento naval cuando siete barcos alemanes americanos e ingleses se negaron a salir del puerto.",
+          "seconds": 13.32,
+          "latency": 2.8
+        }
+      }
+    },
+    "fl-es-m-00031.wav": {
+      "reference": "Según manifestara el superintendente de la policía, Chandra Shekhar Solanki, los acusados se presentaron ante el tribunal con sus rostros cubiertos.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Según manifestar el superintendente de la policía, Chandra, Shekhar y Solanki los acusados se presentaron ante el tribunal con sus rostros cobertos.",
+          "seconds": 11.22,
+          "latency": 3.02
+        }
+      }
+    },
+    "fl-es-m-00032.wav": {
+      "reference": "El elemento del determinismo cultural se encontraba muy presente en el romanticismo, según estudiosos como Goether, Fichte y Schlegel.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "El elemento del determinismo cultural se encontraba muy presente en el romanticismo, según estudiosos como Goethe, Fichte y Schegel.",
+          "seconds": 10.86,
+          "latency": 2.74
+        }
+      }
+    },
+    "fl-es-m-00033.wav": {
+      "reference": "Estas teorías analizan qué es lo que provoca que ciertas personas quieran las cosas que hacen y qué factores de su entorno los obligan a hacer o no determinadas cosas.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Estas teorías analizan qué es lo que provoca que ciertas personas quieran las cosas que hacen y qué factores de su entorno los obliga a hacer o no determinadas cosas.",
+          "seconds": 16.14,
+          "latency": 3.08
+        }
+      }
+    },
+    "fl-es-m-00035.wav": {
+      "reference": "Aerosmith canceló los conciertos pendientes de su gira.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Aerosmith canceló los conciertos pendientes de su gira.",
+          "seconds": 5.58,
+          "latency": 2.68
+        }
+      }
+    },
+    "fl-es-m-00037.wav": {
+      "reference": "Los luchadores compañeros de Luna también le rindieron homenaje.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Los luchadores compañeros de Luna también le rindieron homenaje.",
+          "seconds": 6.72,
+          "latency": 2.62
+        }
+      }
+    },
+    "fl-es-m-00039.wav": {
+      "reference": "Cuomo, de 53 años, asumió como gobernador al iniciar el año y el mes pasado suscribió un proyecto de ley que permite que personas de igual sexo a contraigan matrimonio.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Cuóvmo de 53 años asumió como gobernador al iniciar el año y el mes pasado suscribió un proyecto del EI que permite a las personas de igual sexo a contraean matrimonio.",
+          "seconds": 12.54,
+          "latency": 3.11
+        }
+      }
+    },
+    "fl-es-m-00042.wav": {
+      "reference": "Se acoge a los niños en hogares de guarda por una amplia variedad de motivos, desde negligencia hasta abuso e, incluso, extorsión.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Se acoge a los niños en hogares de guarda por una amplia variedad de motivos, desde negligencia hasta abuso e incluso extorsión.",
+          "seconds": 10.62,
+          "latency": 3.19
+        }
+      }
+    },
+    "fl-es-m-00043.wav": {
+      "reference": "Capital de Samoa, la ciudad de Apia se ubica en la isla de Upolu y cuenta con poco menos de 40 000 habitantes.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Capital de Samoa, la ciudad de Apia se busque en la isla de Opolu y cuenta con un poco menos de 40.000 habitantes",
+          "seconds": 9.36,
+          "latency": 2.81
+        }
+      }
+    },
+    "fl-es-m-00044.wav": {
+      "reference": "Los leones son los felinos que más socializan y su vida transcurre dentro de grupos de gran tamaño denominados manadas.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Los leones son los felinos que más socializan y su vida transcurre dentro de grupos de gran tamaño denominados manadas.",
+          "seconds": 9.96,
+          "latency": 2.61
+        }
+      }
+    },
+    "fl-es-m-00047.wav": {
+      "reference": "En general, pueden darse dos tipos de comportamiento cuando los gerentes comienzan a liderar a sus antiguos compañeros. De un lado del espectro, está el intento de continuar siendo «uno de los muchachos» (o muchachas).",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "En general pueden darse dos tipos de comportamiento cuando los gerentes comienzan a liderar a sus antiguos compañeros. De un lado el espectro está el intento de continuar siendo uno de los muchachos o muchachas",
+          "seconds": 18.3,
+          "latency": 2.93
+        }
+      }
+    },
+    "fl-es-m-00048.wav": {
+      "reference": "Al parecer, las cabras fueron domesticadas, por primera vez, hace unos 10 000 años, en los montes Zagros, en Irán.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Al parecer las cabras fueron domesticadas por primera vez hace unos 10.000 años en los Montesagros, en Irán",
+          "seconds": 10.08,
+          "latency": 2.62
+        }
+      }
+    },
+    "fl-es-m-00049.wav": {
+      "reference": "Es más delgada bajo los mares lunares y más gruesa bajo las tierras altas.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Es más delgada bajo los mares lunares y más gruesa bajo las tierras altas.",
+          "seconds": 10.44,
+          "latency": 2.71
+        }
+      }
+    },
+    "fl-es-m-00050.wav": {
+      "reference": "No mencionó una cifra para los recortes y manifestó que se harán en base a la producción económica de China.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "No mencionó una cifra para los recortes y manifestó que se harán en base a la producción económica de China.",
+          "seconds": 7.8,
+          "latency": 2.65
+        }
+      }
+    },
+    "fl-es-m-00052.wav": {
+      "reference": "Las plantas lucen mejor cuando están en un entorno natural, por eso, resista la tentación de arrancar «tan solo un» espécimen.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Las plantas lucen mejor cuando están en un entorno natural, por eso resista la tentación de arrancar tan sólo una especie.",
+          "seconds": 11.28,
+          "latency": 2.61
+        }
+      }
+    },
+    "fl-es-m-00053.wav": {
+      "reference": "El Pa amb Oli es una cena popular y sencilla, habitual sobre todo en el verano. Es un pan con aceite de oliva, tomate y cualquier otro ingrediente como queso o atún, entre otros.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "El pa amp oli es una cena popular y sencilla, habitual sobre todo en el verano. Es un pan con aceite de oliva tomate y cualquier otro ingrediente como queso u atún entre otros",
+          "seconds": 13.92,
+          "latency": 2.83
+        }
+      }
+    },
+    "fl-es-m-00055.wav": {
+      "reference": "Si bien Goma es bastante segura, cualquier visita al exterior debe ser considerada a fin de tomar conocimiento de la situación de los enfrentamientos que persisten en la provincia de Kivu del Norte.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Si bien goma es bastante segura, cualquier visita al exterior debe ser considerada a fin de tomar conocimiento de la situación de los enfrentamientos que persisten en la provincia de Kibu del Norte.",
+          "seconds": 12.48,
+          "latency": 2.86
+        }
+      }
+    },
+    "fl-es-m-00056.wav": {
+      "reference": "El período histórico europeo en el que se sitúan estos acontecimientos se conoce habitualmente como Alta Edad Media, entre los siglos XI, XII y XIII (es decir, entre los años 1000 y 1300 d. C.).",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "El período histórico europeo en el que se situan estos acontecimientos Se conoce habitualmente como alta edad media entre los siglos X, Y y X y Y Es decir, entre los años 1000 y 1300 DC",
+          "seconds": 17.04,
+          "latency": 2.99
+        }
+      }
+    },
+    "fl-es-m-00057.wav": {
+      "reference": "Casi todas las interpretaciones del determinismo tecnológico tienen en común dos ideas generales: que el desarrollo tecnológico en sí mismo se despliega por un camino independiente de cualquier influencia cultural o política y que, al mismo tiempo, la tecnología tiene «efectos» en las sociedades que son inherentes y no socialmente condicionados.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Casi todas las interpretaciones del determinismo tecnológico tienen en común dos ideas generales. Que el desarrollo tecnológico, en sí mismo se despliega por un camino independiente de cualquier influencia cultural o política y que al mismo tiempo la tecnología tiene efectos En las sociedades que son inerentes y no socialmente condicionados",
+          "seconds": 19.2,
+          "latency": 3.22
+        }
+      }
+    },
+    "fl-es-m-00059.wav": {
+      "reference": "Con la construcción de la presa en 1963, se frenaron las inundaciones estacionales que dejaban sedimentos a lo largo del río.",
+      "lang": "es",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Con la construcción de La Presa en 1963 se frenaron las inundaciones estacionales que dejaban sedimentos a lo largo del río.",
+          "seconds": 13.68,
+          "latency": 2.69
+        }
+      }
+    }
+  }
+}

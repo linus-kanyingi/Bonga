@@ -32,5 +32,9 @@ sentencepiece>=0.2.0
 sacremoses>=0.1.1
 
 # ---- web interface (Step 4) ----
+# [standard] is NOT optional: plain uvicorn cannot serve WebSockets, and the
+# entire page runs over one. Installing `uvicorn` alone gives you a page that
+# loads, a socket that answers 404, a browser that says "disconnected", and a
+# warning buried in the terminal. Ask how we know.
 fastapi>=0.110
-uvicorn>=0.27
+uvicorn[standard]>=0.27

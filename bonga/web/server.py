@@ -28,7 +28,9 @@ import glob
 import json
 import os
 import re
+import tempfile
 import threading
+import time
 from typing import Optional
 
 # FastAPI must be imported at MODULE level, not inside create_app().
@@ -40,11 +42,11 @@ from typing import Optional
 # symptom is a WebSocket that accepts and then closes instantly with no
 # error anywhere, which is about as unhelpful as failures get.
 try:
-    from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+    from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
     from fastapi.responses import FileResponse, JSONResponse
     FASTAPI_ERROR = None
 except ImportError as exc:      # the web UI is optional
-    FastAPI = WebSocket = WebSocketDisconnect = None
+    FastAPI = Request = WebSocket = WebSocketDisconnect = None
     FileResponse = JSONResponse = None
     FASTAPI_ERROR = exc
 
@@ -64,6 +66,12 @@ PROJECT = os.path.dirname(os.path.dirname(HERE))
 # and a demo of code-switched Spanish does not depend on the presenter
 # speaking Spanish.
 CLIP_FOLDERS = "testset*"
+
+# Audio the listener drops on the page. Kept outside the project, because
+# someone else's recording is not part of this repository and should not
+# quietly become part of it.
+UPLOADS = os.path.join(tempfile.gettempdir(), "bonga-web-uploads")
+MAX_UPLOAD = 25 * 1024 * 1024
 
 
 def result_payload(result) -> dict:
@@ -146,9 +154,17 @@ def clip_path(clip_id: str):
     if len(parts) != 2:
         return None
     folder, name = parts
+    if folder == "upload":
+        if not re.fullmatch(r"[A-Za-z0-9_.-]+", name):
+            return None
+        root = os.path.abspath(UPLOADS)
+        path = os.path.abspath(os.path.join(root, name))
+        if os.path.commonpath([root, path]) != root:
+            return None
+        return path if os.path.isfile(path) else None
     if not re.fullmatch(r"testset[A-Za-z0-9_.-]*", folder):
         return None
-    if not re.fullmatch(r"[A-Za-z0-9_.-]+\.wav", name):
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+\.(wav|mp3|m4a|flac|ogg)", name):
         return None
     root = os.path.abspath(PROJECT)
     path = os.path.abspath(os.path.join(root, folder, name))
@@ -176,15 +192,16 @@ class SessionManager:
             "expect": ["sw", "en"],
             "asr_model": None,
             "mt": "nllb",
-            "silence_ms": 1000,
-            "batch_seconds": 5.0,
+            "silence_ms": 500,
+            "batch_seconds": 2.0,
             "sensitivity": 3.5,
             "device": None,
-            "beam": 5,
+            "beam": 1,
             "hotwords": "",
             "partials": True,
             "partial_model": "tiny",
-            "patience": 1.6,
+            "partial_every": 1.0,
+            "patience": 0.6,
             "routing": True,
         }
         # Clip playback keeps its own pipeline so pressing Play on five
@@ -192,6 +209,8 @@ class SessionManager:
         self.clip_pipeline: Optional[BongaPipeline] = None
         self.clip_key = None
         self.clip_thread: Optional[threading.Thread] = None
+        self.preview_asr = None
+        self.preview_name = None
         self._lock = threading.Lock()
 
     # --- talking to the page ---------------------------------------------
@@ -316,6 +335,7 @@ class SessionManager:
                     coalesce_gap=float(settings.get("patience", 1.6)),
                     partial_model=(settings["partial_model"]
                                    if settings["partials"] else None),
+                    partial_every=float(settings.get("partial_every", 1.0)),
                 )
                 try:
                     stats = self.session.run()
@@ -382,6 +402,70 @@ class SessionManager:
         self.clip_pipeline, self.clip_key = pipeline, key
         return pipeline
 
+    def _stream_preview(self, audio, settings) -> None:
+        """Replay a recorded clip as if it were being spoken now.
+
+        The live path shows captions by re-decoding a growing buffer with
+        a small model and committing what two decodes agree on. A clip
+        arrives all at once, so none of that happens and the one feature
+        people most want to see is the one a file demo cannot show.
+
+        This walks the clip forward in real time and runs exactly the
+        same agreement over exactly the same kind of hypotheses, so what
+        you watch is the behaviour, not an animation of it.
+        """
+        from bonga.agreement import LocalAgreement
+        from bonga.asr.whisper_local import FasterWhisperASR
+        from bonga.config import ASRConfig
+
+        rate = AudioConfig().sample_rate
+        step = max(float(settings.get("partial_every", 1.0)), 0.4)
+        total = len(audio) / float(rate)
+        if total < step * 1.5:
+            return                      # too short to stream anything
+
+        if self.preview_asr is None or self.preview_name != settings["partial_model"]:
+            self.preview_asr = FasterWhisperASR(ASRConfig(
+                model_size=settings["partial_model"], beam_size=1,
+                temperature_fallback=False))
+            self.preview_name = settings["partial_model"]
+
+        agreement = LocalAgreement()
+        # The page starts the audio when it sees this, so the sound and
+        # the captions begin together rather than the audio starting
+        # while the first model is still loading.
+        self.broadcast({"type": "preview", "state": "start"})
+        clock = time.perf_counter()
+        at = step
+        while at < total:
+            # Keep to the clip's own timeline: if the decode took longer
+            # than the step, skip ahead rather than falling behind, which
+            # is what the live path does when the CPU cannot keep up.
+            behind = (time.perf_counter() - clock) - at
+            if behind < 0:
+                time.sleep(-behind)
+            began = time.perf_counter()
+            try:
+                transcript = self.preview_asr.transcribe(
+                    audio[:int(at * rate)])
+            except Exception:
+                return                  # a preview is never worth an error
+            cost = time.perf_counter() - began
+            if transcript.text.strip():
+                agreement.feed(transcript.text)
+                self.broadcast({
+                    "type": "partial",
+                    "text": agreement.text,
+                    "settled": agreement.committed,
+                    "tentative": agreement.tentative,
+                    "raw": transcript.text,
+                    "seconds": round(at, 1),
+                    "decode_ms": int(cost * 1000),
+                })
+            at += step
+            if time.perf_counter() - clock > total + 10:
+                return                  # the machine cannot keep up; stop
+
     def play(self, clip_id: str) -> None:
         """Run one recorded clip through the pipeline, as if just spoken.
 
@@ -427,6 +511,20 @@ class SessionManager:
                                 "seconds": round(seconds, 1),
                                 "pieces": 1, "backlog": 0})
 
+                if settings.get("partials"):
+                    try:
+                        self._stream_preview(audio, settings)
+                    except Exception as exc:
+                        # The preview is a nicety. Losing the actual
+                        # result to a missing small model would be
+                        # absurd, and that is exactly what happened on
+                        # a machine without the tiny weights cached.
+                        self.broadcast({
+                            "type": "warning",
+                            "text": f"live preview unavailable "
+                                    f"({type(exc).__name__}); the result "
+                                    f"below is unaffected"})
+
                 def heard(text, language=None):
                     self.broadcast({"type": "transcript", "text": text,
                                     "language": language or ""})
@@ -437,6 +535,7 @@ class SessionManager:
                         on_transcript=heard)
                     self.broadcast({"type": "result",
                                     **result_payload(result)})
+                    self.broadcast({"type": "preview", "state": "stop"})
                 except Exception as exc:
                     self.broadcast({"type": "status", "state": "error",
                                     "text": f"{type(exc).__name__}: {exc}"})
@@ -464,10 +563,22 @@ class SessionManager:
             })
 
         elif event.kind == "partial":
-            # Provisional: a small model's read of a sentence still being
-            # spoken. Replaced the moment the real transcript lands.
-            self.broadcast({"type": "partial", "text": event.text,
-                            "seconds": event.meta.get("seconds", 0)})
+            # A small model's read of a sentence still being spoken,
+            # split into the prefix that has stopped changing and the
+            # tail that has not. The page draws them differently; both
+            # are replaced when the real transcript lands.
+            self.broadcast({
+                "type": "partial",
+                "text": event.text,
+                "settled": event.meta.get("settled", ""),
+                "tentative": event.meta.get("tentative", event.text),
+                # The newest hypothesis with no agreement applied. Every
+                # word the model has heard, a tick earlier than the
+                # settled text, at the cost of rewriting itself.
+                "raw": event.meta.get("raw", event.text),
+                "seconds": event.meta.get("seconds", 0),
+                "decode_ms": event.meta.get("decode_ms", 0),
+            })
 
         elif event.kind == "transcript":
             # The words are known; translation is still running. Showing
@@ -527,6 +638,54 @@ def create_app():
     @app.get("/api/clips")
     def clips():
         return JSONResponse({"clips": clip_catalogue()})
+
+    @app.get("/api/audio")
+    def audio(clip: str = ""):
+        """The clip itself, so the page can play it while it transcribes.
+
+        Watching a transcript appear with no sound tells you nothing
+        about whether it is keeping up. The same guard as playback: a
+        clip id that does not resolve to a real testset or uploaded file
+        serves nothing.
+        """
+        path = clip_path(clip)
+        if path is None:
+            return JSONResponse({"error": "no such clip"}, status_code=404)
+        return FileResponse(path)
+
+    @app.post("/api/clip")
+    async def upload(request: Request):
+        """Accept one audio file from the page and make it playable.
+
+        A raw body rather than a multipart form, so the UI needs no
+        python-multipart and works on a machine with no network. The
+        file is written outside the project, under a name this server
+        chooses — the browser's filename is a hint, not a path.
+        """
+        data = await request.body()
+        if not data:
+            return JSONResponse({"error": "empty file"}, status_code=400)
+        if len(data) > MAX_UPLOAD:
+            return JSONResponse(
+                {"error": f"{len(data) // 1048576}MB is over the "
+                          f"{MAX_UPLOAD // 1048576}MB limit"},
+                status_code=413)
+
+        given = os.path.basename(request.headers.get("x-filename", "clip.wav"))
+        extension = os.path.splitext(given)[1].lower()
+        if extension not in (".wav", ".mp3", ".m4a", ".flac", ".ogg"):
+            return JSONResponse(
+                {"error": f"{extension or 'that'} is not an audio file this "
+                          f"can read — wav, mp3, m4a, flac or ogg"},
+                status_code=415)
+
+        os.makedirs(UPLOADS, exist_ok=True)
+        stem = re.sub(r"[^A-Za-z0-9_.-]", "_",
+                      os.path.splitext(given)[0])[:60] or "clip"
+        name = f"{stem}{extension}"
+        with open(os.path.join(UPLOADS, name), "wb") as fh:
+            fh.write(data)
+        return JSONResponse({"id": f"upload/{name}", "name": given})
 
     @app.websocket("/ws")
     async def socket(websocket: WebSocket):

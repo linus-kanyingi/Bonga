@@ -114,7 +114,17 @@ def reference_text(references: dict, key: str) -> str:
     return references.get(key, {}).get("text", "").strip()
 
 
+#: --source auto means "decide per clip", and it has to beat the
+#: references too. Without this, a references.json carrying lang="es"
+#: pinned Spanish on every clip whatever --source said, so the experiment
+#: "what happens if we DON'T pin the language" could not be expressed —
+#: the run came back byte-identical and looked like a null result.
+AUTO = "auto"
+
+
 def reference_lang(references: dict, key: str, fallback):
+    if fallback == AUTO:
+        return None
     return references.get(key, {}).get("lang") or fallback
 
 
@@ -258,9 +268,13 @@ def run_model(size: str, clips, references: dict, source, compute: str,
     from bonga.asr.whisper_local import FasterWhisperASR
 
     print(f"\n  --- {size} ---")
+    # "auto" is this script's word for "pin nothing". It is not a language
+    # code, and handing it to faster-whisper fails every clip with a list
+    # of the 99 codes it does accept.
+    pinned = None if source == AUTO else source
     asr = FasterWhisperASR(ASRConfig(
         model_size=size, compute_type=compute, beam_size=beam,
-        language=source, temperature_fallback=fallback,
+        language=pinned, temperature_fallback=fallback,
     ))
 
     results = {}
@@ -296,7 +310,9 @@ def main() -> int:
                    help="comma-separated whisper sizes")
     p.add_argument("--source", default=None,
                    help="pin the spoken language, e.g. sw or en. "
-                        "Strongly recommended.")
+                        "Strongly recommended. 'auto' pins nothing and "
+                        "overrides the per-clip labels in references.json, "
+                        "which is how you measure what the pin is worth.")
     p.add_argument("--compute", default="int8")
     p.add_argument("--beam", type=int, default=1)
     p.add_argument("--fallback", action="store_true",
@@ -375,8 +391,10 @@ def main() -> int:
                 for c in clips}
     if per_clip and None not in per_clip:
         print(f"  language  {', '.join(sorted(per_clip))} (pinned per clip)")
+        if args.source == AUTO:
+            print("  language  auto-detect, nothing pinned")
     else:
-        print(f"  language  {args.source or 'auto-detect (not recommended here)'}")
+        print(f"  language  {'auto-detect, nothing pinned' if args.source == AUTO else (args.source or 'auto-detect (not recommended here)')}")
     matched = [c for c in clips if reference_text(references,
                                                   os.path.basename(c))]
     if matched:
@@ -690,8 +708,22 @@ def main() -> int:
 
         # A note naming the clips, so the registry records WHAT was
         # measured and not only the number.
-        label = os.path.basename(str(args.clips)).replace("*", "").strip("-_.")
-        note = f"{scored} clips, {label or args.clips}"
+        #
+        # `scored` is a LIST, built per model inside the loop above, and
+        # using it here printed all 117 filenames into the suggested
+        # --register command. The count of clips that had a reference is
+        # `matched`, which is also what the header reports.
+        total_scored = len(matched)
+        # basename("testset_miami_audio\\*.wav") is ".wav", so the label
+        # used to be the word "wav". What identifies a test set is the
+        # folder, plus whatever the pattern narrowed it to — "testset sw"
+        # and "testset" are different measurements.
+        pattern = str(args.clips).replace("\\", "/")
+        folder = os.path.basename(os.path.dirname(pattern))
+        stem = os.path.splitext(os.path.basename(pattern))[0]
+        stem = stem.replace("*", "").strip("-_.")
+        label = " ".join(p for p in (folder, stem) if p)
+        note = f"{total_scored} clips, {label or args.clips}"
 
         print()
         # Same model, different number: the registry holds one WER per
@@ -703,7 +735,7 @@ def main() -> int:
         if (held is not None and str(held_model) == str(best_model)
                 and abs(held - best_wer) > 0.02):
             print(f"  Best here: {best_model} at {best_wer:.0%} WER on "
-                  f"these {scored} clips.")
+                  f"these {total_scored} clips.")
             print(f"  {code} is already registered to the SAME model at "
                   f"{held:.0%}, measured")
             print(f"  on different material{': ' + repr(existing.get('note')) if existing.get('note') else ''}.")

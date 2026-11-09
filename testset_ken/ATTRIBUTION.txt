@@ -1,0 +1,6 @@
+KenSpeech, Kencorpus (Maseno University), used under CC BY 4.0.
+https://huggingface.co/datasets/Kencorpus/KenSpeech
+See also arXiv:2208.12081.
+
+CC BY 4.0 requires attribution wherever this data or anything trained
+on it is published or demonstrated. Keep this file with the data.

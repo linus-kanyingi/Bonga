@@ -62,7 +62,12 @@
   button.primary{background:var(--accent); border-color:var(--accent); color:#fff}
   button.stop{background:#b4453a; border-color:#b4453a; color:#fff}
 
-  main{flex:1; overflow-y:auto; padding:26px 20px 150px}
+  /* The bottom of the page used to be three independently fixed bars
+     whose offsets were hand-tuned against each other, which broke the
+     moment a third one was added. They are one flex column now, so the
+     scrolling area ends where the controls begin and nothing overlaps. */
+  main{flex:1; overflow-y:auto; padding:26px 20px 40px}
+  .dock{flex:none; background:var(--panel); border-top:1px solid var(--line)}
   .wrap{max-width:680px; margin:0 auto}
 
   .empty{text-align:center; color:var(--muted); padding:70px 20px}
@@ -86,6 +91,7 @@
     margin:0; overflow-wrap:break-word;
   }
   .pendingtxt{opacity:.55; font-style:italic}
+  .unsettled{opacity:.45}
   .tag{
     display:inline-block; font-size:11px; font-weight:640;
     letter-spacing:.06em; text-transform:uppercase; vertical-align:1px;
@@ -95,7 +101,21 @@
   .tag.kept{background:var(--warn-soft); color:var(--warn)}
   .orclip{display:flex; gap:8px; align-items:center;
           font-size:13px; color:var(--muted)}
-  .orclip select{max-width:240px}
+  .orclip select{max-width:230px}
+  .orclip input[type=search]{width:120px}
+  .filebtn{
+    font-size:14.5px; font-weight:560; cursor:pointer; color:var(--ink);
+    border:1px solid var(--line); border-radius:10px; padding:9px 14px;
+    background:var(--panel); white-space:nowrap;
+  }
+  .filebtn:hover{border-color:var(--muted)}
+  body.dragging::after{
+    content:"drop an audio file to run it through Bonga";
+    position:fixed; inset:12px; z-index:40; border-radius:16px;
+    border:2px dashed var(--accent); background:var(--accent-soft);
+    color:var(--accent); display:flex; align-items:center;
+    justify-content:center; font-size:19px; font-weight:580;
+  }
   .empty p + p{margin-top:12px}
   .divider{border:0; border-top:1px dashed var(--line); margin:26px 0}
 
@@ -105,12 +125,24 @@
   }
 
   .live{
-    position:fixed; left:0; right:0; bottom:69px;
     padding:12px 20px; background:var(--accent-soft);
-    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
     display:flex; gap:10px; align-items:flex-start;
     font-size:15px; line-height:1.45; color:var(--accent);
     max-height:26vh; overflow-y:auto;
+  }
+  .liverate{
+    margin-left:auto; flex:none; font-size:11.5px; opacity:.7;
+    white-space:nowrap; align-self:center;
+  }
+  .player{
+    display:flex; align-items:center; gap:12px; padding:10px 20px;
+    border-bottom:1px solid var(--line); background:var(--bg);
+  }
+  .player audio{height:34px; flex:1; min-width:0}
+  .playername{
+    font-size:12.5px; color:var(--muted); white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis; max-width:34%;
   }
   .live .livedot{
     width:8px; height:8px; border-radius:50%; background:var(--accent);
@@ -118,8 +150,7 @@
   }
 
   footer{
-    position:fixed; left:0; right:0; bottom:0;
-    padding:16px 20px; background:var(--panel); border-top:1px solid var(--line);
+    padding:16px 20px; background:var(--panel);
     display:flex; justify-content:center; gap:12px; align-items:center;
   }
   footer .hint{font-size:12.5px; color:var(--muted)}
@@ -145,7 +176,7 @@
 
   @media (max-width:560px){
     header{gap:10px; padding:12px 14px}
-    main{padding:18px 14px 210px}
+    main{padding:18px 14px 24px}
     .flow-out{font-size:19px}
     /* One row of controls does not fit a phone: let it wrap, give the
        clip picker the width it needs, and put the timing line on its
@@ -153,9 +184,15 @@
     footer{flex-wrap:wrap; gap:8px; padding:12px 14px}
     footer button{white-space:nowrap}
     footer .hint{flex-basis:100%; text-align:center; order:3}
-    .orclip{flex:1 1 auto; min-width:0}
-    .orclip select{flex:1 1 auto; min-width:0; max-width:none}
-    .live{bottom:128px}
+    /* On a phone the row cannot hold a filter, a 400-item picker and two
+       buttons, and the picker is what loses — it collapsed to its arrow.
+       Let the group wrap and give the picker a floor it cannot shrink
+       below. */
+    .orclip{flex:1 1 100%; min-width:0; flex-wrap:wrap; justify-content:center}
+    .orclip select{flex:1 1 160px; min-width:150px; max-width:none}
+    .orclip input[type=search]{flex:0 1 110px; width:auto; min-width:90px}
+    .player{padding:8px 14px}
+    .playername{display:none}
   }
 </style>
 </head>
@@ -198,23 +235,50 @@
   </div>
 </main>
 
+<div class="dock">
+<div class="player" id="player" hidden>
+  <span class="playername" id="playerName"></span>
+  <audio id="audio" controls preload="none"></audio>
+</div>
+
 <div class="live" id="live" hidden>
   <span class="livedot"></span><span id="liveText"></span>
+  <span class="liverate" id="liveRate"></span>
 </div>
 
 <footer>
   <button class="primary" id="toggle">Start listening</button>
   <span class="orclip" id="orclip">or
+    <input type="search" id="clipFilter" placeholder="filter" autocomplete="off">
     <select id="clip" title="Run a recorded clip through the pipeline"></select>
     <button id="playClip">Play it</button>
+    <label class="filebtn" for="clipFile">Open a file</label>
+    <input type="file" id="clipFile" accept=".wav,.mp3,.m4a,.flac,.ogg,audio/*" hidden>
   </span>
   <span class="hint" id="hint"></span>
 </footer>
+</div>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer">
   <h3>Settings</h3>
   <p class="sub">Everything here takes effect on the next start.</p>
+
+  <div class="row">
+    <label for="preset">Responsiveness</label>
+    <select id="preset">
+      <option value="fast">Fast — answers soonest, hears worst</option>
+      <option value="balanced">Balanced</option>
+      <option value="accurate">Accurate — makes you wait</option>
+      <option value="custom">Custom</option>
+    </select>
+    <p class="why">Nothing can be shown until you pause, the pause is
+       confirmed, a decode runs and a translation runs. These four
+       settings are those four waits, and this sets all of them at once.
+       The estimate below is what you should expect to wait after you
+       stop talking.</p>
+    <p class="why" id="budget"></p>
+  </div>
 
   <div class="row">
     <label for="expect">Languages being spoken</label>
@@ -296,6 +360,42 @@
   </div>
 
   <div class="row">
+    <label for="captionStyle">Live caption style</label>
+    <select id="captionStyle">
+      <option value="settled">Settled — steady, one update behind</option>
+      <option value="immediate">Immediate — every word, rewrites itself</option>
+    </select>
+    <p class="why">Settled shows a word only once two decodes agree on
+       it, so the text never jumps backwards — the cost is that each
+       word appears one update later. Immediate shows the model's newest
+       guess as-is: you see every word as soon as it is heard, and you
+       watch it change its mind. This is a display choice; it changes
+       nothing about the transcript or the translation.</p>
+  </div>
+
+  <div class="row">
+    <label for="partialModel">Live caption model</label>
+    <select id="partialModel">
+      <option value="tiny">tiny — fastest, often wrong</option>
+      <option value="base">base</option>
+      <option value="small">small — same model as the real transcript</option>
+    </select>
+    <p class="why">The captions cannot refresh faster than one decode of
+       this model, and Whisper always runs its encoder over a 30-second
+       window however short your sentence is. So this, not the refresh
+       setting, is the real ceiling on how live they feel. The measured
+       time per update is shown beside the captions.</p>
+  </div>
+
+  <div class="row">
+    <label for="partialEvery">Live caption refresh (seconds)</label>
+    <input type="number" id="partialEvery" min="0.4" max="5" step="0.1">
+    <p class="why">How often the small model re-reads the sentence you are
+       still speaking. Lower feels live; too low and it competes with the
+       real decode for the same CPU.</p>
+  </div>
+
+  <div class="row">
     <label><input type="checkbox" id="showSpoken" checked> Show the original text</label>
     <p class="why">Turn off to read only the translation.</p>
   </div>
@@ -314,7 +414,19 @@
 <script>
 const $ = id => document.getElementById(id);
 let socket = null, running = false, clipBusy = false, settings = {},
-    rtl = new Set();
+    rtl = new Set(), allClips = [];
+
+// The four waits between you stopping and the translation appearing.
+// Named presets because tuning them one at a time means changing one
+// number, waiting, and forgetting what the others were.
+const PRESETS = {
+  fast:     {silence_ms:350, patience:0.3, batch_seconds:1.0, beam:1,
+             partial_every:0.7},
+  balanced: {silence_ms:500, patience:0.6, batch_seconds:2.0, beam:1,
+             partial_every:1.0},
+  accurate: {silence_ms:900, patience:1.5, batch_seconds:5.0, beam:5,
+             partial_every:2.5},
+};
 let spokenText = "", outText = "";
 
 function setStatus(state, text){
@@ -355,10 +467,19 @@ function handle(msg){
     }
     paint();
   }
-  else if (msg.type === "partial") showLive(msg.text);
+  else if (msg.type === "partial") showLive(msg);
   else if (msg.type === "transcript") beginTurn(msg);
   else if (msg.type === "result") completeTurn(msg);
   else if (msg.type === "warning") addNote(msg.text);
+  else if (msg.type === "preview"){
+    // Sound and captions start together: the server says when, because
+    // only it knows when the small model finished loading.
+    const audio = $("audio");
+    if (msg.state === "start" && audio.src){
+      audio.currentTime = 0;
+      audio.play().catch(() => {});   // a blocked autoplay is not an error
+    }
+  }
   else if (msg.type === "clip_done"){
     clipBusy = false;
     hideLive();
@@ -390,14 +511,49 @@ function ready(){
   if (empty) empty.remove();
 }
 
-function showLive(text){
+// Settled words are the ones two consecutive decodes agreed on; they
+// will not change. The tail still might, so it is drawn faded. Watching
+// the boundary move left to right is the whole point of the feature.
+function showLive(msg){
+  const immediate = $("captionStyle").value === "immediate";
+  const settled = immediate ? ""
+    : (msg.settled !== undefined ? msg.settled : (msg.text || ""));
+  const tentative = immediate
+    ? (msg.raw || msg.text || "")
+    : (msg.tentative !== undefined
+       ? msg.tentative
+       : (msg.settled === undefined ? "" : ""));
   $("live").hidden = false;
-  $("liveText").textContent = text;
+  $("liveText").textContent = "";
+  $("liveRate").textContent = msg.decode_ms
+    ? `${(msg.decode_ms / 1000).toFixed(1)}s per update`
+    : "";
+  if (settled){
+    const firm = document.createElement("span");
+    firm.textContent = settled;
+    $("liveText").appendChild(firm);
+  }
+  if (tentative){
+    const loose = document.createElement("span");
+    loose.className = "unsettled";
+    loose.textContent = (settled ? " " : "") + tentative;
+    $("liveText").appendChild(loose);
+  }
 }
 
 function hideLive(){
   $("live").hidden = true;
   $("liveText").textContent = "";
+  $("liveRate").textContent = "";
+}
+
+// The audio, so you can hear what you are watching be transcribed and
+// judge for yourself how far behind the captions are.
+function showPlayer(clipId, label){
+  if (!clipId){ $("player").hidden = true; return; }
+  $("player").hidden = false;
+  $("playerName").textContent = label || clipId;
+  $("audio").src = `/api/audio?clip=${encodeURIComponent(clipId)}`;
 }
 
 function render(){
@@ -513,8 +669,9 @@ function paint(){
   // One CPU decode at a time, so the two sources are mutually exclusive
   // in the interface as well as in the server.
   $("toggle").disabled = clipBusy;
-  $("clip").disabled = running || clipBusy;
-  $("playClip").disabled = running || clipBusy;
+  const empty = !$("clip").options.length;
+  $("clip").disabled = empty || running || clipBusy;
+  $("playClip").disabled = empty || running || clipBusy;
   $("playClip").textContent = clipBusy ? "Playing…" : "Play it";
 }
 
@@ -527,11 +684,116 @@ function applySettings(){
   $("beam").value = settings.beam;
   $("hotwords").value = settings.hotwords || "";
   $("partials").checked = !!settings.partials;
+  $("partialEvery").value = settings.partial_every ?? 1.0;
+  $("partialModel").value = settings.partial_model || "tiny";
   $("routing").checked = settings.routing !== false;
   $("mt").value = settings.mt;
   [...$("expect").options].forEach(o => {
     o.selected = (settings.expect || []).includes(o.value);
   });
+  showBudget();
+}
+
+function matchingPreset(){
+  for (const [name, values] of Object.entries(PRESETS)){
+    if (Object.entries(values).every(([k, v]) => Number(settings[k]) === v))
+      return name;
+  }
+  return "custom";
+}
+
+// Rough, and labelled as rough. The point is not the number but that the
+// four settings add up to one wait, which is otherwise invisible.
+function showBudget(){
+  const decode = Number(settings.beam) >= 4 ? 3.0 : 2.0;
+  const wait = (Number(settings.silence_ms) || 0) / 1000
+             + (Number(settings.patience) || 0) + decode + 0.9;
+  $("preset").value = matchingPreset();
+  $("budget").textContent =
+    `About ${wait.toFixed(1)}s after you stop speaking, on this machine: `
+    + `${(settings.silence_ms / 1000).toFixed(2)}s to notice the pause, `
+    + `${Number(settings.patience).toFixed(2)}s holding for more speech, `
+    + `~${decode.toFixed(1)}s to recognise, ~0.9s to translate. `
+    + `Live captions appear sooner, every `
+    + `${Number(settings.partial_every ?? 1).toFixed(1)}s while you talk.`;
+}
+
+// Rebuilt rather than filtered in place: `option.hidden` is honoured
+// inconsistently inside an optgroup, and a picker that silently keeps a
+// hidden option selected plays the wrong clip.
+function renderClips(needle){
+  const picker = $("clip");
+  // Not one big substring match: "testset" contains "es", so typing a
+  // language code matched every clip in the project and the filter
+  // looked broken. A language is matched exactly, a folder only on a
+  // word long enough to mean a folder.
+  const terms = (needle || "").trim().toLowerCase().split(/\s+/)
+                              .filter(Boolean);
+  const hit = (clip, term) =>
+       (clip.name || "").toLowerCase().includes(term)
+    || (clip.kind || "").toLowerCase().includes(term)
+    || (clip.lang || "").toLowerCase() === term
+    || (term.length >= 4 && (clip.folder || "").toLowerCase().includes(term));
+
+  const groups = new Map();
+  allClips.forEach(clip => {
+    if (!terms.every(term => hit(clip, term))) return;
+    if (!groups.has(clip.folder)) groups.set(clip.folder, []);
+    groups.get(clip.folder).push(clip);
+  });
+
+  picker.textContent = "";
+  [...groups.keys()].sort().forEach(folder => {
+    const group = document.createElement("optgroup");
+    group.label = `${folder} — ${groups.get(folder).length}`;
+    groups.get(folder).forEach(clip => {
+      const detail = [clip.lang, clip.kind].filter(Boolean).join(" ");
+      group.appendChild(new Option(
+        detail ? `${clip.name} — ${detail}` : clip.name, clip.id));
+    });
+    picker.appendChild(group);
+  });
+
+  const empty = !picker.options.length;
+  picker.disabled = empty || running || clipBusy;
+  $("playClip").disabled = empty || running || clipBusy;
+  if (empty && terms.length) picker.appendChild(new Option("no match", ""));
+}
+
+async function sendFile(file){
+  if (running || clipBusy) return;
+  $("hint").textContent = `uploading ${file.name}…`;
+  try {
+    const response = await fetch("/api/clip", {
+      method: "POST", body: file,
+      headers: {"x-filename": file.name},
+    });
+    const body = await response.json();
+    if (!response.ok){ addNote(body.error || "upload failed"); 
+                       $("hint").textContent = ""; return; }
+    allClips = [{id: body.id, folder: "your files", name: body.name,
+                 lang: "", kind: ""},
+                ...allClips.filter(c => c.id !== body.id)];
+    renderClips("");
+    $("clipFilter").value = "";
+    $("clip").value = body.id;
+    showPlayer(body.id, body.name);
+    playSelected();
+  } catch (err) {
+    addNote(`could not upload: ${err}`);
+    $("hint").textContent = "";
+  }
+}
+
+function playSelected(){
+  const chosen = $("clip").value;
+  if (running || clipBusy || !chosen) return;
+  pushSettings();
+  newSection();
+  $("hint").textContent = "";
+  clipBusy = true;
+  paint();
+  setTimeout(() => send("play", {clip: chosen}), 120);
 }
 
 function send(action, extra){
@@ -550,6 +812,8 @@ function pushSettings(){
     beam: parseInt($("beam").value, 10),
     hotwords: $("hotwords").value,
     partials: $("partials").checked,
+    partial_every: parseFloat($("partialEvery").value),
+    partial_model: $("partialModel").value,
     routing: $("routing").checked,
     mt: $("mt").value,
   }});
@@ -574,25 +838,15 @@ async function boot(){
 
   try {
     const found = await (await fetch("/api/clips")).json();
-    const groups = new Map();
-    (found.clips || []).forEach(clip => {
-      if (!groups.has(clip.folder)) groups.set(clip.folder, []);
-      groups.get(clip.folder).push(clip);
-    });
-    const picker = $("clip");
-    [...groups.keys()].sort().forEach(folder => {
-      const group = document.createElement("optgroup");
-      group.label = `${folder} — ${groups.get(folder).length} clips`;
-      groups.get(folder).forEach(clip => {
-        const detail = [clip.lang, clip.kind].filter(Boolean).join(" ");
-        group.appendChild(new Option(
-          detail ? `${clip.name} — ${detail}` : clip.name, clip.id));
-      });
-      picker.appendChild(group);
-    });
-    if (!picker.options.length) $("orclip").hidden = true;
+    allClips = found.clips || [];
+    renderClips("");
+    $("clipFilter").placeholder = `filter ${allClips.length}`;
+    showPlayer($("clip").value,
+               $("clip").selectedOptions[0]
+               && $("clip").selectedOptions[0].textContent);
   } catch (err) {
-    $("orclip").hidden = true;      // no catalogue, no picker
+    allClips = [];
+    renderClips("");               // the file picker still works
   }
 
   connect();
@@ -606,19 +860,63 @@ async function boot(){
       setTimeout(() => send("start"), 120);
     }
   };
-  $("playClip").onclick = () => {
-    if (running || clipBusy) return;
-    pushSettings();
-    newSection();
-    $("hint").textContent = "";
-    clipBusy = true;
-    paint();
-    setTimeout(() => send("play", {clip: $("clip").value}), 120);
+  $("clipFilter").oninput = () => renderClips($("clipFilter").value);
+  $("clip").onchange = () => {
+    const option = $("clip").selectedOptions[0];
+    showPlayer($("clip").value, option && option.textContent);
   };
+  $("clipFile").onchange = () => {
+    if ($("clipFile").files[0]) sendFile($("clipFile").files[0]);
+    $("clipFile").value = "";      // so the same file can be re-chosen
+  };
+
+  // Dropping a file anywhere on the page is how people expect this to
+  // work, and it is two listeners.
+  let depth = 0;
+  document.addEventListener("dragenter", event => {
+    event.preventDefault();
+    if (++depth === 1) document.body.classList.add("dragging");
+  });
+  document.addEventListener("dragover", event => event.preventDefault());
+  document.addEventListener("dragleave", () => {
+    if (--depth <= 0){ depth = 0; document.body.classList.remove("dragging"); }
+  });
+  document.addEventListener("drop", event => {
+    event.preventDefault();
+    depth = 0;
+    document.body.classList.remove("dragging");
+    const file = event.dataTransfer && event.dataTransfer.files[0];
+    if (file) sendFile(file);
+  });
+
+  $("preset").onchange = () => {
+    const values = PRESETS[$("preset").value];
+    if (!values) return;
+    $("silence").value = values.silence_ms;
+    $("patience").value = values.patience;
+    $("batch").value = values.batch_seconds;
+    $("beam").value = values.beam;
+    $("partialEvery").value = values.partial_every;
+    pushSettings();
+  };
+
+  $("playClip").onclick = playSelected;
 
   $("outputLang").onchange = pushSettings;
   ["expect","batch","patience","silence","sensitivity","beam","hotwords",
-   "partials","routing","mt"].forEach(id => { $(id).onchange = pushSettings; });
+   "partials","partialEvery","partialModel","routing","mt"]
+    .forEach(id => { $(id).onchange = pushSettings; });
+
+  // Purely a display choice, so it is not pushed to the server and
+  // takes effect on the next caption rather than the next start.
+  $("captionStyle").onchange = () => {
+    try { localStorage.setItem("bonga.captionStyle",
+                               $("captionStyle").value); } catch (e) {}
+  };
+  try {
+    const saved = localStorage.getItem("bonga.captionStyle");
+    if (saved) $("captionStyle").value = saved;
+  } catch (e) {}
 
   $("showSpoken").onchange = () => {
     $("spokenBlock").hidden = !$("showSpoken").checked;

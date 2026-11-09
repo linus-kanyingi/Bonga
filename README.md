@@ -8,7 +8,252 @@ chose.
 Built in Python with swappable components, so every model in the chain can be
 measured and replaced independently.
 
-**Status: Step 4.** Web interface. Open a browser, press Start, talk.
+**Status: Step 4 shipped, and measured.** Web interface with live captions,
+a clip player and streaming transcription. The recognition, translation and
+language-detection halves have all now been scored against human references.
+
+---
+
+## Start here
+
+Windows + PowerShell, because that is what we all run. `GUIDE.md` has the
+longer setup walkthrough and a file-by-file code map; this is the short
+version.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+
+python scripts\check_env.py      # before anything else
+python scripts\selftest.py       # 179 checks, no models, no mic, ~2s
+python scripts\selftest_web.py   # 34 checks, no models, no mic
+python scripts\serve.py          # then open http://127.0.0.1:8000
+```
+
+Run both self-tests after **any** change. They take seconds and they have
+caught every class of bug in this project that was otherwise invisible until
+someone was staring at a wrong translation and blaming the model.
+
+**If the page loads but says "disconnected":** you installed `uvicorn`
+without `[standard]`. It cannot serve WebSockets and the whole page runs
+over one. `requirements.txt` pins the right thing; `serve.py` now checks and
+tells you.
+
+### The models
+
+Nothing is bundled. First run downloads roughly 3.5 GB: `whisper-small`
+(~480 MB, int8), `whisper-tiny` for live captions, and
+NLLB-200-distilled-600M (~2.5 GB). `scripts\fetch_models.py` pulls them
+ahead of time so a demo never waits on a download.
+
+The Swahili fine-tune lives in `models\` and is **not in git** (`.gitignore`
+excludes `models/`). Ask Linus for it, or rebuild it with
+`scripts\convert_model.py`. Without it everything still runs — Swahili just
+goes through the general model.
+
+### The test sets
+
+`testset*\` folders are **not in git** either (`.gitignore` excludes `*.wav`
+and `*.mp3`). Rebuild them yourself:
+
+```powershell
+python scripts\fetch_fleurs.py --langs es,sw,hi,ne --eval-out testset_fleurs
+python scripts\fetch_kencorpus.py --eval-out testset_ken
+```
+
+Bangor Miami is different — see **Data and licences** below.
+
+---
+
+## What the web UI does
+
+```powershell
+python scripts\serve.py
+python scripts\serve.py --host 0.0.0.0    # reach it from your phone on the same wifi
+```
+
+- **Live captions that settle.** A small model re-reads the sentence you are
+  still speaking. Words that two consecutive decodes agree on are frozen and
+  drawn solid; the unsettled tail is faded. Settings → *Live caption style*
+  switches between **Settled** (steady, one update behind) and **Immediate**
+  (every word as it is heard, rewrites itself).
+- **Play a recorded clip instead of talking.** The footer has a filter box,
+  a picker over every clip in `testset*\`, an **Open a file** button and
+  drag-and-drop. A clip is replayed on its own timeline through the same
+  agreement and the same display as the microphone, with an audio player so
+  you can hear what is being transcribed.
+- **Code-switching on screen.** A mixed turn shows its spans:
+  `[ES] Buenos días, necesito ir al hospital  [EN KEPT] but I have no insurance`.
+- **Responsiveness presets.** Settings → *Responsiveness* sets the four waits
+  between you stopping and the translation appearing, and prints the
+  arithmetic. The measured decode time is shown beside the captions.
+
+**What it cannot do:** word-by-word captions at the speed you actually talk.
+Whisper's encoder always runs over a 30-second window however short your
+sentence is, so one caption update costs a fixed amount on CPU — that number
+on screen *is* the frame rate. Removing it needs a streaming architecture
+(CTC or transducer), not tuning. That is future work, and it would mean
+giving up the Whisper fine-tune, which does not transfer.
+
+---
+
+## The scripts
+
+Run anything with `--help`. Everything prints what the number means, not
+just the number.
+
+**Setup and models**
+
+| | |
+|---|---|
+| `check_env.py` | run before installing anything |
+| `fetch_models.py` | download the weights ahead of time |
+| `convert_model.py` | Hugging Face → CTranslate2 for a fine-tune |
+| `selftest.py` | 179 checks: no models, no mic, no downloads |
+| `selftest_web.py` | 34 checks on the server, socket and clip player |
+
+**Running it**
+
+| | |
+|---|---|
+| `serve.py` | the web interface |
+| `listen.py` | continuous listening in the terminal |
+| `demo_once.py` | one clip through the whole pipeline |
+| `languages.py` | the per-language model registry |
+
+**Getting data**
+
+| | |
+|---|---|
+| `fetch_fleurs.py` | FLEURS read speech, any language, speaker-disjoint split |
+| `fetch_kencorpus.py` | KenSpeech Swahili |
+| `fetch_miami.py` | Bangor Miami Spanish–English conversation |
+| `record_set.py`, `record_test.py` | record your own |
+| `make_dataset.py` | build a fine-tuning set |
+
+**Measuring**
+
+| | |
+|---|---|
+| `compare_models.py` | WER/CER per model on a clip folder |
+| `end_to_end.py` | the whole pipeline, scored on meaning kept |
+| `score_translation.py` | chrF against human English, translator vs recogniser |
+| `score_spans.py` | `lid.py` against per-word human labels |
+| `probe_language_id.py` | does forced decoding beat Whisper's language argmax |
+| `error_profile.py` | what *kind* of errors a run made |
+| `rescore_run.py` | re-score saved transcripts after fixing a reference |
+| `check_proposal.py` | which hypotheses in the proposal have evidence |
+
+---
+
+## Results so far
+
+Numbers below supersede the older per-step measurements further down this
+file, which were taken on smaller or differently-built test sets. The
+proposal and its hypothesis numbering are in `PAPER_PROPOSAL.md`.
+
+### Pinning the spoken language is backwards on code-switched speech
+
+117 code-switched Spanish–English clips from Bangor Miami, five speakers,
+`whisper-small`:
+
+| | WER |
+|---|---|
+| pin Spanish (`--source es`) | 67.0% |
+| pin nothing (`--source auto`) | 59.0% |
+| the pipeline — constrain to {es, en}, decide per utterance | 54% |
+
+Pinning makes Whisper *translate* the embedded English into Spanish instead
+of transcribing it. Constraining the candidate set without forcing a choice
+beats both extremes. Unpinned has a much worse tail, though: that run
+produced Japanese, Dutch, Indonesian, Urdu, Swedish, Greek and Catalan.
+
+The 54% comes from `end_to_end.py`, a different harness from
+`compare_models.py` — confirm on identical footing before it goes in a paper.
+
+### Spontaneous speech is roughly ten times harder than read speech
+
+Same model, same language: **6.9% WER** on read Spanish from FLEURS,
+**59–67%** on spontaneous code-switched Spanish. That gap, not the language,
+is the problem this project exists for.
+
+### End to end
+
+117 clips, `--expect es,en --out en`: **54% transcript WER, 53% meaning
+kept**. With the wrong `--expect` (the default `sw,en`) the same clips scored
+83% WER and 27% meaning — Whisper labelled Spanish as Swahili at 100%
+confidence, the Swahili specialist rewrote it as fluent Swahili, and NLLB
+turned that into confident English nonsense. A one-flag misconfiguration cost
+more than any model choice in this project. `end_to_end.py` now warns.
+
+### H9 is not supported — the span detector does not earn its keep
+
+`lid.py` against 30,019 human-labelled Bangor Miami utterances, 243,252
+words:
+
+| | |
+|---|---|
+| matrix-language baseline | 97.5% |
+| `lid.py` | 97.8% |
+| switches detected | 22.8% |
+| monolingual utterances left whole | 99.3% |
+
+Broken down: `lid.py` **fixes 2,578 embedded words** the baseline gets wrong
+and **breaks 1,839 matrix words** the baseline gets right — net 739 words out
+of 243,252. It is conservative (it rarely chops a clean sentence) but it
+misses more than three switches in four, and its worst cases are whole
+utterances handed the wrong single language.
+
+A cleanly measured negative result on a large human-labelled corpus, and more
+useful than a weak positive: it says where the effort should go.
+
+### Translation is not the bottleneck
+
+chrF against human English (FLEURS is n-way parallel, so the English sentence
+already exists): the translation ceiling is flat at **60.8–64.2%** across
+Spanish, Swahili, Hindi and Nepali. Recognition carries the entire
+cross-language disparity.
+
+---
+
+## Data and licences
+
+**Read this before sharing anything from `testset*\` or `Miami\`.**
+
+| Source | Licence | Can we redistribute? |
+|---|---|---|
+| FLEURS | CC BY 4.0 | yes, with attribution |
+| KenSpeech | **CC BY 4.0** | yes, **attribution required wherever the data or anything trained on it appears** |
+| Bangor Miami | TalkBank terms, behind a login | **no — each person downloads it themselves** |
+
+Bangor Miami media sits behind a TalkBank account. Do not pass the audio or
+the derived clips around; run `fetch_miami.py` yourself after downloading the
+recordings you need. Cite it wherever the data or anything trained on it
+appears:
+
+> Deuchar, M. & Parafita Couto, M. C. *Bangor Miami Corpus.* TalkBank.
+> doi:10.21415/T5J01D
+
+`ATTRIBUTION.txt` is written beside every fetched test set. Keep it there.
+
+**A standing rule for this project:** a model-drafted transcript never
+becomes a training label until a human has marked it checked. Correcting a
+model with its own output is how it learns its own mistakes.
+
+---
+
+## Sharing the code
+
+The repository is <https://github.com/linus-kanyingi/Bonga>. Push and pull —
+do not pass zips around. `.gitignore` already excludes the things that must
+not travel: `.venv/`, `models/`, `cache/`, `recordings/`, and every `*.wav`
+and `*.mp3`. Everything excluded is either rebuildable from the fetch
+scripts or is someone else's licensed data.
+
+The working folder is around 3.8 GB with the caches and test sets in it. The
+code is a few megabytes.
 
 ---
 
@@ -20,8 +265,10 @@ measured and replaced independently.
 | 1 | Mic → transcribe → translate, one clip at a time, with timings | done |
 | 2 | Benchmark by language, per-language model registry | done |
 | 3 | Continuous listening with voice activity detection | done |
-| 4 | Web UI — conversation-first, model settings in a separate panel | **you are here** |
+| 4 | Web UI — conversation-first, model settings in a separate panel | done |
+| 4b | Live captions, clip player, streaming agreement, measurement harness | **you are here** |
 | 5 | Two-way conversation and text-to-speech | |
+| 6 | Streaming recogniser — captions at speaking speed | future work |
 
 The ordering is deliberate. We test existing models before training anything,
 and we measure before we optimize.
@@ -93,7 +340,7 @@ python scripts\demo_once.py --output original
 ## Step 4 — the web interface
 
 ```powershell
-pip install fastapi uvicorn
+pip install -r requirements.txt      # uvicorn[standard], not plain uvicorn
 python scripts\serve.py
 ```
 
