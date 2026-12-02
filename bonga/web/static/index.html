@@ -109,6 +109,8 @@
     background:var(--panel); white-space:nowrap;
   }
   .filebtn:hover{border-color:var(--muted)}
+  #warm.ready{opacity:.5; cursor:default}
+  #warm.ready:hover{border-color:var(--line)}
   body.dragging::after{
     content:"drop an audio file to run it through Bonga";
     position:fixed; inset:12px; z-index:40; border-radius:16px;
@@ -247,6 +249,7 @@
 </div>
 
 <footer>
+  <button id="warm">Get ready</button>
   <button class="primary" id="toggle">Start listening</button>
   <span class="orclip" id="orclip">or
     <input type="search" id="clipFilter" placeholder="filter" autocomplete="off">
@@ -414,7 +417,8 @@
 <script>
 const $ = id => document.getElementById(id);
 let socket = null, running = false, clipBusy = false, settings = {},
-    rtl = new Set(), allClips = [];
+    rtl = new Set(), allClips = [], warm = false, warming = false,
+    warmTicker = null;
 
 // The four waits between you stopping and the translation appearing.
 // Named presets because tuning them one at a time means changing one
@@ -447,7 +451,7 @@ function connect(){
 function handle(msg){
   if (msg.type === "hello" || msg.type === "settings"){
     settings = msg.settings;
-    if (msg.type === "hello") running = msg.running;
+    if (msg.type === "hello"){ running = msg.running; warm = !!msg.warm; }
     $("model").value = msg.model;
     applySettings();
     paint();
@@ -471,6 +475,29 @@ function handle(msg){
   else if (msg.type === "transcript") beginTurn(msg);
   else if (msg.type === "result") completeTurn(msg);
   else if (msg.type === "warning") addNote(msg.text);
+  else if (msg.type === "warm"){
+    if (msg.state === "loading"){
+      warming = true;
+      // A counter, not a spinner. Thirty silent seconds reads as a
+      // crash; thirty counted seconds reads as a download.
+      const began = Date.now();
+      clearInterval(warmTicker);
+      warmTicker = setInterval(() => {
+        const secs = ((Date.now() - began) / 1000).toFixed(0);
+        setStatus("working", `${msg.text} — ${secs}s`);
+      }, 250);
+    } else {
+      warming = false;
+      clearInterval(warmTicker); warmTicker = null;
+      if (msg.state === "ready"){
+        warm = true;
+        setStatus("on", `ready in ${msg.seconds}s — Start and Play are instant now`);
+      } else {
+        setStatus("error", msg.text);
+      }
+    }
+    paint();
+  }
   else if (msg.type === "preview"){
     // Sound and captions start together: the server says when, because
     // only it knows when the small model finished loading.
@@ -673,6 +700,10 @@ function paint(){
   $("clip").disabled = empty || running || clipBusy;
   $("playClip").disabled = empty || running || clipBusy;
   $("playClip").textContent = clipBusy ? "Playing…" : "Play it";
+  const w = $("warm");
+  w.disabled = warming || warm || running || clipBusy;
+  w.classList.toggle("ready", warm);
+  w.textContent = warm ? "Ready" : (warming ? "Loading…" : "Get ready");
 }
 
 function applySettings(){
@@ -901,6 +932,12 @@ async function boot(){
   };
 
   $("playClip").onclick = playSelected;
+  $("warm").onclick = () => {
+    if (warm || warming) return;
+    pushSettings();
+    warming = true; paint();
+    setTimeout(() => send("warm"), 120);
+  };
 
   $("outputLang").onchange = pushSettings;
   ["expect","batch","patience","silence","sensitivity","beam","hotwords",

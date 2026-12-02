@@ -128,7 +128,7 @@ async def drain_until(socket, kind: str, timeout: float = 30.0):
                          + ", ".join(m.get('type', '?') for m in seen))
 
 
-async def run(port: int) -> None:
+async def run(port: int, web_app=None) -> None:
     import websockets
 
     import bonga.web.server as web
@@ -253,6 +253,23 @@ async def run(port: int) -> None:
               any(m["type"] == "result" for m in seen),
               ", ".join(m["type"] for m in seen))
 
+        # The demo depends on this: Start and Play must not sit silent
+        # while 3GB of models load in front of an audience.
+        print("\nwarming up ahead of time")
+        await socket.send(json.dumps({"action": "warm"}))
+        seen = await drain_until(socket, "warm", 30)
+        states = [m.get("state") for m in seen if m["type"] == "warm"]
+        check("asking to warm up reports that it started",
+              states and states[0] == "loading", str(states))
+        seen = await drain_until(socket, "warm", 30)
+        ready = [m for m in seen if m["type"] == "warm"]
+        check("and reports when it is ready, with how long it took",
+              ready and ready[-1].get("state") == "ready"
+              and isinstance(ready[-1].get("seconds"), (int, float)),
+              str(ready))
+        check("the manager knows it is warm",
+              web_app.state.manager.warm is True)
+
         print("\nserving the audio")
         status, _ = get(port, f"/api/audio?clip={clip['id']}")
         check("the page can fetch the clip it is transcribing", status == 200)
@@ -335,7 +352,7 @@ def main() -> int:
         return 1
 
     try:
-        asyncio.run(run(port))
+        asyncio.run(run(port, app))
     except AssertionError as exc:
         global FAILED
         FAILED += 1

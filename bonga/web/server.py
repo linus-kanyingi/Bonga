@@ -211,6 +211,7 @@ class SessionManager:
         self.clip_thread: Optional[threading.Thread] = None
         self.preview_asr = None
         self.preview_name = None
+        self.warm_thread: Optional[threading.Thread] = None
         self._lock = threading.Lock()
 
     # --- talking to the page ---------------------------------------------
@@ -466,6 +467,45 @@ class SessionManager:
             if time.perf_counter() - clock > total + 10:
                 return                  # the machine cannot keep up; stop
 
+    @property
+    def warm(self) -> bool:
+        return self.clip_pipeline is not None or self.running
+
+    def warm_up(self) -> None:
+        """Load the models now, so Start and Play are instant later.
+
+        Loading happens on first use otherwise, which on this machine is
+        the better part of a minute: whisper-small, a second recogniser
+        for live captions, and a 2.5GB translator. That is survivable
+        alone at a desk and not survivable in front of an audience, so
+        the page can ask for it in advance.
+        """
+        with self._lock:
+            if self.running or self.clip_running or self.warm_thread_alive:
+                return
+            settings = dict(self.settings)
+
+            def run() -> None:
+                began = time.perf_counter()
+                self.broadcast({"type": "warm", "state": "loading",
+                                "text": f"loading {self.model_label()}"})
+                try:
+                    self._clip_pipeline_for(settings)
+                except Exception as exc:
+                    self.broadcast({"type": "warm", "state": "failed",
+                                    "text": f"{type(exc).__name__}: {exc}"})
+                    return
+                self.broadcast({
+                    "type": "warm", "state": "ready",
+                    "seconds": round(time.perf_counter() - began, 1)})
+
+            self.warm_thread = threading.Thread(target=run, daemon=True)
+            self.warm_thread.start()
+
+    @property
+    def warm_thread_alive(self) -> bool:
+        return self.warm_thread is not None and self.warm_thread.is_alive()
+
     def play(self, clip_id: str) -> None:
         """Run one recorded clip through the pipeline, as if just spoken.
 
@@ -488,7 +528,10 @@ class SessionManager:
                     "text": "stop listening first — one CPU decode at a time"})
                 self.broadcast({"type": "clip_done", "clip": clip_id})
                 return
-            if self.clip_running:
+            if self.clip_running or self.warm_thread_alive:
+                self.broadcast({"type": "warning",
+                                "text": "still warming up \u2014 one moment"})
+                self.broadcast({"type": "clip_done", "clip": clip_id})
                 return
             settings = dict(self.settings)
 
@@ -700,6 +743,7 @@ def create_app():
             hello = json.dumps({
                 "type": "hello",
                 "running": manager.running,
+                "warm": manager.warm,
                 "settings": manager.settings,
                 "model": manager.model_label(),
             })
@@ -740,6 +784,9 @@ def create_app():
 
                 elif action == "play":
                     manager.play(str(message.get("clip") or ""))
+
+                elif action == "warm":
+                    manager.warm_up()
 
         except WebSocketDisconnect:
             pass
