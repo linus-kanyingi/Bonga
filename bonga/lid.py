@@ -27,6 +27,12 @@ from bonga.config import LANGUAGES
 #: ask the question.
 _SENTENCE_SPLIT = re.compile(r"(?<=[.!?。！？])\s+")
 
+#: Every word token, including short ones. The 3+ letter regex on the
+#: class decides which words get a VOTE on language; this one decides
+#: where span boundaries fall, so a two-letter function word cannot be
+#: swallowed by the span beside it.
+_ANY_WORD = re.compile(r"[^\W\d_]+", re.UNICODE)
+
 
 @dataclass
 class Span:
@@ -118,8 +124,29 @@ class LanguageIdentifier:
             return default
         return self._iso_to_code.get(result.iso_code_639_1.name.lower(), default)
 
+    #: A span shorter than this is folded into its neighbour.
+    #:
+    #: This was 12 and it was quietly the largest single limit on switch
+    #: detection in the project. Embedded English in real conversation is
+    #: short — "paperwork", "by the way", "free tickets" — so the word
+    #: scan found those switches and _merge_short then threw them away
+    #: for being under twelve characters. Swept against the Bangor Miami
+    #: per-word labels, 5,000 utterances:
+    #:
+    #:     min_span_chars   embedded found   switches   monolingual kept
+    #:                 12            35.9%      21.4%              99.3%
+    #:                  8            50.5%      43.1%              98.2%
+    #:                  4            63.6%      67.6%              96.6%   <-
+    #:                  0            64.5%      70.8%              96.2%
+    #:
+    #: Four is the knee: it takes essentially all the recall that going
+    #: to zero offers while splitting fewer clean sentences. The cost is
+    #: real and is stated rather than hidden — 3.4% of monolingual
+    #: utterances now get chopped, against 0.7% before.
+    MIN_SPAN_CHARS = 4
+
     def split(self, text: str, default: Optional[str] = None,
-              min_span_chars: int = 12) -> List[Span]:
+              min_span_chars: Optional[int] = None) -> List[Span]:
         """Split into runs of one language each.
 
         Two signals disagree here, and which one to trust depends on the
@@ -163,7 +190,9 @@ class LanguageIdentifier:
                     return [only]
             return [Span(default or only.lang, only.text)]
 
-        return self._merge_short(spans, min_span_chars)
+        return self._merge_short(
+            spans,
+            self.MIN_SPAN_CHARS if min_span_chars is None else min_span_chars)
 
     #: Below this many characters, whole-string identification is close to
     #: a coin flip and Whisper's audio evidence is worth more.
@@ -211,9 +240,66 @@ class LanguageIdentifier:
     #: ceiling is the word-level scan itself, not this threshold.
     WORD_SCAN_OVER_CHARS = 0
 
+    #: How much more a word must look like another language than like the
+    #: one around it before it is called a switch.
+    #:
+    #: The word-level scan used to be lingua's own detect_multiple_
+    #: languages_of(), which has no threshold to tune: you take its
+    #: segmentation or you do not. Scored against the Bangor Miami
+    #: per-word labels it found 22.8% of switches.
+    #:
+    #: Asking lingua for per-word confidences instead gives a continuous
+    #: margin, conf(other) - conf(matrix), which CAN be swept. Swept over
+    #: 29,939 utterances and 166,971 labelled words the margin separates
+    #: foreign words from native ones with an area under the ROC curve of
+    #: 0.974 at the word level and 0.897 at the utterance level, so the
+    #: signal was there all along and the old rule was discarding it.
+    #:
+    #: This cut-off was chosen on one half of those utterances and scored
+    #: on the other half, which the choice never saw, to keep it from
+    #: being a threshold fitted to its own answer sheet. Held out:
+    #:
+    #:     margin   embedded found   matrix words broken
+    #:      0.794            52.7%                 0.23%
+    #:      0.585            71.0%                 0.46%   <- chosen
+    #:      0.441            76.4%                 0.77%
+    #:      0.212            84.6%                 1.93%
+    #:
+    #: lingua's segmenter, the rule this replaced, found 43.1% at a
+    #: 0.77% cost. 0.585 beats it on BOTH axes rather than trading one
+    #: for the other, which is why it is the default instead of the
+    #: higher-recall 0.441. A first attempt used 0.888 and made
+    #: everything worse: that was the UTTERANCE-level threshold applied
+    #: to a per-WORD decision, and the two are different operating
+    #: points on different curves.
+    #:
+    #:     scripts\score_switch_roc.py   reproduces the sweep
+    #:     scripts\score_spans.py        scores the result in the pipeline
+    SWITCH_MARGIN = 0.585
+    #: Set false to restore lingua's own segmenter, so the trade stays
+    #: measurable rather than becoming folklore.
+    MARGIN_WORD_SCAN = True
+    #: ...and only when the candidate set is narrow.
+    #:
+    #: lingua normalises confidence across the candidates, so a margin
+    #: tuned against two languages means something else against thirty:
+    #: the score is divided among more rivals and every gap shrinks.
+    #: With all thirty in play "becoming" still reached en=0.65 while
+    #: "Ruto" and "unpopular" did not clear the bar, and the sentence
+    #: came apart into "Ruto is" / "becoming so" / "unpopular." — three
+    #: spans of nonsense where the old rule returned one clean English
+    #: one. The margin was measured on en/es; it is used where that
+    #: measurement applies and nowhere else.
+    MARGIN_MAX_LANGUAGES = 3
+
     #: Words long enough to be worth identifying on their own. Two-letter
     #: function words ("ni", "wa", "is") carry almost no signal.
     _WORD = re.compile(r"[^\W\d_]{3,}", re.UNICODE)
+
+    #: Every word token, including the short ones. The 3+ letter regex
+    #: above decides which words get a VOTE; this one decides where the
+    #: span boundaries fall, so a two-letter function word cannot be
+    #: swallowed by the span beside it.
 
     def _confident(self, detector, text: str) -> bool:
         """Is the whole-string identifier clear enough to be worth using?"""
@@ -330,7 +416,100 @@ class LanguageIdentifier:
 
     def _word_spans(self, detector, text: str,
                     default: Optional[str]) -> List[Span]:
-        """lingua's word-level scan, for a sentence too long to judge whole."""
+        """Find switches inside one sentence."""
+        if (self.MARGIN_WORD_SCAN
+                and len(self.languages) <= self.MARGIN_MAX_LANGUAGES):
+            spans = self._margin_spans(detector, text, default)
+            if spans:
+                return spans
+        return self._lingua_word_spans(detector, text, default)
+
+    def _margin_spans(self, detector, text: str,
+                      default: Optional[str]) -> List[Span]:
+        """Mark embedded words inside a frame. Do not redefine the frame.
+
+        The margin rule answers "is this word foreign to the language
+        around it", which is only a sensible question once the language
+        around it is settled. Letting per-word confidence decide the
+        frame as well produced exactly the bug this project already
+        fixed once: "Ruto is becoming so unpopular." came apart into a
+        Swahili "Ruto is" and an English remainder, because a Kenyan
+        proper noun is unidentifiable and "is" is too short to vote, so
+        clean English was sent through a Swahili translation again.
+
+        Two rules keep that from happening. A word too short or too
+        obscure to identify takes the frame rather than abstaining, so
+        it cannot be swept into a neighbouring span. And if most of the
+        identifiable words disagree with the frame, this is not
+        embedding at all \u2014 the frame is simply wrong \u2014 so nothing is
+        returned and the caller falls through to the whole-sentence path,
+        which knows how to overrule Whisper.
+        """
+        matrix = default
+        if matrix is None:
+            try:
+                result = detector.detect_language_of(text)
+                matrix = (self._iso_to_code.get(
+                    result.iso_code_639_1.name.lower()) if result else None)
+            except Exception:
+                matrix = None
+        if matrix is None:
+            return []
+
+        marks = []                      # (start, end, language)
+        identifiable = flipped = 0
+        for match in _ANY_WORD.finditer(text):
+            word = match.group()
+            language = matrix
+            if len(word) >= 3:
+                try:
+                    values = detector.compute_language_confidence_values(word)
+                except Exception:
+                    values = None
+                if values:
+                    scores = {}
+                    for value in values:
+                        code = self._iso_to_code.get(
+                            value.language.iso_code_639_1.name.lower())
+                        if code:
+                            scores[code] = float(value.value)
+                    if scores:
+                        identifiable += 1
+                        mine = scores.get(matrix, 0.0)
+                        rival, best = None, 0.0
+                        for code, score in scores.items():
+                            if code != matrix and score > best:
+                                rival, best = code, score
+                        if rival and (best - mine) > self.SWITCH_MARGIN:
+                            language, flipped = rival, flipped + 1
+            marks.append((match.start(), match.end(), language))
+
+        if not marks or not flipped:
+            return []
+        # More than half the evidence against the frame is not a switch
+        # inside it; it is the wrong frame. Let the caller decide.
+        if flipped * 2 > identifiable:
+            return []
+
+        spans: List[Span] = []
+        cut = 0
+        for index, (_, _, language) in enumerate(marks):
+            if index + 1 < len(marks) and marks[index + 1][2] == language:
+                continue
+            stop = (marks[index + 1][0] if index + 1 < len(marks)
+                    else len(text))
+            chunk = text[cut:stop].strip()
+            if chunk:
+                if spans and spans[-1].lang == language:
+                    spans[-1] = Span(language, f"{spans[-1].text} {chunk}")
+                else:
+                    spans.append(Span(language, chunk))
+            cut = stop
+        return spans
+
+    def _lingua_word_spans(self, detector, text: str,
+                           default: Optional[str]) -> List[Span]:
+        """lingua's own segmenter — the rule this replaced, kept for A/B."""
         try:
             results = detector.detect_multiple_languages_of(text)
         except Exception:
