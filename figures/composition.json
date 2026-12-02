@@ -1,0 +1,47 @@
+{
+ "testset|en|read": {
+  "n": 8,
+  "sec": 32.5,
+  "spk": 0
+ },
+ "testset|sw|read": {
+  "n": 18,
+  "sec": 248.3,
+  "spk": 0
+ },
+ "testset|sw|read-mixed": {
+  "n": 16,
+  "sec": 103.6,
+  "spk": 0
+ },
+ "testset_fleurs|es|read": {
+  "n": 60,
+  "sec": 726.1,
+  "spk": 0
+ },
+ "testset_fleurs|hi|read": {
+  "n": 60,
+  "sec": 701.8,
+  "spk": 0
+ },
+ "testset_fleurs|ne|read": {
+  "n": 60,
+  "sec": 674.5,
+  "spk": 0
+ },
+ "testset_fleurs|sw|read": {
+  "n": 60,
+  "sec": 891.8,
+  "spk": 0
+ },
+ "testset_ken|sw|read": {
+  "n": 114,
+  "sec": 2070.1,
+  "spk": 2
+ },
+ "testset_miami_audio|es|free": {
+  "n": 117,
+  "sec": 360.4,
+  "spk": 5
+ }
+}

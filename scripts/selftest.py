@@ -350,8 +350,26 @@ def test_lid():
             "hi microphone, inafanya kweli? hebu tu finya enter tuone kama "
             "itiumika.")
     spans = lid.split(real, default="sw")
-    check("a real code-switched clip splits into two spans",
-          len(spans) == 2, str(spans))
+    # This asserted exactly two spans while the word scan was lingua's
+    # own segmenter, which could only find the one big switch at
+    # "Lakini". The margin rule also marks the English words embedded in
+    # the Swahili frame — "microphone", "enter" — which is the behaviour
+    # the Bangor Miami labels reward: scored against 243,247
+    # human-labelled words it takes embedded-word accuracy from 43.1% to
+    # 65.5% and switch detection from 22.8% to 70.4%. So the span count
+    # is no longer two, and should not be.
+    check("a real code-switched clip splits at every switch",
+          len(spans) >= 2, str(spans))
+    check("the embedded English words are marked, not absorbed",
+          any(s.lang == "en" and "microphone" in s.text for s in spans),
+          str(spans))
+    # Not "most of the clip is Swahili" — it is not, it opens with a long
+    # English sentence. The claim is that the Swahili frame AROUND the
+    # embedded English words stays Swahili.
+    check("and the Swahili frame around them stays Swahili",
+          any(s.lang == "sw" and "inafanya kweli" in s.text for s in spans)
+          and any(s.lang == "sw" and "itiumika" in s.text for s in spans),
+          str(spans))
     check("the split finds both English and Swahili",
           {s.lang for s in spans} == {"en", "sw"}, str(spans))
     check("the switch lands at the right word",
