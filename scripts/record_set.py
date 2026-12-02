@@ -133,8 +133,27 @@ def capture(cfg, label: str) -> "tuple":
 # --- reading prompts -------------------------------------------------------
 
 def run_prompts(args, cfg) -> int:
-    prompts = prompt_set(args.set)
-    lang = args.lang or default_lang(args.set)
+    # A prompt set normally comes from bonga/prompts.py. It can also come
+    # from a file, so a set built by a fetch script — Patois read from
+    # JamPatoisNLI, say — can be recorded with the same metering, the same
+    # 16 kHz mono output and the same references file as everything else.
+    custom = getattr(args, "prompts_file", None)
+    if custom:
+        with open(custom, encoding="utf-8") as fh:
+            spec = json.load(fh)
+        prompts = spec.get("prompts") or []
+        if not prompts:
+            print(f"\n  No prompts in {custom}\n")
+            return 2
+        args.set = spec.get("name") or args.set or "custom"
+        lang = args.lang or spec.get("lang") or "en"
+        kind = spec.get("kind") or "read"
+        about = spec.get("about") or ""
+    else:
+        prompts = prompt_set(args.set)
+        lang = args.lang or default_lang(args.set)
+        kind = set_kind(args.set)
+        about = describe_set(args.set)
     ref_path = os.path.join(args.outdir, "references.json")
     references = load_json(ref_path)
 
@@ -145,9 +164,8 @@ def run_prompts(args, cfg) -> int:
     print("=" * 68)
     print(f"  BONGA — reading '{args.set}'  (sentences {first}-{last})")
     print("=" * 68)
-    note = describe_set(args.set)
-    if note:
-        print(f"  {note}")
+    if about:
+        print(f"  {about}")
     print("  Read each line at your normal speed. Ctrl+C to stop.\n")
 
     recorded = 0
@@ -166,7 +184,7 @@ def run_prompts(args, cfg) -> int:
 
             save_wav(audio, os.path.join(args.outdir, name), SAMPLE_RATE)
             references[name] = {"text": sentence, "lang": lang,
-                                "kind": set_kind(args.set)}
+                                "kind": kind}
             save_json(ref_path, references)
             recorded += 1
             print(f"  {level}\n")
@@ -308,6 +326,9 @@ def run_import(args) -> int:
 
 def main() -> int:
     p = argparse.ArgumentParser(description="Record clips for Bonga")
+    p.add_argument("--prompts-file", dest="prompts_file", default=None,
+                   help="a prompts.json built by a fetch script, instead of "
+                        "a set from bonga/prompts.py")
     p.add_argument("--set", default=None,
                    help="prompt set to read (see --list)")
     p.add_argument("--free", action="store_true",
@@ -326,7 +347,8 @@ def main() -> int:
     p.add_argument("--outdir", default=OUTDIR)
     args = p.parse_args()
 
-    if args.list or not (args.set or args.free or args.do_import):
+    if args.list or not (args.set or args.free or args.do_import
+                         or args.prompts_file):
         return show_sets()
 
     if args.do_import:
