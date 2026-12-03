@@ -85,14 +85,30 @@ Note either case in the notes column.
 Rate independently. Do not discuss items while rating — if the raters
 converge by talking, the agreement number means nothing.
 
-## One thing to check before you start
+## Which sheets are the real ones
 
-The sheets are built from `testset/end_to_end.json`. If Linus re-runs the
-end-to-end experiment — the Colab run finishing with the improved
-detector would do it — that file changes and the sheets must be rebuilt
-from it, or the ratings describe a system we no longer ship. Ask him
-whether the file has moved before you hand anything to a rater. Rebuilding
-is one command and it costs nothing; re-rating 50 clips costs an evening.
+These sheets are built from `testset/end_to_end_colab.json` — the run with
+the corrected language detector, which is the system we are submitting
+(51% transcript WER, 53% meaning kept, 117 clips).
+
+**If you received an earlier zip, delete it.** The first version was built
+from the November run with the old detector, and 32 of its 50 clips now
+produce different output. Rating those would describe a configuration we
+are not shipping.
+
+Two clips are deliberately held out of the sheets, and both reasons are
+recorded on the rows themselves in the results file rather than hidden in
+the script:
+
+- one clip whose text the run log cut off at 180 characters — a rater
+  would mark it "lost" because the logger truncated it, not because the
+  system failed;
+- one clip where the translator renders the Spanish diminutive "negrito"
+  as an English racial slur. It stays in the results, so no reported
+  average changes, but it is not going into a spreadsheet handed to a
+  teammate. It is worth a sentence in the Limitations section in its own
+  right: a translation system that introduces a slur that was not in the
+  speech is a harm the chrF score cannot see at all.
 
 ## Score it
 
