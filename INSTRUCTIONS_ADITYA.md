@@ -2,8 +2,18 @@
 
 Aditya — this is the last unclaimed item from our "Before final
 submission" slide, and it needs no microphone, no quiet room and no
-Spanish. Budget about two hours of your own time plus 45 minutes each
-from two other people.
+Spanish.
+
+**You fill in one sheet: your own.** There is one sheet per person, and
+nobody fills more than one. Yours is 50 rows and takes about 45 minutes.
+Budget another hour or so on top for handing the other sheets out and
+running the scoring.
+
+**Two raters is enough.** Three is tighter, but the scoring works fine
+with two, so do not hold the experiment up waiting for a third person.
+One rater is not enough — the headline result is whether independent
+people agree with each other, and with a single rater there is nothing
+to compare.
 
 ## Why it exists
 
@@ -72,7 +82,7 @@ counts it as a few extra characters.
 
 Note either case in the notes column.
 
-Rate independently. Do not discuss items while rating — if the three of you
+Rate independently. Do not discuss items while rating — if the raters
 converge by talking, the agreement number means nothing.
 
 ## One thing to check before you start
