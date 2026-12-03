@@ -49,16 +49,32 @@ def load_rows(path: str) -> list:
     usable = []
     for row in rows:
         ceiling = (row.get("ceiling") or "").strip()
-        output = (row.get("output") or "").strip()
         if not ceiling:
             continue            # nothing to compare against
+        # A row whose text the run log cut off at 180 characters would be
+        # rated "lost" because the LOGGER truncated it, not because the
+        # system failed. That is a false judgement against our own
+        # pipeline, so it never reaches a rater.
+        if row.get("log_truncated"):
+            continue
+        # Some rows carry text we will not put in front of a human rater
+        # without warning — the translator occasionally renders a Spanish
+        # diminutive as an English racial slur. The row stays in the
+        # results file so no reported average changes; it just does not
+        # go into a spreadsheet handed to a teammate. The reason is
+        # recorded on the row itself, not hidden here.
+        if row.get("rater_excluded"):
+            continue
         usable.append(row)
     return usable
 
 
 def main() -> int:
     p = argparse.ArgumentParser(description="Blind sheets for human rating")
-    p.add_argument("--run", default=os.path.join("testset", "end_to_end.json"))
+    p.add_argument("--run", default=os.path.join("testset", "end_to_end.json"),
+                   help="the end-to-end run to sample from. Use the run that "
+                        "matches the system being submitted, or the ratings "
+                        "describe a configuration nobody ships.")
     p.add_argument("--count", type=int, default=50)
     p.add_argument("--raters", type=int, default=3)
     p.add_argument("--names", default="",

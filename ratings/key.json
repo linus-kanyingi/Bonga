@@ -7,346 +7,346 @@
   "heard": ""
  },
  "item-002": {
-  "clip": "mia-spa-zeledon14-01116676.wav",
-  "chrf": 0.052,
+  "clip": "mia-spa-zeledon01-01171304.wav",
+  "chrf": 0.08305305503346853,
   "wer": 1.0,
-  "said": "en vez de los tourist place",
-  "heard": "la melodía"
+  "said": "m:hm sí sí sí",
+  "heard": "Ja, ik vind het goed."
  },
  "item-003": {
-  "clip": "mia-spa-herring05-01559168.wav",
-  "chrf": 0.061,
-  "wer": 1.0,
-  "said": "y entonces m:hm m:hm",
-  "heard": "Does it? Uh huh, uh huh."
+  "clip": "mia-spa-herring03-01013260.wav",
+  "chrf": 0.09371440811677795,
+  "wer": 0.8571428571428571,
+  "said": "round it off to cuánto to nueve",
+  "heard": "lo han dado tu cuanto, tu 9"
  },
  "item-004": {
-  "clip": "mia-spa-herring05-00125934.wav",
-  "chrf": 0.094,
-  "wer": 1.0,
-  "said": "no pero tal vez consigue un roommate",
-  "heard": "Let us continue on with me."
- },
- "item-005": {
   "clip": "mia-spa-zeledon01-00618065.wav",
-  "chrf": 0.098,
-  "wer": 0.778,
+  "chrf": 0.0979210537008004,
+  "wer": 0.7777777777777778,
   "said": "no ya estaba yo misma así oh my god",
   "heard": "No, ya está, ahora no está así."
  },
+ "item-005": {
+  "clip": "mia-spa-herring03-01126773.wav",
+  "chrf": 0.16228177516723774,
+  "wer": 1.4,
+  "said": "yo quiero comerme un hotdog",
+  "heard": "You don't have to worry about that."
+ },
  "item-006": {
-  "clip": "mia-spa-zeledon14-00156536.wav",
-  "chrf": 0.146,
+  "clip": "mia-spa-herring03-01138496.wav",
+  "chrf": 0.17416794262229027,
   "wer": 1.0,
-  "said": "pero ya tu aplicaste a Pace",
-  "heard": "pero te voy a aplicar este fix."
+  "said": "yo me comí un hotdog hoy",
+  "heard": "¿Dónde me voy a comer? ¡Ah, doy!"
  },
  "item-007": {
-  "clip": "mia-spa-herring03-01192387.wav",
-  "chrf": 0.155,
-  "wer": 0.857,
-  "said": "y el pan is twenty five cents",
-  "heard": "It's 25 cents."
+  "clip": "mia-spa-herring03-00551851.wav",
+  "chrf": 0.18141577756671315,
+  "wer": 0.5,
+  "said": "the one en en casa de",
+  "heard": "De huma en casa de..."
  },
  "item-008": {
-  "clip": "mia-spa-herring03-01163796.wav",
-  "chrf": 0.168,
-  "wer": 0.667,
-  "said": "y era un no era hotdog",
-  "heard": "Era un norador."
+  "clip": "mia-spa-zeledon01-01049742.wav",
+  "chrf": 0.2064917625881914,
+  "wer": 2.5,
+  "said": "uhhuh bueno es verdad",
+  "heard": "hasta que no te toca estar en el primer lugar."
  },
  "item-009": {
   "clip": "mia-spa-zeledon14-00157761.wav",
-  "chrf": 0.202,
+  "chrf": 0.2169790646594882,
   "wer": 1.0,
   "said": "mandaste el essay o no",
   "heard": "¿Me lo haces leas o no? No."
  },
  "item-010": {
-  "clip": "mia-spa-zeledon01-01346158.wav",
-  "chrf": 0.23,
-  "wer": 0.4,
-  "said": "y ella después le dijo al al manager le dijo",
-  "heard": "y después le dijo al hermano que le..."
+  "clip": "mia-spa-herring03-01111476.wav",
+  "chrf": 0.22184825472319622,
+  "wer": 1.0,
+  "said": "tú fuiste la que hablaste del restaurant",
+  "heard": "Tú lo fuiste y le acabaste el resto, ¿no?"
  },
  "item-011": {
-  "clip": "mia-spa-herring03-01111476.wav",
-  "chrf": 0.253,
-  "wer": 0.857,
-  "said": "tú fuiste la que hablaste del restaurant",
-  "heard": "¡Tú lo fuiste y le acabaste el resto!"
+  "clip": "mia-spa-zeledon14-01116676.wav",
+  "chrf": 0.24959219524436915,
+  "wer": 1.0,
+  "said": "en vez de los tourist place",
+  "heard": "In the middle of tours, please."
  },
  "item-012": {
-  "clip": "mia-spa-zeledon14-00916779.wav",
-  "chrf": 0.261,
+  "clip": "mia-spa-herring03-01163796.wav",
+  "chrf": 0.259939514060057,
   "wer": 0.5,
-  "said": "no sí es que it's like",
-  "heard": "No, I'll see. It's like..."
+  "said": "y era un no era hotdog",
+  "heard": "Era un... no eraador."
  },
  "item-013": {
-  "clip": "mia-spa-zeledon01-01245169.wav",
-  "chrf": 0.273,
-  "wer": 0.484,
-  "said": "pero yo también yo admito que yo que trabajé en un retail store me yo hasta ya me lloraba así de mal de que los clientes lo mal que te tratan",
-  "heard": "Pero yo también, yo me toco y yo trago y voy a trabajar en Rito Sur a mí y yo hasta ya me he llorado así de mal de que los clientes lo mal que te tratan."
+  "clip": "mia-spa-zeledon14-00916779.wav",
+  "chrf": 0.26699754435839335,
+  "wer": 0.5,
+  "said": "no sí es que it's like",
+  "heard": "No, I'll see. Okay it's like..."
  },
  "item-014": {
-  "clip": "mia-spa-zeledon14-00708456.wav",
-  "chrf": 0.294,
-  "wer": 0.667,
-  "said": "summer a tengo que hacer esa",
-  "heard": "Summer A."
+  "clip": "mia-spa-herring03-01699028.wav",
+  "chrf": 0.28833971321056956,
+  "wer": 0.6666666666666666,
+  "said": "so a qué edad Rupert salió de la casa",
+  "heard": "Eso, ha quedado el robo salido de la casa."
  },
  "item-015": {
-  "clip": "mia-spa-herring03-01699028.wav",
-  "chrf": 0.3,
-  "wer": 0.556,
-  "said": "so a qué edad Rupert salió de la casa",
-  "heard": "a que da robo el salido de la casa"
+  "clip": "mia-spa-zeledon14-00601964.wav",
+  "chrf": 0.31993560844599034,
+  "wer": 0.875,
+  "said": "o sea le depositas los dólares or whatever",
+  "heard": "I don't know if it's worth $2 or whatever."
  },
  "item-016": {
-  "clip": "mia-spa-zeledon14-00046243.wav",
-  "chrf": 0.338,
-  "wer": 0.833,
-  "said": "aparte que te da free tickets",
-  "heard": "Partikete Free Ticket"
+  "clip": "mia-spa-zeledon14-00573250.wav",
+  "chrf": 0.324261617582803,
+  "wer": 0.5714285714285714,
+  "said": "y tuvo que cambiar forty thousand dollars",
+  "heard": "y tuve que cambiar 40.000 nodes."
  },
  "item-017": {
   "clip": "mia-spa-zeledon14-01527038.wav",
-  "chrf": 0.365,
+  "chrf": 0.34502017784939104,
   "wer": 1.0,
   "said": "Apolo has to leave",
   "heard": "Από όλο, you have to leave."
  },
  "item-018": {
-  "clip": "mia-spa-zeledon14-00919269.wav",
-  "chrf": 0.381,
-  "wer": 0.643,
-  "said": "it was like thirty nine one way and thirty nine back una broma así",
-  "heard": "It was like 39 one-way and then 39 back on the northern west side."
+  "clip": "mia-spa-zeledon14-00678135.wav",
+  "chrf": 0.37046915358177457,
+  "wer": 0.3333333333333333,
+  "said": "qué pero no yo te visito antes de que termine el summer",
+  "heard": "¿Qué? Pero no, yo te visito antes que te miro el saman."
  },
  "item-019": {
-  "clip": "mia-spa-zeledon01-01240582.wav",
-  "chrf": 0.399,
-  "wer": 0.6,
-  "said": "new money que le llaman",
-  "heard": "new money"
+  "clip": "mia-spa-zeledon14-00206240.wav",
+  "chrf": 0.41730418778580386,
+  "wer": 0.5333333333333333,
+  "said": "yo y que la yo me imaginaba a ti con el orange jacket walking down",
+  "heard": "¿Qué? Yo me he imaginado, tengo el orange checking, walking down."
  },
  "item-020": {
-  "clip": "mia-spa-zeledon01-01429783.wav",
-  "chrf": 0.412,
-  "wer": 0.588,
-  "said": "y customer service a la gente que le toca trabajar en customer service eso es el terror",
-  "heard": "y costumercer es la gente que le toca trabajar con costumercer y eso va a estar todo."
- },
- "item-021": {
   "clip": "mia-spa-zeledon14-01627451.wav",
-  "chrf": 0.424,
+  "chrf": 0.42357196731663166,
   "wer": 0.7,
   "said": "everywhere they go se tiene que llevar a la niñera",
   "heard": "Everywhere they go, so you need to get your money."
  },
+ "item-021": {
+  "clip": "mia-spa-zeledon01-01052018.wav",
+  "chrf": 0.4331115212419025,
+  "wer": 0.8571428571428571,
+  "said": "sí yo lo sé porque mi yo yo trabajé en un retail store también",
+  "heard": "Sí, yo lo sé porque yo trabajé en RING. O sea que tú no estás en el lugar..."
+ },
  "item-022": {
-  "clip": "mia-spa-zeledon01-01663424.wav",
-  "chrf": 0.448,
-  "wer": 1.0,
-  "said": "eso fue en el front desk en el reception",
-  "heard": "It's open in it and at the front desk and a reception."
+  "clip": "mia-spa-zeledon14-00704975.wav",
+  "chrf": 0.4461500067338261,
+  "wer": 0.5454545454545454,
+  "said": "research methods la tengo que ver para entrar a la otra",
+  "heard": "y si me haces la toca ver para entrar a la otra"
  },
  "item-023": {
-  "clip": "mia-spa-zeledon01-01377726.wav",
-  "chrf": 0.47,
-  "wer": 0.5,
-  "said": "cada 0vez que salimos cada 0vez que oye el tremendo tip el tremendo o sea porque uno dice dios mío esta gente",
-  "heard": "cada vez que salimos, oye el tremendo típico, porque hubiese dios mío esta gente."
+  "clip": "mia-spa-zeledon01-01663424.wav",
+  "chrf": 0.4558087345198919,
+  "wer": 1.2222222222222223,
+  "said": "eso fue en el front desk en el reception",
+  "heard": "And so we're going to nail it on the front desk and a reception."
  },
  "item-024": {
+  "clip": "mia-spa-zeledon14-00121687.wav",
+  "chrf": 0.47202830414939195,
+  "wer": 0.8,
+  "said": "y si trabajar en en Jetblue boarding pass every weekend",
+  "heard": "It's a try in JetBlue, but it has every weekend."
+ },
+ "item-025": {
+  "clip": "mia-spa-zeledon14-01016281.wav",
+  "chrf": 0.5002279790220258,
+  "wer": 0.5,
+  "said": "oh no y ella obviamente en tennis shoes",
+  "heard": "¿Y ella? Y ella obviamente en chanichu siga."
+ },
+ "item-026": {
+  "clip": "mia-spa-zeledon14-00584176.wav",
+  "chrf": 0.5077376070055155,
+  "wer": 0.4,
+  "said": "okay mama thank very much",
+  "heard": "Okay, thank you very much."
+ },
+ "item-027": {
   "clip": "mia-spa-zeledon14-00736703.wav",
-  "chrf": 0.473,
+  "chrf": 0.5297498788283612,
   "wer": 0.5,
   "said": "porque sabes que I got rejected for May",
   "heard": "For a second, I got rejected for me."
  },
- "item-025": {
-  "clip": "mia-spa-zeledon14-01611789.wav",
-  "chrf": 0.505,
-  "wer": 0.529,
-  "said": "so they're waiting for her to que se vaya de la casa para que they move in",
-  "heard": "So, they're waiting for her to go home so that she can move in."
- },
- "item-026": {
-  "clip": "mia-spa-zeledon14-00119254.wav",
-  "chrf": 0.51,
-  "wer": 0.154,
-  "said": "qué pero igual cuando te mudes todos los fines de semana I'm there",
-  "heard": "¿Qué? Pero igual como te mones todos los fines de semana, I'm there."
- },
- "item-027": {
-  "clip": "mia-spa-zeledon14-01890885.wav",
-  "chrf": 0.544,
-  "wer": 0.625,
-  "said": "I'm not saying porque pareciera interesada or whatever",
-  "heard": "I'm nothing because it's interesting or whatever."
- },
  "item-028": {
-  "clip": "mia-spa-zeledon14-00741043.wav",
-  "chrf": 0.564,
-  "wer": 0.4,
-  "said": "Carla and I got rejected",
-  "heard": "No, didn't I got rejected?"
+  "clip": "mia-spa-zeledon01-00740096.wav",
+  "chrf": 0.5479100023802225,
+  "wer": 0.25,
+  "said": "haciendo un sándwich limpiando cortando una cebolla nothing",
+  "heard": "haciendo un sandal, limpiando, cortando una cebolla..."
  },
  "item-029": {
-  "clip": "mia-spa-zeledon14-01437774.wav",
-  "chrf": 0.589,
-  "wer": 0.2,
-  "said": "no pero I don't know",
-  "heard": "No, but I don't know."
+  "clip": "mia-spa-zeledon01-01245169.wav",
+  "chrf": 0.5665335225724428,
+  "wer": 0.45161290322580644,
+  "said": "pero yo también yo admito que yo que trabajé en un retail store me yo hasta ya me lloraba así de mal de que los clientes lo mal que te tratan",
+  "heard": "Pero yo también, me he traído que voy a trabajar en Ritosurami y hasta ya me he llorado así de mal de los clientes lo mal que te tratan."
  },
  "item-030": {
-  "clip": "mia-spa-zeledon14-01609233.wav",
-  "chrf": 0.629,
-  "wer": 0.778,
-  "said": "Mariela said that she's gonna leave some time soon",
-  "heard": "I said that she was going to leave sometime soon."
+  "clip": "mia-spa-zeledon01-01576815.wav",
+  "chrf": 0.6113745461424381,
+  "wer": 0.5,
+  "said": "que by the way es venezolano",
+  "heard": "And by the way, it's Venezuelan."
  },
  "item-031": {
-  "clip": "mia-spa-zeledon01-00503239.wav",
-  "chrf": 0.636,
-  "wer": 0.5,
-  "said": "whereas in you know Colombia Venezuela they're smaller",
-  "heard": "whereas in Colombia, Venezuela they are smaller."
+  "clip": "mia-spa-zeledon14-00113100.wav",
+  "chrf": 0.6307321725083831,
+  "wer": 0.25,
+  "said": "yeah entonces but he lives in New York",
+  "heard": "But he lives in New York."
  },
  "item-032": {
-  "clip": "mia-spa-zeledon01-00027271.wav",
-  "chrf": 0.641,
-  "wer": 0.276,
-  "said": "y yo con veinte años diciéndole a mi papá que necesito necesito que me dé cinco mil pesos para ir a comprarme una caja de de de tampons pues",
-  "heard": "y yo era con 20 años diciéndole a mi papá que necesito que me de 5 mil pesos para ir a comprarme una caja de 10 pares"
+  "clip": "mia-spa-zeledon01-00383234.wav",
+  "chrf": 0.6518660485605637,
+  "wer": 0.2916666666666667,
+  "said": "and in May instead in Venezuela when once you start your career that's gonna be the people you're gonna be for five years together",
+  "heard": "instead in Venezuela when once you start your career that's gonna be the people are going to be for five years."
  },
  "item-033": {
-  "clip": "mia-spa-zeledon14-01509366.wav",
-  "chrf": 0.682,
-  "wer": 0.32,
-  "said": "bueno you know what I'm just get a new like you have to get rid of the cat or or I'm not gonna move in",
-  "heard": "Well, you know what? I'm just gonna get a new... Like do have to get rid of the carrot or not going to move in."
+  "clip": "mia-spa-zeledon14-01890885.wav",
+  "chrf": 0.6600631249732508,
+  "wer": 0.375,
+  "said": "I'm not saying porque pareciera interesada or whatever",
+  "heard": "I'm not saying because it's interesting or whatever."
  },
  "item-034": {
-  "clip": "mia-spa-zeledon14-00476886.wav",
-  "chrf": 0.696,
-  "wer": 0.4,
-  "said": "porque you are doing everything that she can never do",
-  "heard": "Because you're doing everything that she could never do."
+  "clip": "mia-spa-zeledon01-01377726.wav",
+  "chrf": 0.6968622033636663,
+  "wer": 0.22727272727272727,
+  "said": "cada 0vez que salimos cada 0vez que oye el tremendo tip el tremendo o sea porque uno dice dios mío esta gente",
+  "heard": "Cada vez que salimos, cada vez que oye el tremendo típico, el tremendo... O sea porque hubiese dios mío esta gente."
  },
  "item-035": {
   "clip": "mia-spa-zeledon14-01967252.wav",
-  "chrf": 0.712,
-  "wer": 0.111,
+  "chrf": 0.722174393278767,
+  "wer": 0.1111111111111111,
   "said": "I'm not gonna go porque I don't like it",
   "heard": "I'm not gonna go book, I don't like it."
  },
  "item-036": {
   "clip": "mia-spa-zeledon01-01532722.wav",
-  "chrf": 0.721,
-  "wer": 0.235,
+  "chrf": 0.7338616322077613,
+  "wer": 0.23529411764705882,
   "said": "porque él tiene en vez de por ejemplo contar con como le va el schedule y eso",
   "heard": "porque en vez de, por ejemplo, contar con cómo vale el schedule y eso."
  },
  "item-037": {
-  "clip": "mia-spa-zeledon01-01009163.wav",
-  "chrf": 0.759,
-  "wer": 0.4,
-  "said": "if you really like Subway you can find another one",
-  "heard": "if he really likes that way you can find another one."
+  "clip": "mia-spa-zeledon01-00027271.wav",
+  "chrf": 0.7462926221475512,
+  "wer": 0.3103448275862069,
+  "said": "y yo con veinte años diciéndole a mi papá que necesito necesito que me dé cinco mil pesos para ir a comprarme una caja de de de tampons pues",
+  "heard": "y yo era con 20 años diciéndole a mi papá que necesito que me des 5 mil pesos para ir a comprarme una caja de 10.000 pesos"
  },
  "item-038": {
-  "clip": "mia-spa-zeledon14-01430314.wav",
-  "chrf": 0.764,
-  "wer": 0.25,
-  "said": "pero te quería ofrecer un salón for yourself",
-  "heard": "pero te quería ofrecer un salón."
+  "clip": "mia-spa-zeledon14-01509366.wav",
+  "chrf": 0.7646519646906947,
+  "wer": 0.28,
+  "said": "bueno you know what I'm just get a new like you have to get rid of the cat or or I'm not gonna move in",
+  "heard": "Well, you know what? I'm just gonna get a new... like You have to get rid of the carrot or i am not going to move in"
  },
  "item-039": {
-  "clip": "mia-spa-zeledon01-00655904.wav",
-  "chrf": 0.791,
+  "clip": "mia-spa-herring05-00162848.wav",
+  "chrf": 0.7686049874617096,
   "wer": 0.2,
-  "said": "pero at a different level",
-  "heard": "but at a different level."
+  "said": "uhuh pero que estaban tratando de poner el museo como una entidad a parte no",
+  "heard": "pero que estaban tratando de poner el museo como una entidad parte."
  },
  "item-040": {
-  "clip": "mia-spa-zeledon01-01142069.wav",
-  "chrf": 0.81,
-  "wer": 0.357,
-  "said": "pero el noventa por ciento de los pacientes es puro cash income every day",
-  "heard": "Pero el 90% de los pacientes es puro cash income everyday."
+  "clip": "mia-spa-zeledon01-01066225.wav",
+  "chrf": 0.7857588173622971,
+  "wer": 0.2,
+  "said": "ni pelearme con ninguno de los employees porque todos me tienen que respetar pues soy la dueña del lugar también",
+  "heard": "Ni pelearme con ninguno de los empleos porque todo me tiene que respetar Porque soy la dueña del lugar también"
  },
  "item-041": {
+  "clip": "mia-spa-herring03-00835430.wav",
+  "chrf": 0.817061642061642,
+  "wer": 0.2,
+  "said": "sí what is it for",
+  "heard": "So what is it for?"
+ },
+ "item-042": {
   "clip": "mia-spa-zeledon14-00417936.wav",
-  "chrf": 0.826,
+  "chrf": 0.8262408742531402,
   "wer": 0.4,
   "said": "sí she's coming in August",
   "heard": "She's coming, she's coming in August."
  },
- "item-042": {
-  "clip": "mia-spa-zeledon01-00668084.wav",
-  "chrf": 0.828,
-  "wer": 0.0,
-  "said": "entonces no es solamente el paperwork",
-  "heard": "Entonces, no es solamente el paperwork."
- },
  "item-043": {
   "clip": "mia-spa-zeledon14-01451330.wav",
-  "chrf": 0.84,
+  "chrf": 0.839918363829595,
   "wer": 0.125,
   "said": "porque we're planning to go the whole family",
   "heard": "Okay, we're planning to go the whole family."
  },
  "item-044": {
-  "clip": "mia-spa-zeledon01-00401516.wav",
-  "chrf": 0.844,
-  "wer": 0.16,
-  "said": "and the funny thing is that I was talking to him because I was telling him how different it is you know from Colombia here",
-  "heard": "and the funny thing is that I was talking to him because i will tell them how different it is you know from columbia here"
+  "clip": "mia-spa-zeledon14-01588128.wav",
+  "chrf": 0.8694526338621852,
+  "wer": 0.0,
+  "said": "that's not really fair porque si vienen los dos al mismo tiempo your kids don't have where to stay",
+  "heard": "That's not really fair, porque si vienen los dos al mismo tiempo your kids don't have where to stay."
  },
  "item-045": {
-  "clip": "mia-spa-zeledon01-00167308.wav",
-  "chrf": 0.853,
-  "wer": 0.0,
-  "said": "que by the way se vino ilegal",
-  "heard": "que, by the way, se vino ilegal."
+  "clip": "mia-spa-zeledon01-01171501.wav",
+  "chrf": 0.8911904900021913,
+  "wer": 0.12,
+  "said": "bien educado si tienes que pagar algo no ponen complaint eso lo que tienen que pagar porque tú vas a que te presten un servicio",
+  "heard": "bien, educado. Si tienes que pagar algo no ponen complain eso es lo que tienen que pagar porque tú vas a que te persigue un servicio"
  },
  "item-046": {
-  "clip": "mia-spa-zeledon01-01747204.wav",
-  "chrf": 0.896,
-  "wer": 0.0,
-  "said": "no a mí me dio miedo yo ya estaba preparándome para buscar uno de los fire extinguishers para pegarle un golpe en la cabeza",
-  "heard": "No, a mí me dio miedo. Yo ya estaba preparándome para buscar uno de los fire extinguishers Para pegarle un golpe en la cabeza"
+  "clip": "mia-spa-zeledon01-00846674.wav",
+  "chrf": 0.9303363867615845,
+  "wer": 0.1111111111111111,
+  "said": "just because it it doesn't happen in every Subway",
+  "heard": "just because it doesn't happen in every subway."
  },
  "item-047": {
-  "clip": "mia-spa-zeledon01-00519460.wav",
-  "chrf": 0.942,
-  "wer": 0.182,
-  "said": "where in Colombia or Venezuela you you know just Latin America",
-  "heard": "We're in Colombia or Venezuela, you know just Latin America"
- },
- "item-048": {
   "clip": "mia-spa-zeledon14-00496256.wav",
-  "chrf": 0.964,
-  "wer": 0.143,
+  "chrf": 0.9639399944774,
+  "wer": 0.14285714285714285,
   "said": "me dieron la visa no sé qué",
   "heard": "Me dieron la visa no sé qué, bebé."
  },
- "item-049": {
-  "clip": "mia-spa-zeledon01-00725079.wav",
+ "item-048": {
+  "clip": "mia-spa-zeledon01-00503239.wav",
   "chrf": 1.0,
-  "wer": 0.118,
-  "said": "y en ese shift pues yo soy la jefa de la gente que está trabajando allí conmigo",
-  "heard": "y en ese shift, pues yo soy la jefe de la gente que está trabajando ahí conmigo."
+  "wer": 0.125,
+  "said": "whereas in you know Colombia Venezuela they're smaller",
+  "heard": "whereas in, you know, Colombia and Venezuela they're smaller."
  },
- "item-050": {
-  "clip": "mia-spa-zeledon01-01064198.wav",
+ "item-049": {
+  "clip": "mia-spa-zeledon14-01114417.wav",
   "chrf": 1.0,
   "wer": 0.0,
-  "said": "no tengo ni manager que me esté jodiendo",
-  "heard": "No tengo ni manager que me esté jodiendo."
+  "said": "you went to the life of New York literally",
+  "heard": "You went to the life of New York, literally."
+ },
+ "item-050": {
+  "clip": "mia-spa-zeledon14-01437774.wav",
+  "chrf": 1.0,
+  "wer": 0.2,
+  "said": "no pero I don't know",
+  "heard": "No, but I don't know."
  }
 }
