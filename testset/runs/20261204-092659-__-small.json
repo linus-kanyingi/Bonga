@@ -1,0 +1,1415 @@
+{
+  "when": "2026-12-04 09:26:59",
+  "models": [
+    "small"
+  ],
+  "source": "auto",
+  "beam": 1,
+  "fallback": false,
+  "clips": {
+    "mia-spa-herring03-00551851.wav": {
+      "reference": "the one en en casa de",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "De un mal en casa de...",
+          "seconds": 2.42,
+          "latency": 9.91
+        }
+      }
+    },
+    "mia-spa-herring03-00835430.wav": {
+      "reference": "sí what is it for",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "So what is it for?",
+          "seconds": 1.44,
+          "latency": 4.97
+        }
+      }
+    },
+    "mia-spa-herring03-01013260.wav": {
+      "reference": "round it off to cuánto to nueve",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "¿Van a tener una número de 9?",
+          "seconds": 2.29,
+          "latency": 4.67
+        }
+      }
+    },
+    "mia-spa-herring03-01109471.wav": {
+      "reference": "no tiene que ser un restaurant",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "o no tiene que ser un restaurant.",
+          "seconds": 1.44,
+          "latency": 4.61
+        }
+      }
+    },
+    "mia-spa-herring03-01111476.wav": {
+      "reference": "tú fuiste la que hablaste del restaurant",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Tuve que ver el fuente de la cabalada del resto, ¿no?",
+          "seconds": 1.52,
+          "latency": 4.89
+        }
+      }
+    },
+    "mia-spa-herring03-01126773.wav": {
+      "reference": "yo quiero comerme un hotdog",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "両方分かりません。",
+          "seconds": 1.73,
+          "latency": 5.06
+        }
+      }
+    },
+    "mia-spa-herring03-01138496.wav": {
+      "reference": "yo me comí un hotdog hoy",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Ja, dat is het.",
+          "seconds": 1.37,
+          "latency": 4.58
+        }
+      }
+    },
+    "mia-spa-herring03-01151233.wav": {
+      "reference": "sí el carrito ese de comida trae hotdog",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "¿Sí, carrito ese de comida trae a todo?",
+          "seconds": 2.11,
+          "latency": 5.85
+        }
+      }
+    },
+    "mia-spa-herring03-01163796.wav": {
+      "reference": "y era un no era hotdog",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Era um... Não era rador.",
+          "seconds": 2.18,
+          "latency": 6.25
+        }
+      }
+    },
+    "mia-spa-herring03-01188165.wav": {
+      "reference": "uhhuh pero por la mitad del the hotdog is one dollar",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "pero el problema está dejando y se ha dado un dólar.",
+          "seconds": 3.71,
+          "latency": 5.9
+        }
+      }
+    },
+    "mia-spa-herring03-01192387.wav": {
+      "reference": "y el pan is twenty five cents",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "and plan is 25 cents.",
+          "seconds": 2.55,
+          "latency": 5.51
+        }
+      }
+    },
+    "mia-spa-herring03-01223996.wav": {
+      "reference": "en la esa no era para comerse nada más que el hotdog",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Bila tuh ya. Nambah, enak sih. Nambah. Komersialan makin hado.",
+          "seconds": 3.05,
+          "latency": 5.67
+        }
+      }
+    },
+    "mia-spa-herring03-01469660.wav": {
+      "reference": "ah so vamos so we have to go two times",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Oh, bien, abis itu, tiempo. Jadi kita harus pergi dua kali?",
+          "seconds": 3.4,
+          "latency": 6.36
+        }
+      }
+    },
+    "mia-spa-herring03-01699028.wav": {
+      "reference": "so a qué edad Rupert salió de la casa",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "no, no.",
+          "seconds": 4.63,
+          "latency": 5.39
+        }
+      }
+    },
+    "mia-spa-herring03-01740783.wav": {
+      "reference": "y arriba eso está haciéndole las carticas esas de de pronunciation",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "y arriba de eso está haciéndole las cárticas de proyección.",
+          "seconds": 5.01,
+          "latency": 6.22
+        }
+      }
+    },
+    "mia-spa-herring05-00125934.wav": {
+      "reference": "no pero tal vez consigue un roommate",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "This is the real me.",
+          "seconds": 2.19,
+          "latency": 10.01
+        }
+      }
+    },
+    "mia-spa-herring05-00162848.wav": {
+      "reference": "uhuh pero que estaban tratando de poner el museo como una entidad a parte no",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "pero que estaban tratando de poner el museo como una entidad parte.",
+          "seconds": 4.9,
+          "latency": 6.94
+        }
+      }
+    },
+    "mia-spa-herring05-00517757.wav": {
+      "reference": "tú quieres que te dé las bullet points",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "tú quieres que te dé la bullet points.",
+          "seconds": 2.55,
+          "latency": 6.38
+        }
+      }
+    },
+    "mia-spa-herring05-00758385.wav": {
+      "reference": "bueno ahora tenemos que repensar qué vamos a hacer con los dos mil dólares menos que estamos recibiendo del del income tax",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Bueno, ahora tenemos que revenzar qué vamos a hacer con los $2.000 menos que estamos recibiendo del Lincoln Tax.",
+          "seconds": 8.53,
+          "latency": 6.08
+        }
+      }
+    },
+    "mia-spa-herring05-01559168.wav": {
+      "reference": "y entonces m:hm m:hm",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "",
+          "seconds": 1.42,
+          "latency": 5.3
+        }
+      }
+    },
+    "mia-spa-zeledon01-00024019.wav": {
+      "reference": "necesito un tampon papi",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "",
+          "seconds": 1.13,
+          "latency": 5.89
+        }
+      }
+    },
+    "mia-spa-zeledon01-00027271.wav": {
+      "reference": "y yo con veinte años diciéndole a mi papá que necesito necesito que me dé cinco mil pesos para ir a comprarme una caja de de de tampons pues",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "y yo era con 20 años, decían a mi papá que necesito que me de 5 mil pesos para ir a comprarme una caja de 10 pares.",
+          "seconds": 6.3,
+          "latency": 11.32
+        }
+      }
+    },
+    "mia-spa-zeledon01-00167308.wav": {
+      "reference": "que by the way se vino ilegal",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "que, by the way se vino ilegal.",
+          "seconds": 2.24,
+          "latency": 7.03
+        }
+      }
+    },
+    "mia-spa-zeledon01-00253471.wav": {
+      "reference": "es super crazy mi mamá me cuenta la historia y yo me he quedado así yo",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "It's super crazy.",
+          "seconds": 3.59,
+          "latency": 6.56
+        }
+      }
+    },
+    "mia-spa-zeledon01-00358979.wav": {
+      "reference": "the the first year I wanted to to go back to Venezuela you know",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "The first year I wanted to go back to Venezuela.",
+          "seconds": 2.96,
+          "latency": 8.7
+        }
+      }
+    },
+    "mia-spa-zeledon01-00383234.wav": {
+      "reference": "and in May instead in Venezuela when once you start your career that's gonna be the people you're gonna be for five years together",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "instead in Venezuela when once you start your career that's going to be the people are gonna be for five years together.",
+          "seconds": 6.56,
+          "latency": 16.75
+        }
+      }
+    },
+    "mia-spa-zeledon01-00399729.wav": {
+      "reference": "he graduated in Colombia",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "in Columbia, I believe.",
+          "seconds": 1.43,
+          "latency": 10.22
+        }
+      }
+    },
+    "mia-spa-zeledon01-00401516.wav": {
+      "reference": "and the funny thing is that I was talking to him because I was telling him how different it is you know from Colombia here",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "And the funny thing is that I was talking to him because i will tell them how different it is you know from Columbia here.",
+          "seconds": 5.51,
+          "latency": 12.02
+        }
+      }
+    },
+    "mia-spa-zeledon01-00503239.wav": {
+      "reference": "whereas in you know Colombia Venezuela they're smaller",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "whereas in Colombia, Venezuela they're smaller.",
+          "seconds": 3.16,
+          "latency": 12.13
+        }
+      }
+    },
+    "mia-spa-zeledon01-00519460.wav": {
+      "reference": "where in Colombia or Venezuela you you know just Latin America",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "We're in Columbia, over Venezuela or just Latin America.",
+          "seconds": 3.75,
+          "latency": 22.2
+        }
+      }
+    },
+    "mia-spa-zeledon01-00557552.wav": {
+      "reference": "in Colombia in Venezuela you depend on your parents",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Colombia and Venezuela, you depend on your parents.",
+          "seconds": 2.43,
+          "latency": 8.67
+        }
+      }
+    },
+    "mia-spa-zeledon01-00618065.wav": {
+      "reference": "no ya estaba yo misma así oh my god",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "No, ya está bueno.",
+          "seconds": 2.08,
+          "latency": 8.3
+        }
+      }
+    },
+    "mia-spa-zeledon01-00655904.wav": {
+      "reference": "pero at a different level",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "but at a different level.",
+          "seconds": 1.13,
+          "latency": 8.05
+        }
+      }
+    },
+    "mia-spa-zeledon01-00668084.wav": {
+      "reference": "entonces no es solamente el paperwork",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Entonces no es solamente el paperwork.",
+          "seconds": 1.61,
+          "latency": 7.15
+        }
+      }
+    },
+    "mia-spa-zeledon01-00671807.wav": {
+      "reference": "es you know es safety",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "It's, you know... it is safety.",
+          "seconds": 3.04,
+          "latency": 6.7
+        }
+      }
+    },
+    "mia-spa-zeledon01-00725079.wav": {
+      "reference": "y en ese shift pues yo soy la jefa de la gente que está trabajando allí conmigo",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "y en ese shift, pues yo soy la jefe de la gente que está trabajando ahí conmigo.",
+          "seconds": 3.65,
+          "latency": 6.93
+        }
+      }
+    },
+    "mia-spa-zeledon01-00729417.wav": {
+      "reference": "mira el trabajo es bastante o sea tú creerías que trabajar en Subway oh sí big deal nothing",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Mira, el trabajo es bastante... O sea tú creerías que trabajan en software o si? Beg de dónde atén.",
+          "seconds": 4.98,
+          "latency": 7.49
+        }
+      }
+    },
+    "mia-spa-zeledon01-00740096.wav": {
+      "reference": "haciendo un sándwich limpiando cortando una cebolla nothing",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "haciendo un sandal, limpiando, cortando una cebolla.",
+          "seconds": 3.04,
+          "latency": 7.33
+        }
+      }
+    },
+    "mia-spa-zeledon01-00761475.wav": {
+      "reference": "y no importa el lema éste de aquí de que the customer is always right",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "And it doesn't matter to the customer that they're right.",
+          "seconds": 3.85,
+          "latency": 8.94
+        }
+      }
+    },
+    "mia-spa-zeledon01-00846674.wav": {
+      "reference": "just because it it doesn't happen in every Subway",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "just because it doesn't happen in every subway.",
+          "seconds": 3.23,
+          "latency": 10.13
+        }
+      }
+    },
+    "mia-spa-zeledon01-01006786.wav": {
+      "reference": "but if not there's a million Subways out there",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "But if not, there's a million stuff without them.",
+          "seconds": 2.1,
+          "latency": 29.21
+        }
+      }
+    },
+    "mia-spa-zeledon01-01009163.wav": {
+      "reference": "if you really like Subway you can find another one",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "if he really likes that way you can find another one.",
+          "seconds": 1.82,
+          "latency": 10.45
+        }
+      }
+    },
+    "mia-spa-zeledon01-01049742.wav": {
+      "reference": "uhhuh bueno es verdad",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "hasta que no te toca estar en el primer lugar.",
+          "seconds": 2.27,
+          "latency": 9.6
+        }
+      }
+    },
+    "mia-spa-zeledon01-01052018.wav": {
+      "reference": "sí yo lo sé porque mi yo yo trabajé en un retail store también",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Yo trabajé en Ricton Stewart también.",
+          "seconds": 3.43,
+          "latency": 9.87
+        }
+      }
+    },
+    "mia-spa-zeledon01-01064198.wav": {
+      "reference": "no tengo ni manager que me esté jodiendo",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "No tengo ni manager que me esté jodiendo.",
+          "seconds": 1.88,
+          "latency": 9.5
+        }
+      }
+    },
+    "mia-spa-zeledon01-01066225.wav": {
+      "reference": "ni pelearme con ninguno de los employees porque todos me tienen que respetar pues soy la dueña del lugar también",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Ni pelearme con ninguno de los empleos porque todo me tiene que respetar Porque soy la dueña del lugar también",
+          "seconds": 4.51,
+          "latency": 10.98
+        }
+      }
+    },
+    "mia-spa-zeledon01-01070959.wav": {
+      "reference": "y bueno si tengo problema con un customer también le digo mira",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Y bueno, si tengo un problema con un caso me está a mí le digo, mira.",
+          "seconds": 2.35,
+          "latency": 10.02
+        }
+      }
+    },
+    "mia-spa-zeledon01-01118188.wav": {
+      "reference": "y bueno él ha hecho makeovers a actrices y actores mejicanos colombianos y ahí va",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Bueno, el hecho de hacer makeovers a actrices y actores mexicanos, colombianos...",
+          "seconds": 6.7,
+          "latency": 11.08
+        }
+      }
+    },
+    "mia-spa-zeledon01-01142069.wav": {
+      "reference": "pero el noventa por ciento de los pacientes es puro cash income every day",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Pero el 90% de los pacientes es puro cash income everyday.",
+          "seconds": 4.98,
+          "latency": 9.73
+        }
+      }
+    },
+    "mia-spa-zeledon01-01171304.wav": {
+      "reference": "m:hm sí sí sí",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Ja, ik vind het wel goed.",
+          "seconds": 1.68,
+          "latency": 7.66
+        }
+      }
+    },
+    "mia-spa-zeledon01-01171501.wav": {
+      "reference": "bien educado si tienes que pagar algo no ponen complaint eso lo que tienen que pagar porque tú vas a que te presten un servicio",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "bien, educado. Si tienes que pagar algo no ponen complain eso es lo que tienen que pagar porque tu vas a que te persigue un servicio",
+          "seconds": 6.28,
+          "latency": 5.79
+        }
+      }
+    },
+    "mia-spa-zeledon01-01240582.wav": {
+      "reference": "new money que le llaman",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "New money.",
+          "seconds": 1.44,
+          "latency": 5.18
+        }
+      }
+    },
+    "mia-spa-zeledon01-01245169.wav": {
+      "reference": "pero yo también yo admito que yo que trabajé en un retail store me yo hasta ya me lloraba así de mal de que los clientes lo mal que te tratan",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Pero yo también, me toco y yo trago y voy a trabajar rito solo a mí Y hasta ya me he llorado así de mal De que los clientes lo mal que te tratan",
+          "seconds": 7.5,
+          "latency": 9.25
+        }
+      }
+    },
+    "mia-spa-zeledon01-01346158.wav": {
+      "reference": "y ella después le dijo al al manager le dijo",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "y después le dijo al hermano que le...",
+          "seconds": 1.83,
+          "latency": 5.99
+        }
+      }
+    },
+    "mia-spa-zeledon01-01377726.wav": {
+      "reference": "cada 0vez que salimos cada 0vez que oye el tremendo tip el tremendo o sea porque uno dice dios mío esta gente",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "cada vez que salimos, cada vez que oye el tremendo típico,",
+          "seconds": 5.11,
+          "latency": 5.36
+        }
+      }
+    },
+    "mia-spa-zeledon01-01429783.wav": {
+      "reference": "y customer service a la gente que le toca trabajar en customer service eso es el terror",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "y costumercer es la gente que le toca trabajar con costumercer y eso va a ser caro",
+          "seconds": 3.97,
+          "latency": 6.21
+        }
+      }
+    },
+    "mia-spa-zeledon01-01532722.wav": {
+      "reference": "porque él tiene en vez de por ejemplo contar con como le va el schedule y eso",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "porque en vez de, por ejemplo, contar con cómo vale el schedule y eso.",
+          "seconds": 3.9,
+          "latency": 5.83
+        }
+      }
+    },
+    "mia-spa-zeledon01-01576815.wav": {
+      "reference": "que by the way es venezolano",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "by the way is venezuelano",
+          "seconds": 1.5,
+          "latency": 7.68
+        }
+      }
+    },
+    "mia-spa-zeledon01-01630410.wav": {
+      "reference": "tiene varios boutiques aquí y todo",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Têm várias botixas aqui.",
+          "seconds": 1.85,
+          "latency": 5.27
+        }
+      }
+    },
+    "mia-spa-zeledon01-01663424.wav": {
+      "reference": "eso fue en el front desk en el reception",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "I'm Sophie Van Nyl and I'll find that skin on reception.",
+          "seconds": 2.36,
+          "latency": 5.17
+        }
+      }
+    },
+    "mia-spa-zeledon01-01747204.wav": {
+      "reference": "no a mí me dio miedo yo ya estaba preparándome para buscar uno de los fire extinguishers para pegarle un golpe en la cabeza",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "No, a mí me dio miedo. Yo ya estaba preparándome para buscar uno de los fire extinguishers para pegarle un golpe en la cabeza",
+          "seconds": 6.1,
+          "latency": 5.72
+        }
+      }
+    },
+    "mia-spa-zeledon14-00046243.wav": {
+      "reference": "aparte que te da free tickets",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Kortiket ya, free ticket.",
+          "seconds": 1.9,
+          "latency": 5.4
+        }
+      }
+    },
+    "mia-spa-zeledon14-00104369.wav": {
+      "reference": "he got married the twenty fourth of Thanksgiving igual que Carla",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "He got married at the 24th Thanksgiving in Guadgenaya.",
+          "seconds": 4.6,
+          "latency": 7.98
+        }
+      }
+    },
+    "mia-spa-zeledon14-00113100.wav": {
+      "reference": "yeah entonces but he lives in New York",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "But he lives in New York.",
+          "seconds": 2.55,
+          "latency": 7.4
+        }
+      }
+    },
+    "mia-spa-zeledon14-00116179.wav": {
+      "reference": "you can come whenever you want sabes bueno",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Come whenever you want, so I've been...",
+          "seconds": 1.93,
+          "latency": 11.65
+        }
+      }
+    },
+    "mia-spa-zeledon14-00119254.wav": {
+      "reference": "qué pero igual cuando te mudes todos los fines de semana I'm there",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Pero igual, como te mueses, todos los fines de semana and there.",
+          "seconds": 2.44,
+          "latency": 11.31
+        }
+      }
+    },
+    "mia-spa-zeledon14-00121687.wav": {
+      "reference": "y si trabajar en en Jetblue boarding pass every weekend",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "It's a try in J-Blue, but it has every weekend.",
+          "seconds": 3.09,
+          "latency": 6.8
+        }
+      }
+    },
+    "mia-spa-zeledon14-00156536.wav": {
+      "reference": "pero ya tu aplicaste a Pace",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Pero tú ya aplicaste text.",
+          "seconds": 1.32,
+          "latency": 6.62
+        }
+      }
+    },
+    "mia-spa-zeledon14-00157761.wav": {
+      "reference": "mandaste el essay o no",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "¿Mona fea el acaí o no? No.",
+          "seconds": 1.43,
+          "latency": 6.59
+        }
+      }
+    },
+    "mia-spa-zeledon14-00206240.wav": {
+      "reference": "yo y que la yo me imaginaba a ti con el orange jacket walking down",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "So I have imagined orange checking walking down.",
+          "seconds": 4.21,
+          "latency": 9.5
+        }
+      }
+    },
+    "mia-spa-zeledon14-00414830.wav": {
+      "reference": "pero a Cecilia le dieron visa",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Pero ayer el dile de rompeza.",
+          "seconds": 1.55,
+          "latency": 7.63
+        }
+      }
+    },
+    "mia-spa-zeledon14-00417936.wav": {
+      "reference": "sí she's coming in August",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "She's coming in August.",
+          "seconds": 1.62,
+          "latency": 6.87
+        }
+      }
+    },
+    "mia-spa-zeledon14-00435908.wav": {
+      "reference": "en mi graduación de high school en mi graduación de todo chama",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "en miración de high school, miración de tallo.",
+          "seconds": 2.39,
+          "latency": 7.14
+        }
+      }
+    },
+    "mia-spa-zeledon14-00476886.wav": {
+      "reference": "porque you are doing everything that she can never do",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "because you're doing everything that she could never do.",
+          "seconds": 1.88,
+          "latency": 7.53
+        }
+      }
+    },
+    "mia-spa-zeledon14-00496256.wav": {
+      "reference": "me dieron la visa no sé qué",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "e mi dico la visa non si che beva",
+          "seconds": 1.46,
+          "latency": 7.44
+        }
+      }
+    },
+    "mia-spa-zeledon14-00519627.wav": {
+      "reference": "no lo que pasa es que we got it cheap porque por lo de los dólares",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "No, lo que más es que we got it cheap porque... Exacto. Por los de los dólares.",
+          "seconds": 3.44,
+          "latency": 8.07
+        }
+      }
+    },
+    "mia-spa-zeledon14-00564087.wav": {
+      "reference": "I don't have money to send you anymore porque estoy perdiendo",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "No tengo dinero para venderme porque estoy perdiendo.",
+          "seconds": 3.52,
+          "latency": 6.73
+        }
+      }
+    },
+    "mia-spa-zeledon14-00568279.wav": {
+      "reference": "I I was gonna do un comercial en en en la televisión",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "a buscar un comercial en la televisión.",
+          "seconds": 5.01,
+          "latency": 6.45
+        }
+      }
+    },
+    "mia-spa-zeledon14-00573250.wav": {
+      "reference": "y tuvo que cambiar forty thousand dollars",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "i tu ets que he canviat 40.000 nòsties.",
+          "seconds": 1.9,
+          "latency": 6.69
+        }
+      }
+    },
+    "mia-spa-zeledon14-00584176.wav": {
+      "reference": "okay mama thank very much",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Okay, thank you very much.",
+          "seconds": 1.56,
+          "latency": 6.49
+        }
+      }
+    },
+    "mia-spa-zeledon14-00601964.wav": {
+      "reference": "o sea le depositas los dólares or whatever",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "I mean, it's not worth it. It's just the dollar is her whatever.",
+          "seconds": 2.08,
+          "latency": 6.74
+        }
+      }
+    },
+    "mia-spa-zeledon14-00678135.wav": {
+      "reference": "qué pero no yo te visito antes de que termine el summer",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "¿Qué? Pero no, yo te visito antes que te miro el samba.",
+          "seconds": 3.25,
+          "latency": 7.63
+        }
+      }
+    },
+    "mia-spa-zeledon14-00690532.wav": {
+      "reference": "o sea me falta stats dos research methods y psychological social psychology lab y social psychology no sé qué",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Eu falo das testas dos research methods e do psicológico social psychology lab.",
+          "seconds": 6.69,
+          "latency": 7.13
+        }
+      }
+    },
+    "mia-spa-zeledon14-00700139.wav": {
+      "reference": "por lo tanto stats dos la tengo que ver para entrar a research methods",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Por lo tanto, estas dos la tengo que ver para entrar al research method.",
+          "seconds": 4.87,
+          "latency": 6.58
+        }
+      }
+    },
+    "mia-spa-zeledon14-00704975.wav": {
+      "reference": "research methods la tengo que ver para entrar a la otra",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "y si me haces la toca ver para entrar a la otra",
+          "seconds": 2.57,
+          "latency": 6.79
+        }
+      }
+    },
+    "mia-spa-zeledon14-00708456.wav": {
+      "reference": "summer a tengo que hacer esa",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Summer A, to Casa de Esa.",
+          "seconds": 1.6,
+          "latency": 6.3
+        }
+      }
+    },
+    "mia-spa-zeledon14-00713570.wav": {
+      "reference": "y summer y august fall tengo que hacer one class",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "each summer, August fall because it's one class.",
+          "seconds": 4.38,
+          "latency": 6.56
+        }
+      }
+    },
+    "mia-spa-zeledon14-00720258.wav": {
+      "reference": "pero I'm still gonna apply to",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "But I'm still gonna apply too.",
+          "seconds": 1.46,
+          "latency": 7.11
+        }
+      }
+    },
+    "mia-spa-zeledon14-00736703.wav": {
+      "reference": "porque sabes que I got rejected for May",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "For a second I got rejected for me.",
+          "seconds": 2.71,
+          "latency": 7.13
+        }
+      }
+    },
+    "mia-spa-zeledon14-00741043.wav": {
+      "reference": "Carla and I got rejected",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "No, I didn't.",
+          "seconds": 1.35,
+          "latency": 6.99
+        }
+      }
+    },
+    "mia-spa-zeledon14-00916779.wav": {
+      "reference": "no sí es que it's like",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "No, I'll see. Okay it's like...",
+          "seconds": 2.5,
+          "latency": 6.86
+        }
+      }
+    },
+    "mia-spa-zeledon14-00919269.wav": {
+      "reference": "it was like thirty nine one way and thirty nine back una broma así",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "It was like 39 one way and then 39 back.",
+          "seconds": 4.42,
+          "latency": 6.64
+        }
+      }
+    },
+    "mia-spa-zeledon14-01016281.wav": {
+      "reference": "oh no y ella obviamente en tennis shoes",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Y ya, obviamente en Chinese music.",
+          "seconds": 2.87,
+          "latency": 6.2
+        }
+      }
+    },
+    "mia-spa-zeledon14-01114417.wav": {
+      "reference": "you went to the life of New York literally",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "You went to the life of New York, literally.",
+          "seconds": 2.29,
+          "latency": 6.89
+        }
+      }
+    },
+    "mia-spa-zeledon14-01116676.wav": {
+      "reference": "en vez de los tourist place",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Den är med låtor i ett stort.",
+          "seconds": 1.92,
+          "latency": 6.69
+        }
+      }
+    },
+    "mia-spa-zeledon14-01128558.wav": {
+      "reference": "así cuál es your second option",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "I'll take one of your second options.",
+          "seconds": 2.1,
+          "latency": 6.53
+        }
+      }
+    },
+    "mia-spa-zeledon14-01293417.wav": {
+      "reference": "pero tú hiciste tours en las universidades",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "for you to visit us tours and on your website.",
+          "seconds": 2.0,
+          "latency": 6.79
+        }
+      }
+    },
+    "mia-spa-zeledon14-01410909.wav": {
+      "reference": "sería un credit que me lo tiene que aceptar es FIU",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "ساری آونکھوائر ہے کہ ملدین کا ستار ہے حقیص",
+          "seconds": 4.2,
+          "latency": 7.62
+        }
+      }
+    },
+    "mia-spa-zeledon14-01430314.wav": {
+      "reference": "pero te quería ofrecer un salón for yourself",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "pero te quería expresar un salón.",
+          "seconds": 2.7,
+          "latency": 7.36
+        }
+      }
+    },
+    "mia-spa-zeledon14-01437774.wav": {
+      "reference": "no pero I don't know",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "No, but I don't know.",
+          "seconds": 1.6,
+          "latency": 6.66
+        }
+      }
+    },
+    "mia-spa-zeledon14-01451330.wav": {
+      "reference": "porque we're planning to go the whole family",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Okay, we're planning to go the whole family.",
+          "seconds": 1.61,
+          "latency": 7.11
+        }
+      }
+    },
+    "mia-spa-zeledon14-01509366.wav": {
+      "reference": "bueno you know what I'm just get a new like you have to get rid of the cat or or I'm not gonna move in",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Well, you know what? I'm just gonna get a new... like You have to be really careful or i am not going",
+          "seconds": 6.18,
+          "latency": 6.99
+        }
+      }
+    },
+    "mia-spa-zeledon14-01520878.wav": {
+      "reference": "mira Mariela nos vamos a tener que get rid of",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Ramina, Ramina. No I'm hot in here. Get ready to...",
+          "seconds": 2.29,
+          "latency": 7.14
+        }
+      }
+    },
+    "mia-spa-zeledon14-01527038.wav": {
+      "reference": "Apolo has to leave",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Από όλο, you have to leave.",
+          "seconds": 4.15,
+          "latency": 6.9
+        }
+      }
+    },
+    "mia-spa-zeledon14-01537841.wav": {
+      "reference": "we have to get rid of Apolo",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "We have to get rid of Apollo.",
+          "seconds": 2.15,
+          "latency": 6.66
+        }
+      }
+    },
+    "mia-spa-zeledon14-01588128.wav": {
+      "reference": "that's not really fair porque si vienen los dos al mismo tiempo your kids don't have where to stay",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "That's not really fair, because if you come at the same time your kids don't have where to stay.",
+          "seconds": 5.0,
+          "latency": 6.29
+        }
+      }
+    },
+    "mia-spa-zeledon14-01593787.wav": {
+      "reference": "entonces my mom's like",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Entonces, a mi mamá me dice...",
+          "seconds": 1.4,
+          "latency": 6.43
+        }
+      }
+    },
+    "mia-spa-zeledon14-01598551.wav": {
+      "reference": "okay let's rent an apartment",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Okay, let's print an apartment.",
+          "seconds": 1.64,
+          "latency": 6.42
+        }
+      }
+    },
+    "mia-spa-zeledon14-01609233.wav": {
+      "reference": "Mariela said that she's gonna leave some time soon",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "I said that she was going to leave sometimes soon.",
+          "seconds": 2.71,
+          "latency": 6.59
+        }
+      }
+    },
+    "mia-spa-zeledon14-01611789.wav": {
+      "reference": "so they're waiting for her to que se vaya de la casa para que they move in",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "So they're waiting for her to go home so that she can move in.",
+          "seconds": 6.39,
+          "latency": 6.57
+        }
+      }
+    },
+    "mia-spa-zeledon14-01627451.wav": {
+      "reference": "everywhere they go se tiene que llevar a la niñera",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Everywhere they go, you just have to get the money.",
+          "seconds": 2.6,
+          "latency": 7.08
+        }
+      }
+    },
+    "mia-spa-zeledon14-01630037.wav": {
+      "reference": "porque la niñera vive ahí con él twenty four seven entonces",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "con la niñera Viva y el 24-7.",
+          "seconds": 4.47,
+          "latency": 6.9
+        }
+      }
+    },
+    "mia-spa-zeledon14-01650445.wav": {
+      "reference": "no yo sí estoy de acuerdo porque siento que mi primo ha madurado in some aspects con ella",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "No, yo estoy de acuerdo porque siento que mi primo ha madurado en ese aspecto con ella.",
+          "seconds": 5.25,
+          "latency": 6.96
+        }
+      }
+    },
+    "mia-spa-zeledon14-01879455.wav": {
+      "reference": "maybe porque ya le han dicho pues",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Me vi porque ya le han dicho.",
+          "seconds": 2.49,
+          "latency": 6.8
+        }
+      }
+    },
+    "mia-spa-zeledon14-01890885.wav": {
+      "reference": "I'm not saying porque pareciera interesada or whatever",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "I'm nothing because it's interesting or whatever.",
+          "seconds": 3.81,
+          "latency": 6.43
+        }
+      }
+    },
+    "mia-spa-zeledon14-01948646.wav": {
+      "reference": "qué es todo un un un negrito todo pimp",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "It was a long time ago. So, it's been about two years now.",
+          "seconds": 3.31,
+          "latency": 6.72
+        }
+      }
+    },
+    "mia-spa-zeledon14-01967252.wav": {
+      "reference": "I'm not gonna go porque I don't like it",
+      "lang": null,
+      "kind": "free",
+      "models": {
+        "small": {
+          "text": "Yeah, I'm not gonna go book. I don't like it.",
+          "seconds": 1.96,
+          "latency": 7.67
+        }
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "when": "2026-11-09 13:30:53",
+  "when": "2026-12-04 09:26:59",
   "models": [
     "small"
   ],
@@ -15,7 +15,7 @@
         "small": {
           "text": "De un mal en casa de...",
           "seconds": 2.42,
-          "latency": 5.35
+          "latency": 9.91
         }
       }
     },
@@ -27,7 +27,7 @@
         "small": {
           "text": "So what is it for?",
           "seconds": 1.44,
-          "latency": 2.87
+          "latency": 4.97
         }
       }
     },
@@ -39,7 +39,7 @@
         "small": {
           "text": "¿Van a tener una número de 9?",
           "seconds": 2.29,
-          "latency": 3.02
+          "latency": 4.67
         }
       }
     },
@@ -51,7 +51,7 @@
         "small": {
           "text": "o no tiene que ser un restaurant.",
           "seconds": 1.44,
-          "latency": 3.01
+          "latency": 4.61
         }
       }
     },
@@ -63,7 +63,7 @@
         "small": {
           "text": "Tuve que ver el fuente de la cabalada del resto, ¿no?",
           "seconds": 1.52,
-          "latency": 3.16
+          "latency": 4.89
         }
       }
     },
@@ -75,7 +75,7 @@
         "small": {
           "text": "両方分かりません。",
           "seconds": 1.73,
-          "latency": 3.16
+          "latency": 5.06
         }
       }
     },
@@ -87,7 +87,7 @@
         "small": {
           "text": "Ja, dat is het.",
           "seconds": 1.37,
-          "latency": 3.69
+          "latency": 4.58
         }
       }
     },
@@ -99,7 +99,7 @@
         "small": {
           "text": "¿Sí, carrito ese de comida trae a todo?",
           "seconds": 2.11,
-          "latency": 3.9
+          "latency": 5.85
         }
       }
     },
@@ -111,7 +111,7 @@
         "small": {
           "text": "Era um... Não era rador.",
           "seconds": 2.18,
-          "latency": 3.89
+          "latency": 6.25
         }
       }
     },
@@ -123,7 +123,7 @@
         "small": {
           "text": "pero el problema está dejando y se ha dado un dólar.",
           "seconds": 3.71,
-          "latency": 4.03
+          "latency": 5.9
         }
       }
     },
@@ -135,7 +135,7 @@
         "small": {
           "text": "and plan is 25 cents.",
           "seconds": 2.55,
-          "latency": 3.88
+          "latency": 5.51
         }
       }
     },
@@ -147,7 +147,7 @@
         "small": {
           "text": "Bila tuh ya. Nambah, enak sih. Nambah. Komersialan makin hado.",
           "seconds": 3.05,
-          "latency": 4.2
+          "latency": 5.67
         }
       }
     },
@@ -159,7 +159,7 @@
         "small": {
           "text": "Oh, bien, abis itu, tiempo. Jadi kita harus pergi dua kali?",
           "seconds": 3.4,
-          "latency": 3.92
+          "latency": 6.36
         }
       }
     },
@@ -171,7 +171,7 @@
         "small": {
           "text": "no, no.",
           "seconds": 4.63,
-          "latency": 3.85
+          "latency": 5.39
         }
       }
     },
@@ -183,7 +183,7 @@
         "small": {
           "text": "y arriba de eso está haciéndole las cárticas de proyección.",
           "seconds": 5.01,
-          "latency": 3.8
+          "latency": 6.22
         }
       }
     },
@@ -195,7 +195,7 @@
         "small": {
           "text": "This is the real me.",
           "seconds": 2.19,
-          "latency": 4.32
+          "latency": 10.01
         }
       }
     },
@@ -207,7 +207,7 @@
         "small": {
           "text": "pero que estaban tratando de poner el museo como una entidad parte.",
           "seconds": 4.9,
-          "latency": 5.67
+          "latency": 6.94
         }
       }
     },
@@ -219,7 +219,7 @@
         "small": {
           "text": "tú quieres que te dé la bullet points.",
           "seconds": 2.55,
-          "latency": 4.43
+          "latency": 6.38
         }
       }
     },
@@ -231,7 +231,7 @@
         "small": {
           "text": "Bueno, ahora tenemos que revenzar qué vamos a hacer con los $2.000 menos que estamos recibiendo del Lincoln Tax.",
           "seconds": 8.53,
-          "latency": 4.5
+          "latency": 6.08
         }
       }
     },
@@ -243,7 +243,7 @@
         "small": {
           "text": "",
           "seconds": 1.42,
-          "latency": 5.2
+          "latency": 5.3
         }
       }
     },
@@ -255,7 +255,7 @@
         "small": {
           "text": "",
           "seconds": 1.13,
-          "latency": 5.58
+          "latency": 5.89
         }
       }
     },
@@ -267,7 +267,7 @@
         "small": {
           "text": "y yo era con 20 años, decían a mi papá que necesito que me de 5 mil pesos para ir a comprarme una caja de 10 pares.",
           "seconds": 6.3,
-          "latency": 5.36
+          "latency": 11.32
         }
       }
     },
@@ -279,7 +279,7 @@
         "small": {
           "text": "que, by the way se vino ilegal.",
           "seconds": 2.24,
-          "latency": 6.02
+          "latency": 7.03
         }
       }
     },
@@ -291,7 +291,7 @@
         "small": {
           "text": "It's super crazy.",
           "seconds": 3.59,
-          "latency": 6.95
+          "latency": 6.56
         }
       }
     },
@@ -303,7 +303,7 @@
         "small": {
           "text": "The first year I wanted to go back to Venezuela.",
           "seconds": 2.96,
-          "latency": 7.07
+          "latency": 8.7
         }
       }
     },
@@ -315,7 +315,7 @@
         "small": {
           "text": "instead in Venezuela when once you start your career that's going to be the people are gonna be for five years together.",
           "seconds": 6.56,
-          "latency": 4.84
+          "latency": 16.75
         }
       }
     },
@@ -327,7 +327,7 @@
         "small": {
           "text": "in Columbia, I believe.",
           "seconds": 1.43,
-          "latency": 5.24
+          "latency": 10.22
         }
       }
     },
@@ -339,7 +339,7 @@
         "small": {
           "text": "And the funny thing is that I was talking to him because i will tell them how different it is you know from Columbia here.",
           "seconds": 5.51,
-          "latency": 5.72
+          "latency": 12.02
         }
       }
     },
@@ -351,7 +351,7 @@
         "small": {
           "text": "whereas in Colombia, Venezuela they're smaller.",
           "seconds": 3.16,
-          "latency": 5.53
+          "latency": 12.13
         }
       }
     },
@@ -363,7 +363,7 @@
         "small": {
           "text": "We're in Columbia, over Venezuela or just Latin America.",
           "seconds": 3.75,
-          "latency": 6.28
+          "latency": 22.2
         }
       }
     },
@@ -375,7 +375,7 @@
         "small": {
           "text": "Colombia and Venezuela, you depend on your parents.",
           "seconds": 2.43,
-          "latency": 5.42
+          "latency": 8.67
         }
       }
     },
@@ -387,7 +387,7 @@
         "small": {
           "text": "No, ya está bueno.",
           "seconds": 2.08,
-          "latency": 5.38
+          "latency": 8.3
         }
       }
     },
@@ -399,7 +399,7 @@
         "small": {
           "text": "but at a different level.",
           "seconds": 1.13,
-          "latency": 6.27
+          "latency": 8.05
         }
       }
     },
@@ -411,7 +411,7 @@
         "small": {
           "text": "Entonces no es solamente el paperwork.",
           "seconds": 1.61,
-          "latency": 6.21
+          "latency": 7.15
         }
       }
     },
@@ -423,7 +423,7 @@
         "small": {
           "text": "It's, you know... it is safety.",
           "seconds": 3.04,
-          "latency": 5.94
+          "latency": 6.7
         }
       }
     },
@@ -435,7 +435,7 @@
         "small": {
           "text": "y en ese shift, pues yo soy la jefe de la gente que está trabajando ahí conmigo.",
           "seconds": 3.65,
-          "latency": 5.95
+          "latency": 6.93
         }
       }
     },
@@ -447,7 +447,7 @@
         "small": {
           "text": "Mira, el trabajo es bastante... O sea tú creerías que trabajan en software o si? Beg de dónde atén.",
           "seconds": 4.98,
-          "latency": 9.31
+          "latency": 7.49
         }
       }
     },
@@ -459,7 +459,7 @@
         "small": {
           "text": "haciendo un sandal, limpiando, cortando una cebolla.",
           "seconds": 3.04,
-          "latency": 7.58
+          "latency": 7.33
         }
       }
     },
@@ -471,7 +471,7 @@
         "small": {
           "text": "And it doesn't matter to the customer that they're right.",
           "seconds": 3.85,
-          "latency": 6.7
+          "latency": 8.94
         }
       }
     },
@@ -483,7 +483,7 @@
         "small": {
           "text": "just because it doesn't happen in every subway.",
           "seconds": 3.23,
-          "latency": 6.45
+          "latency": 10.13
         }
       }
     },
@@ -495,7 +495,7 @@
         "small": {
           "text": "But if not, there's a million stuff without them.",
           "seconds": 2.1,
-          "latency": 6.97
+          "latency": 29.21
         }
       }
     },
@@ -507,7 +507,7 @@
         "small": {
           "text": "if he really likes that way you can find another one.",
           "seconds": 1.82,
-          "latency": 6.22
+          "latency": 10.45
         }
       }
     },
@@ -519,7 +519,7 @@
         "small": {
           "text": "hasta que no te toca estar en el primer lugar.",
           "seconds": 2.27,
-          "latency": 5.52
+          "latency": 9.6
         }
       }
     },
@@ -531,7 +531,7 @@
         "small": {
           "text": "Yo trabajé en Ricton Stewart también.",
           "seconds": 3.43,
-          "latency": 5.26
+          "latency": 9.87
         }
       }
     },
@@ -543,7 +543,7 @@
         "small": {
           "text": "No tengo ni manager que me esté jodiendo.",
           "seconds": 1.88,
-          "latency": 5.04
+          "latency": 9.5
         }
       }
     },
@@ -555,7 +555,7 @@
         "small": {
           "text": "Ni pelearme con ninguno de los empleos porque todo me tiene que respetar Porque soy la dueña del lugar también",
           "seconds": 4.51,
-          "latency": 5.32
+          "latency": 10.98
         }
       }
     },
@@ -567,7 +567,7 @@
         "small": {
           "text": "Y bueno, si tengo un problema con un caso me está a mí le digo, mira.",
           "seconds": 2.35,
-          "latency": 5.5
+          "latency": 10.02
         }
       }
     },
@@ -579,7 +579,7 @@
         "small": {
           "text": "Bueno, el hecho de hacer makeovers a actrices y actores mexicanos, colombianos...",
           "seconds": 6.7,
-          "latency": 6.21
+          "latency": 11.08
         }
       }
     },
@@ -591,7 +591,7 @@
         "small": {
           "text": "Pero el 90% de los pacientes es puro cash income everyday.",
           "seconds": 4.98,
-          "latency": 4.92
+          "latency": 9.73
         }
       }
     },
@@ -603,7 +603,7 @@
         "small": {
           "text": "Ja, ik vind het wel goed.",
           "seconds": 1.68,
-          "latency": 4.78
+          "latency": 7.66
         }
       }
     },
@@ -615,7 +615,7 @@
         "small": {
           "text": "bien, educado. Si tienes que pagar algo no ponen complain eso es lo que tienen que pagar porque tu vas a que te persigue un servicio",
           "seconds": 6.28,
-          "latency": 5.93
+          "latency": 5.79
         }
       }
     },
@@ -627,7 +627,7 @@
         "small": {
           "text": "New money.",
           "seconds": 1.44,
-          "latency": 7.25
+          "latency": 5.18
         }
       }
     },
@@ -639,7 +639,7 @@
         "small": {
           "text": "Pero yo también, me toco y yo trago y voy a trabajar rito solo a mí Y hasta ya me he llorado así de mal De que los clientes lo mal que te tratan",
           "seconds": 7.5,
-          "latency": 10.25
+          "latency": 9.25
         }
       }
     },
@@ -651,7 +651,7 @@
         "small": {
           "text": "y después le dijo al hermano que le...",
           "seconds": 1.83,
-          "latency": 12.1
+          "latency": 5.99
         }
       }
     },
@@ -663,7 +663,7 @@
         "small": {
           "text": "cada vez que salimos, cada vez que oye el tremendo típico,",
           "seconds": 5.11,
-          "latency": 11.71
+          "latency": 5.36
         }
       }
     },
@@ -675,7 +675,7 @@
         "small": {
           "text": "y costumercer es la gente que le toca trabajar con costumercer y eso va a ser caro",
           "seconds": 3.97,
-          "latency": 12.45
+          "latency": 6.21
         }
       }
     },
@@ -687,7 +687,7 @@
         "small": {
           "text": "porque en vez de, por ejemplo, contar con cómo vale el schedule y eso.",
           "seconds": 3.9,
-          "latency": 9.88
+          "latency": 5.83
         }
       }
     },
@@ -699,7 +699,7 @@
         "small": {
           "text": "by the way is venezuelano",
           "seconds": 1.5,
-          "latency": 8.83
+          "latency": 7.68
         }
       }
     },
@@ -711,7 +711,7 @@
         "small": {
           "text": "Têm várias botixas aqui.",
           "seconds": 1.85,
-          "latency": 7.36
+          "latency": 5.27
         }
       }
     },
@@ -723,7 +723,7 @@
         "small": {
           "text": "I'm Sophie Van Nyl and I'll find that skin on reception.",
           "seconds": 2.36,
-          "latency": 6.28
+          "latency": 5.17
         }
       }
     },
@@ -735,7 +735,7 @@
         "small": {
           "text": "No, a mí me dio miedo. Yo ya estaba preparándome para buscar uno de los fire extinguishers para pegarle un golpe en la cabeza",
           "seconds": 6.1,
-          "latency": 7.23
+          "latency": 5.72
         }
       }
     },
@@ -747,7 +747,7 @@
         "small": {
           "text": "Kortiket ya, free ticket.",
           "seconds": 1.9,
-          "latency": 13.68
+          "latency": 5.4
         }
       }
     },
@@ -759,7 +759,7 @@
         "small": {
           "text": "He got married at the 24th Thanksgiving in Guadgenaya.",
           "seconds": 4.6,
-          "latency": 11.1
+          "latency": 7.98
         }
       }
     },
@@ -771,7 +771,7 @@
         "small": {
           "text": "But he lives in New York.",
           "seconds": 2.55,
-          "latency": 9.31
+          "latency": 7.4
         }
       }
     },
@@ -783,7 +783,7 @@
         "small": {
           "text": "Come whenever you want, so I've been...",
           "seconds": 1.93,
-          "latency": 12.06
+          "latency": 11.65
         }
       }
     },
@@ -795,7 +795,7 @@
         "small": {
           "text": "Pero igual, como te mueses, todos los fines de semana and there.",
           "seconds": 2.44,
-          "latency": 10.3
+          "latency": 11.31
         }
       }
     },
@@ -807,7 +807,7 @@
         "small": {
           "text": "It's a try in J-Blue, but it has every weekend.",
           "seconds": 3.09,
-          "latency": 9.64
+          "latency": 6.8
         }
       }
     },
@@ -819,7 +819,7 @@
         "small": {
           "text": "Pero tú ya aplicaste text.",
           "seconds": 1.32,
-          "latency": 7.35
+          "latency": 6.62
         }
       }
     },
@@ -831,7 +831,7 @@
         "small": {
           "text": "¿Mona fea el acaí o no? No.",
           "seconds": 1.43,
-          "latency": 7.21
+          "latency": 6.59
         }
       }
     },
@@ -843,7 +843,7 @@
         "small": {
           "text": "So I have imagined orange checking walking down.",
           "seconds": 4.21,
-          "latency": 7.11
+          "latency": 9.5
         }
       }
     },
@@ -855,7 +855,7 @@
         "small": {
           "text": "Pero ayer el dile de rompeza.",
           "seconds": 1.55,
-          "latency": 7.93
+          "latency": 7.63
         }
       }
     },
@@ -867,7 +867,7 @@
         "small": {
           "text": "She's coming in August.",
           "seconds": 1.62,
-          "latency": 7.66
+          "latency": 6.87
         }
       }
     },
@@ -879,7 +879,7 @@
         "small": {
           "text": "en miración de high school, miración de tallo.",
           "seconds": 2.39,
-          "latency": 6.19
+          "latency": 7.14
         }
       }
     },
@@ -891,7 +891,7 @@
         "small": {
           "text": "because you're doing everything that she could never do.",
           "seconds": 1.88,
-          "latency": 8.11
+          "latency": 7.53
         }
       }
     },
@@ -903,7 +903,7 @@
         "small": {
           "text": "e mi dico la visa non si che beva",
           "seconds": 1.46,
-          "latency": 11.1
+          "latency": 7.44
         }
       }
     },
@@ -915,7 +915,7 @@
         "small": {
           "text": "No, lo que más es que we got it cheap porque... Exacto. Por los de los dólares.",
           "seconds": 3.44,
-          "latency": 11.0
+          "latency": 8.07
         }
       }
     },
@@ -927,7 +927,7 @@
         "small": {
           "text": "No tengo dinero para venderme porque estoy perdiendo.",
           "seconds": 3.52,
-          "latency": 9.84
+          "latency": 6.73
         }
       }
     },
@@ -939,7 +939,7 @@
         "small": {
           "text": "a buscar un comercial en la televisión.",
           "seconds": 5.01,
-          "latency": 9.98
+          "latency": 6.45
         }
       }
     },
@@ -951,7 +951,7 @@
         "small": {
           "text": "i tu ets que he canviat 40.000 nòsties.",
           "seconds": 1.9,
-          "latency": 8.85
+          "latency": 6.69
         }
       }
     },
@@ -963,7 +963,7 @@
         "small": {
           "text": "Okay, thank you very much.",
           "seconds": 1.56,
-          "latency": 7.25
+          "latency": 6.49
         }
       }
     },
@@ -975,7 +975,7 @@
         "small": {
           "text": "I mean, it's not worth it. It's just the dollar is her whatever.",
           "seconds": 2.08,
-          "latency": 5.62
+          "latency": 6.74
         }
       }
     },
@@ -987,7 +987,7 @@
         "small": {
           "text": "¿Qué? Pero no, yo te visito antes que te miro el samba.",
           "seconds": 3.25,
-          "latency": 5.17
+          "latency": 7.63
         }
       }
     },
@@ -999,7 +999,7 @@
         "small": {
           "text": "Eu falo das testas dos research methods e do psicológico social psychology lab.",
           "seconds": 6.69,
-          "latency": 5.15
+          "latency": 7.13
         }
       }
     },
@@ -1011,7 +1011,7 @@
         "small": {
           "text": "Por lo tanto, estas dos la tengo que ver para entrar al research method.",
           "seconds": 4.87,
-          "latency": 4.98
+          "latency": 6.58
         }
       }
     },
@@ -1023,7 +1023,7 @@
         "small": {
           "text": "y si me haces la toca ver para entrar a la otra",
           "seconds": 2.57,
-          "latency": 5.51
+          "latency": 6.79
         }
       }
     },
@@ -1035,7 +1035,7 @@
         "small": {
           "text": "Summer A, to Casa de Esa.",
           "seconds": 1.6,
-          "latency": 5.1
+          "latency": 6.3
         }
       }
     },
@@ -1047,7 +1047,7 @@
         "small": {
           "text": "each summer, August fall because it's one class.",
           "seconds": 4.38,
-          "latency": 5.71
+          "latency": 6.56
         }
       }
     },
@@ -1059,7 +1059,7 @@
         "small": {
           "text": "But I'm still gonna apply too.",
           "seconds": 1.46,
-          "latency": 6.24
+          "latency": 7.11
         }
       }
     },
@@ -1071,7 +1071,7 @@
         "small": {
           "text": "For a second I got rejected for me.",
           "seconds": 2.71,
-          "latency": 6.15
+          "latency": 7.13
         }
       }
     },
@@ -1083,7 +1083,7 @@
         "small": {
           "text": "No, I didn't.",
           "seconds": 1.35,
-          "latency": 5.81
+          "latency": 6.99
         }
       }
     },
@@ -1095,7 +1095,7 @@
         "small": {
           "text": "No, I'll see. Okay it's like...",
           "seconds": 2.5,
-          "latency": 6.03
+          "latency": 6.86
         }
       }
     },
@@ -1107,7 +1107,7 @@
         "small": {
           "text": "It was like 39 one way and then 39 back.",
           "seconds": 4.42,
-          "latency": 6.03
+          "latency": 6.64
         }
       }
     },
@@ -1119,7 +1119,7 @@
         "small": {
           "text": "Y ya, obviamente en Chinese music.",
           "seconds": 2.87,
-          "latency": 6.03
+          "latency": 6.2
         }
       }
     },
@@ -1131,7 +1131,7 @@
         "small": {
           "text": "You went to the life of New York, literally.",
           "seconds": 2.29,
-          "latency": 5.96
+          "latency": 6.89
         }
       }
     },
@@ -1143,7 +1143,7 @@
         "small": {
           "text": "Den är med låtor i ett stort.",
           "seconds": 1.92,
-          "latency": 5.85
+          "latency": 6.69
         }
       }
     },
@@ -1155,7 +1155,7 @@
         "small": {
           "text": "I'll take one of your second options.",
           "seconds": 2.1,
-          "latency": 5.06
+          "latency": 6.53
         }
       }
     },
@@ -1167,7 +1167,7 @@
         "small": {
           "text": "for you to visit us tours and on your website.",
           "seconds": 2.0,
-          "latency": 5.8
+          "latency": 6.79
         }
       }
     },
@@ -1179,7 +1179,7 @@
         "small": {
           "text": "ساری آونکھوائر ہے کہ ملدین کا ستار ہے حقیص",
           "seconds": 4.2,
-          "latency": 6.22
+          "latency": 7.62
         }
       }
     },
@@ -1191,7 +1191,7 @@
         "small": {
           "text": "pero te quería expresar un salón.",
           "seconds": 2.7,
-          "latency": 6.07
+          "latency": 7.36
         }
       }
     },
@@ -1203,7 +1203,7 @@
         "small": {
           "text": "No, but I don't know.",
           "seconds": 1.6,
-          "latency": 6.01
+          "latency": 6.66
         }
       }
     },
@@ -1215,7 +1215,7 @@
         "small": {
           "text": "Okay, we're planning to go the whole family.",
           "seconds": 1.61,
-          "latency": 6.26
+          "latency": 7.11
         }
       }
     },
@@ -1227,7 +1227,7 @@
         "small": {
           "text": "Well, you know what? I'm just gonna get a new... like You have to be really careful or i am not going",
           "seconds": 6.18,
-          "latency": 6.2
+          "latency": 6.99
         }
       }
     },
@@ -1239,7 +1239,7 @@
         "small": {
           "text": "Ramina, Ramina. No I'm hot in here. Get ready to...",
           "seconds": 2.29,
-          "latency": 6.19
+          "latency": 7.14
         }
       }
     },
@@ -1251,7 +1251,7 @@
         "small": {
           "text": "Από όλο, you have to leave.",
           "seconds": 4.15,
-          "latency": 5.6
+          "latency": 6.9
         }
       }
     },
@@ -1263,7 +1263,7 @@
         "small": {
           "text": "We have to get rid of Apollo.",
           "seconds": 2.15,
-          "latency": 5.82
+          "latency": 6.66
         }
       }
     },
@@ -1275,7 +1275,7 @@
         "small": {
           "text": "That's not really fair, because if you come at the same time your kids don't have where to stay.",
           "seconds": 5.0,
-          "latency": 6.32
+          "latency": 6.29
         }
       }
     },
@@ -1287,7 +1287,7 @@
         "small": {
           "text": "Entonces, a mi mamá me dice...",
           "seconds": 1.4,
-          "latency": 4.97
+          "latency": 6.43
         }
       }
     },
@@ -1299,7 +1299,7 @@
         "small": {
           "text": "Okay, let's print an apartment.",
           "seconds": 1.64,
-          "latency": 6.64
+          "latency": 6.42
         }
       }
     },
@@ -1311,7 +1311,7 @@
         "small": {
           "text": "I said that she was going to leave sometimes soon.",
           "seconds": 2.71,
-          "latency": 6.09
+          "latency": 6.59
         }
       }
     },
@@ -1323,7 +1323,7 @@
         "small": {
           "text": "So they're waiting for her to go home so that she can move in.",
           "seconds": 6.39,
-          "latency": 5.71
+          "latency": 6.57
         }
       }
     },
@@ -1335,7 +1335,7 @@
         "small": {
           "text": "Everywhere they go, you just have to get the money.",
           "seconds": 2.6,
-          "latency": 5.65
+          "latency": 7.08
         }
       }
     },
@@ -1347,7 +1347,7 @@
         "small": {
           "text": "con la niñera Viva y el 24-7.",
           "seconds": 4.47,
-          "latency": 5.11
+          "latency": 6.9
         }
       }
     },
@@ -1359,7 +1359,7 @@
         "small": {
           "text": "No, yo estoy de acuerdo porque siento que mi primo ha madurado en ese aspecto con ella.",
           "seconds": 5.25,
-          "latency": 4.55
+          "latency": 6.96
         }
       }
     },
@@ -1371,7 +1371,7 @@
         "small": {
           "text": "Me vi porque ya le han dicho.",
           "seconds": 2.49,
-          "latency": 4.63
+          "latency": 6.8
         }
       }
     },
@@ -1383,7 +1383,7 @@
         "small": {
           "text": "I'm nothing because it's interesting or whatever.",
           "seconds": 3.81,
-          "latency": 4.67
+          "latency": 6.43
         }
       }
     },
@@ -1395,7 +1395,7 @@
         "small": {
           "text": "It was a long time ago. So, it's been about two years now.",
           "seconds": 3.31,
-          "latency": 5.68
+          "latency": 6.72
         }
       }
     },
@@ -1407,7 +1407,7 @@
         "small": {
           "text": "Yeah, I'm not gonna go book. I don't like it.",
           "seconds": 1.96,
-          "latency": 6.5
+          "latency": 7.67
         }
       }
     }
