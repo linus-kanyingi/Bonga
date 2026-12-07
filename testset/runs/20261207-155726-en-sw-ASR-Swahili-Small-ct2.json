@@ -1,0 +1,743 @@
+{
+  "when": "2026-12-07 15:57:26",
+  "models": [
+    "models\\ASR-Swahili-Small-ct2"
+  ],
+  "source": null,
+  "beam": 1,
+  "fallback": false,
+  "clips": {
+    "en-01.wav": {
+      "reference": "Good morning, how did you sleep last night?",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "How did you sleep last night?",
+          "seconds": 3.66,
+          "latency": 5.83
+        }
+      }
+    },
+    "en-02.wav": {
+      "reference": "Could you help me find the bus station?",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Could you help me find the bastion?",
+          "seconds": 4.14,
+          "latency": 4.28
+        }
+      }
+    },
+    "en-03.wav": {
+      "reference": "How much does this cost in shillings?",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "How much does it cost in the Philippines?",
+          "seconds": 3.96,
+          "latency": 4.07
+        }
+      }
+    },
+    "en-04.wav": {
+      "reference": "I will be there at ten in the morning.",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "I will be there at the end of the morning.",
+          "seconds": 3.69,
+          "latency": 4.6
+        }
+      }
+    },
+    "en-05.wav": {
+      "reference": "I don't understand, please repeat that slowly.",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "I don't understand. Play it real quick, that's really...",
+          "seconds": 3.99,
+          "latency": 4.51
+        }
+      }
+    },
+    "en-06.wav": {
+      "reference": "The food was delicious, thank you very much.",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "The food was delicious. Thank you very much.",
+          "seconds": 4.86,
+          "latency": 4.3
+        }
+      }
+    },
+    "en-07.wav": {
+      "reference": "Can we meet tomorrow evening?",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "We meet tomorrow evening.",
+          "seconds": 3.48,
+          "latency": 4.5
+        }
+      }
+    },
+    "en-08.wav": {
+      "reference": "I am hungry and very tired today.",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "I am hungry, and very tired today.",
+          "seconds": 4.74,
+          "latency": 4.29
+        }
+      }
+    },
+    "free-01-000425.wav": {
+      "reference": "Waa my morning was really slow leo imagine nimeenda meeting hiyo meeting hakuna kitu tumeambiwa ya maana nikakuja nimepika lakini saa hii nimechoka I want to go and sleep infact i think hii recording ni ya mwisho because i'm not really feeling well",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Wal maimoni mwaziri ilisluo leo imaji ni mianda meeting ya meeting hakuna kitu tumayambiwa ya wamaano ni kakuja nimepika Takini sana hii nimechoka Antagon slipu ina fakta itengere kodi mia mweza bikoz amatri lili feeling wali",
+          "seconds": 27.99,
+          "latency": 5.64
+        }
+      }
+    },
+    "free-01-141742.wav": {
+      "reference": "How was your morning?.I'm supposed to talk? Yes si ndiyo hii ina nini...okay, mmh aaah? Nafaa ah kusema nini sasa hebu nipatie something to say sasa.Sasa kama leo umeamka ukakunywa nini... Umeee umekunywa breakfast? umm  My morning was good, uum I woke up fine.Nataka uongee kiswahili. oo nimeamka vizuri, haukusema, si niwe unaniambia hapa na nini...mmh, sa niseme, nimeamka vyema, so im supposed, inaskiza kila kitu? eeh inaskiza we ngoja utaona inaweka, nini... inaweka captions hapo,  uum nimeamka vyema, umm, nikaamka  nikakunywa maji moto, halafu nikaanza kufanya assignment yangu eeh aah after kufanya assignment nikakunywa chai yangu.",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Hauzi wa mwani.Amsapostu toka? Yasidio ina nimea.Mwa kia? Nafaa kusama ni sasa.Mji katika sana uteketosa. Sata kama leo ugayamaka kwa kunywa wane mbili.Umakunyo breakfast. Mimoning was good, Iwakapa ili.Taka umbekusi wa ili. oo ni mia mka vima suu amesapo inaskiza kila kito inaskiza huja utawala na kwazi inayokani nne inakatafsi wa sapo sefu ni mia Mka Vema ni Kaamka ni Kakunywa maji moto alafu nikazakofanya asainment yangu ya ya ya aftakufanya asemment ni kakunywa chai yangu",
+          "seconds": 55.35,
+          "latency": 16.46
+        }
+      }
+    },
+    "free-01-154052.wav": {
+      "reference": "Mmh, soo, morning yako imekuaje. Uum imekua poa,mmh, nililiamka Saa mbili? Ehe, Saa mbili kwani ulilala saa ngapi? Uum saa tisa za siku, Ukifanya nini? Nikiwatch tiktok, mmmh, mmh.... Nini hiyo poa ulikua unaona huko? Video za AI, mmh. sina life... Sasa, sasa unasikia poa sasa juu una unatrain AI sasa unasikia poa saa juu umeacha kuona na video za AI... at least i'm contri... na contribute kwa eeh the AI economy can you imagine hadi saa tisa za usiku",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Ni mfumefu moja yako imekuwa wajah. Ami ya kupo liliangka sambili? Ihe.Sambili kwenye bila la swangaku? Sati sasa siku.Ukifanya miwe. Mkiwaki tukitokta. Ni ni upoliko unaona uvaa.Vidoza yaeai.Hina lae. Sasabu na sikia kuwa juuna unatriini yaeaisaza unaskia vodha za njini tunacha kuwa na videoza yaeae. Hatrice na kwa ntributu kwa yaa yaa ikonumi ni majina disati sanzo msiko",
+          "seconds": 43.32,
+          "latency": 11.83
+        }
+      }
+    },
+    "free-01-224512.wav": {
+      "reference": "My morning was amazing. I had a busy day. I had to do like three classes, I had a meeting, there was no traffic coz i was walking and aah it's good",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Mai moni mweza maizengu had a busy day. Had to do like pro classes, had meeting. Dozoto wa fiko za uzioso wa kinga ndaa it's good",
+          "seconds": 14.61,
+          "latency": 5.09
+        }
+      }
+    },
+    "free-02-000503.wav": {
+      "reference": "Basically hii hai ina transcribe audio from audio yenye we haujui to language yenye we unajua.",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Basically hii ya hai ina transcribe audio la ujwitu la uweja nyua na juu.",
+          "seconds": 13.26,
+          "latency": 4.76
+        }
+      }
+    },
+    "free-02-141919.wav": {
+      "reference": "Coz saa tukisema ni Kiswahili itanza kunichanganywa, kiswahili? mmh Tuongee kama nini? just anything, mmmh, kamaaa, nipatie topic, can i say anything? mmmh, Napenda wanyama no ghaai ghaai, do this, can you talk, so",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kusatu kisama ni Kiswahili itanzakuni changanywa kiswahili? uhu Twangia kama nene Kasahini Kalala Ni pati ya topeka Kenny si yenidhi Na penda wa nyamo na katika dudhiza kenyoto waksudani",
+          "seconds": 39.57,
+          "latency": 8.11
+        }
+      }
+    },
+    "free-02-154222.wav": {
+      "reference": "sasa hii software yetu yenye inaitwa bonga, mmh, ni ya kutranslate any language to any language, mmh, so kama unaongea swahili inaeza transalate  to english to swahili to french to spanish, mmh,  na inafaa kutranslate hata kama unaongea more than one language ,mmh,  so tusemee you want to talk in english na in that english unataka kuongeza maybe words kama za swahili you can be able to do either, na hiyo language ilikue translated from english to swahili to chinese, to yoruba, to whatever language you want .si umeona vile ni kazi rahisi sana? na kikuyu? hata kikuyu ikiwezekana, sindio,  na hii, hii architechture  ikiwork sasa unaweza iapply anywhere, mmh, kazi rahisi sana... limit, i think all of them should have a limit so that it can have a good...sixty seconds...",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "saswa hii soko yetu inayotua bonga ni ya kutranslete n languji tu n languji soka mwana mwangia wa swahili inatanzo yetu to english to swahitu sifranchi to spanish na inafaa kutranslute atakamuna wangianoza ni online ula nguji soto sema yoyote tukoke in english anaineketenglish utaka kuakeza nebbi wasikama za swahili ukambibu iltuzulu heiza na hiyo lagu jiko transmissorytum kufungi inglish kwa surili wa chainese tujuru uchujurubwa kuotea langodwanzo suman vyenipolo kazi sana na kikuyu ya alakikuyu kuelekaana sender ila hii akitacheki wangu sasa unazwayaflae nwe kazi reishi sana libyt tika kushabua walenthefu la walibis wat katika lahal hapo gondes",
+          "seconds": 60.0,
+          "latency": 13.56
+        }
+      }
+    },
+    "free-02-224545.wav": {
+      "reference": "Bonga is an up to transcribe audio inaweza kuzungumza Kiswahili ama lugha yoyote.",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Bonga is an up to transcribe audio inaweza kuzungumza Kiswahili ama lugha yoyote.",
+          "seconds": 13.53,
+          "latency": 5.04
+        }
+      }
+    },
+    "free-03-142052.wav": {
+      "reference": "So,enter and? Hii chupa ni pesa ngapi. Aa nilinunua mia sita na hamsini. So unaniuzia how much. Ntakuuzia elfu mbili. Aah me sina hiyo pesa. mimi siezipita, siezipita one thousand. Mwisho ni elfu moja mia nane hamsini. Apana me sina hiyo pesa. Saa utafanya nini customer. itabidi nimekupea kitu ingine. kitu gani? kitu poa yenye utapenda lakini hiyo pesa hapana, utafika mwisho ngapi customer na usinifinye pia me nisikufinye ili  nisitoke soko kesho ili tuwezwe ku ili itasifinyane sana siwezi ongeza hiyo one thousand iko sawa but wacha tuone nitasema aje i think that was a good run,  it was, yes eeh hadi nikajipata nimekuwa mwanabiashara, mwanabiashara  unauza nini?",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Sofa,anza end? Hiii chupa ni pesangavi. Aa nilenonomi ya sita na hamsene. Sona ni wazia umaji. Mtakuzia elfu mbili. A misina yeopesa. Nimi? Siri pita Wangauzani. Misho ni elfu moja mia nane hamsene? Apana misinayo pesa. Sautafanya nini kastoma. Kitabini na mikupea kitu injumi. Kitu gani kitu kuwa ya utapenda na kini hiyo pesa wa pana utafika mwisho ngapi kastoma na usinifinyi pia minisikofinyi ili misitoke soko kesho ini tuweza kufingili itusifijane sana siwezi wajesa hiyo watu auza ni kusawa bach chatu wanatosema jeliga za mudra nne tohazi yas hiye adeni kajepata ni uikuwa mwanabiashae rungauza ni mia Mto.",
+          "seconds": 60.0,
+          "latency": 18.54
+        }
+      }
+    },
+    "free-03-154446.wav": {
+      "reference": "nataka uniuzie hii simu, ni pesa ngapi? first of all hii simu yangu hata haiko for sale, wewe kama unataka kuinunua itabidi umefika bei... na unafanya nini soko kama hauuzi simu? nauza kitu ingine lakini sio simu, me nataka simu,  unataka simu? bei ni pesa ngapi? hii bei yake Si mbaya,si mingi sana hii nipatie tu dola takrimu mia tatu pekee yake, Apana me nitachukua hii na dola ngapi sitini.Dola sitini pelekea nyanya yako. Nyanya yangu ako kenya, mmmmh .Yes.itabidi itabidi umepiga safari guu mosi guu pili. Si ukue muuzaji mwenye dhamani uniuzie vizuri. Ndio nakuambia, Mwisho ni pesa ngapi.Recording will stop on its own.",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "na taka uniyozia hii simu ni pesangabe faswa walisi miango watahiko fosani o kama wanadaka kuinunui tabiri umefika bii na unafanya nimi soko kama hauzi simu na uze kitumizwe la kineseo simu wi inatakasi ime wandakasi imee beini pesangati aibu yake simba sima ndisa anaini kwa tietudola takrimu mia tatu peki yake Apana milita chukua hii na yalangapi sitimu.Nuna sitimu pelekea nyanayagwa.Nyanyangwa kwa wakokea nyamii.Yes, tabidi kitabidi umepiga safari gumose gupewe.Siti huku ya muzaji mwenye dhamani ni uzia vizuri.Mwisho ni pesa ngapi.Rakudi ngulistopo nitipote.",
+          "seconds": 60.0,
+          "latency": 13.94
+        }
+      }
+    },
+    "free-03-224632.wav": {
+      "reference": "How much is this? Hii ya hamsini ndugu na I don't know Swahili. Ok, this is 50. No,I only have 20. No,just 20. Ok,you can take it.",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Hini ya msini ndugu na I don't know Swahili. Ok, this is 50. No,I only have 20. No just 20. Ok,you can take it.",
+          "seconds": 27.99,
+          "latency": 5.66
+        }
+      }
+    },
+    "free-04-142228.wav": {
+      "reference": "Nikitaka kukuja Elm Street kutoka Kwangu naenda aje ama nikitaka kutoka hapa kuenda kwangu hebu nipatie directions unatoka elm street unateremka hadi downtown alafu unapiga corner  unaenda upande wa kushoto ukifika huo upande wa kushoto unayenda fiti mia sita alafu unapanda juu kwa upande wako wa kulia alafu unaona linden street kwa nyumba ya hamsini hapo ndio unaishi",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Ni kita kakukuja Elm Street kutoka kwa nguna yanda yaji. Ama ni kitaka kutoka pakoa na kumungu nukwetea directions. Unatoka Elm Street unateremka hadi Dauntown alafu unapika kona unaenda upande wa kushoto ukifikamu upande wa Kushoto unaenda fitimia sita alafu unapanda juu kwa upande wako wa kulia alafu unaona linden strait kwa nyumba ya hamsini hapo ndio unaishi",
+          "seconds": 43.26,
+          "latency": 11.34
+        }
+      }
+    },
+    "free-04-154925.wav": {
+      "reference": "unataka kwenda dukani la nani? la mzee kipilipili,  mwenye jicho moja unaenda hivi unaona hivi, unaenda..., straight ni? sraight ni mbele ama ni nini?...unaenda hivyo mbele tuu uum fiti kama mia nane hamsini then alafu unaenda kushoto ukisha enda kushoto unatembea haraka haraka iwezekanavyo kwa takika kama kumi alafu sasa Unaingia kulia kwako alafu sasa utaona doka lake, aaah  rangi ya samawati ndio",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "unataka kwenda dukani la nane la mzee ipilipili mojicho moja unainda hivi unayondahive unayondaa siti stake ni imbele amani ya nini una enda hivi imbele tu piti kama mia nane hamsini ben alafu unaendakushoto Ukisha enda kushoto unatembea haraka yanachana iwezekanavyo kwa dakika kama kumi alafu sasa unaingia kulia kwako alafu Sasa utawala doka lake rangi ya samawati ndio",
+          "seconds": 60.0,
+          "latency": 11.59
+        }
+      }
+    },
+    "free-04-224721.wav": {
+      "reference": "Unoana vile umesimama hapa kanyaga wa kubwa kubwa hadi kwa ile post ya stima, utaona light hapo chini uende hiyo barabara utaona duka",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Uluna vilemesimama hapa kanyaga kubwa kubwa alikoele post ya stima utawana light hapo chini kuwendenaiheba na bara utawa naduka",
+          "seconds": 19.95,
+          "latency": 5.35
+        }
+      }
+    },
+    "free-05-142442.wav": {
+      "reference": "Sasa sijakwambia mushene aaah Tumee enda okay, tumeenda Sioux Falls tukaenda tukanunua unajula zile Biscuit nzinaitwa Crampord nikanunua ambayo ikona Oreo ilikuwa tamu sana halafu tukaenda tukafungua akaunti kwa bank ya Chess kwa sababu hiyo ndio bank mzuri sana Amerika aah.",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "sasa si jakoambia mwishene na tumeenda sifols tukayenda tukanunua unajula zile biscuit zinaitwa crampon ni kanunua ambayo ikona ulio ilikuwa tamu sana alafutukaenda tukafungua akaunti kwa bank ya ches kwa sababu hiyo ndobank mzuri sana amerika Hai.",
+          "seconds": 33.21,
+          "latency": 10.5
+        }
+      }
+    },
+    "free-05-155305.wav": {
+      "reference": "sijakwambia sijakwambia mushene, you know this rasta man, mmh  mwenye anafanyanga fanyanga hivi kama Bob Mali, mmh,eeh, baadala kufanya kazi qdoba, mmh, uyo msee kazi yake tu ni kupayuka eeh? Hata hanaga adabu mmmh, kazi yake, shida yake ni kupatiana tu stori za jaba na kuambia watu mushene hakuna ,kama gani sasa, aty kama gani? husikii aty alikuwa anaambia watu saa hii yeye hadeal na wakenya, mmh aty ameenda Eritrea, Ethiopia hataki wasichana wa nywele ngumu hehehe na yeye ukimwona hapa hata nywele ziko kwa kichwa yake ni za kukopa, si zake hehehe, afadhali yetu ni ngumu na ni natural, halafu sijui ka ni yeye ama ni dem yake akajipost mmh, then anaambia watu aty ooh im not the one who posted her eeh aty siku hizi whatsapp imeanza kujipost",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Asija kuambia mwishene nguu Disrasta mafu mwenye nafanyanga fanyanga hivi kama Bob Mali baadala kupanya kazi kiodoba uyo msi ike zike tu ni kupaiuka huh? Hata naisi za tofu kwa ziki ishidaki ni kupatiana tu storiza jaba na inapombea tumusheme hakuna atika magani Nafsikia ilikuwa na mbio watu saa hiyo ya hadir na wakanya Hati ya maenda irritwi ya Idiopia atakiwasichana wa nyele ngumu Naukimuna hapa tanyweziko kwa kitu yake ni za kukopa Tizake hapa dhali yetu ni ngumuna ni natura Uusitika mia amani demyake akajiposti Ven anamdiwa watu hatiki hewe amno the one who posted her Achi siku hizi matafu imeanza kujipwa stwaa tochambeza",
+          "seconds": 60.0,
+          "latency": 18.19
+        }
+      }
+    },
+    "free-05-224806.wav": {
+      "reference": "eeh umeona linda mwananchi karibu inataka kusambaratika",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "ee umeona linda mwanainchi karibu inataka kuhutambaratika",
+          "seconds": 9.36,
+          "latency": 4.89
+        }
+      }
+    },
+    "free-06-142633.wav": {
+      "reference": "sasa hii project shida yake kubwa sana ni haina data juu sasa unapata kama hii project nafanya ya swahili, swahili yenye mi nafanya ni swahili yenye iko iko mixed mtu anazachanganya akitaka anezai ongea kiswahili ama ane za pia akitaka anaeza switch back to english juu sasa mbona uongee only one language na umekua blessed that you can able to speak lugha more than one ama niaje",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Sasa hii projekta shida yake kubwa sana ni haina data juu sasa unapata kama hii projekta nafanya ya sohili enyemi nafanya ni swahili niko ikomikst mtu anazachanganyakitaka anezaiongea kiswahilia maane za pia kitaka anazaswichu bakto inglish juu sassa mbona wangeo only one languji na umekwa blest hat ukaandii bibl to speak lugha moja nwan amani ajib",
+          "seconds": 32.04,
+          "latency": 15.31
+        }
+      }
+    },
+    "free-06-155607.wav": {
+      "reference": "saa mimi kazi yangu nyenya inaniboo ni qdoba si aty spendi, i like working  with katelyn and the rest lakini ikifika jioni nasikia nimeboekanisha unaona hivyo msee itwa purba, Purba anaboo akifika, anaonanga tu anaona tu anataka kuni tumatuma sijuii kama akona childhood trauma yenye akiona dem anataka tu kuu...kumfanyia nini? aah, ile kitu? kumtuma tuma kazi ni kama he is a bully anatry kubully msee na mimi tutakosana siku moja na yeye,eeh,  kwasabuu, sijuangi shida yake inakuanga gani na si me ya pekee yangu so si ati ni mimi pekee yangu.  ni nani mwingine ame complain? wasee wengi including val, aah sijai skia val akicomplain, nani? val si hata walikuwa wamepelekana mbele? stop sasa, mmh aah you one minute to complain about...",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "samu mikazi yangi nyingine ni buni kiudoba siaji spendi aileko waki mitikaitlini interest lakini ikifika jioni na sikia nimiboekanisha unanamimu sana itwa purba Purba anabuu akifika ananyunanga toa na una kunitumatuma sijikama akonachaututrauma yenye kionademu anataka tukumu msajani ya nili iletoto kwa kutumatua kazi ni kanakizabuli anachai kuguli msi na mime tutaposaana siku moja na yeye ha? kusabuu sijwengi shida yake inakuangagani na simu ya pekeangu soo siati ni mimi pekee angu mami nyingine ame komplemi wasewingi including val fansi jajia pia wala hikombele nani vansi atualikuwa mepelekana mbele stok sata yao wali miniswa wa play the bounce",
+          "seconds": 60.0,
+          "latency": 18.18
+        }
+      }
+    },
+    "free-06-224838.wav": {
+      "reference": "So right now I'm trying to build this AI and it doesnt have data. Coz there's no like sheng corpus around the  internet for me to train it. So sijui nitafanya nini.",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Sono yao na kutumeta bilge zaaya wa ni dada za data. Kwa la shengokuwa na interneti na mtu torileetu. Soo sijui ni tafanya nini.",
+          "seconds": 17.19,
+          "latency": 5.26
+        }
+      }
+    },
+    "free-07-143329.wav": {
+      "reference": "During the summer nilienda na nikatembea Boston ni kaona hiyo town yao vile inakaa nikapanda boat ride Nika enjoy the city nikachukua basi nikaenda New York. It's a very beautiful place nikatoka huko nikaenda Philladelphia, The places is really nice the city of brotherly love niKarudi, niKarudi Boston pia kuenjoy summer nikaenda new hamphire all in all nilijibamba sana na nilikuwa na summer ambayo iliweza, ilikuwa ya kukata na shoka. NA kisha pia nikarudi na ninatamani pia kurudi tena kisha tuone vile kutaenda",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Jurying the Sama ni lienda na nikata mbeya Boston ni Kaona hiyo taoni au vilainakaa nikapanda Botredi Nika njui the city ni kaa chukua basi ni kaandani New York It's a very beautiful place ni katoka huko ni kaenda Philadelphia the places is really nice the city of brotherly love Ni Karudi, Ni Karudi Boston pia kuenjoo isama ni Kaenda ni Hamshah Olinol nilijibamba sana na nilikuwa na Sama ambayo iliweza ile kuwa kukata na shoka. Nakisha pia ni Karudi na nina tamani pia kuu militana akishatwone vile kuta enda.",
+          "seconds": 46.62,
+          "latency": 10.91
+        }
+      }
+    },
+    "free-07-155919.wav": {
+      "reference": "Tuelienda safari tukaenda badlands, mmh, nikaenda hapa na mshikaji wangu, hebu waeleze kuliendaje, what happend? uliona nini poa huko? baridi, halafu huyu  anasema ye ni mshikaji wangu na alikuwa anashida akiniacha anatoroka anapanda milima coz anajua siezi panda haraka kama yeye can you imagine? eeh huyu ni traitor,  he is a traitor then ako hapo anajifanya fanya anakasirika kasirika  Sijui shida yake ni gani, no no no sitakubali kuharibiwa jina hivyo, Apana, apana, apana ,hii fursa, si useme ulifanya nini? eeh hii trip ilikuwa mzuri nilienjoy lakini sasa unapata ulienda na yeye si mzuri, Sasa imepartial record sasa, mmmh, hiyo topic imeisha",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "kuliona safari tukarenda badlands ni keendefana mshikaji wangu huo eleza kuliendaje watapenda uleonanyini kwa huva Baridi elafuu ya nasema yeni mshikajwango na ilikuwa na shidhaa kiniacha anatoroka anapanda milima kuzaanajuasi hizi pande haraka kama yeye kennyi majin wewe ni traitor hezatreiter Len akoapo anajifanyafanya amekasirika kaskaziri ya sijishida yake ni gani Utozra wujio Kutita kubadhi kuoligwa jina hivyo Apana hapo inatapohala Ni nfoto Susemi ulefanya nimi Trip ilikuwa mzuri nili enjoy lakini sasa unapata bulienda na yeye simzuri Sasa jiji kataku report sasa ya kafiki naisha kutika",
+          "seconds": 60.0,
+          "latency": 17.29
+        }
+      }
+    },
+    "free-07-224915.wav": {
+      "reference": "So  I went to New York.I was alone, I had a blast, I had good time, I saw a lot, this place is beautiful it's just beautiful, And I want to go back again.",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Wawek ni New York, wawek ni kwa yao. Waida blastu na walaimia kutoka. Walisa na kuwa ni. Kuna hivyo hili ya kipadini, hivyo kikaa. Waliwari ubali kwa mbaka.",
+          "seconds": 20.82,
+          "latency": 6.07
+        }
+      }
+    },
+    "free-08-160323.wav": {
+      "reference": "naa kwani hii snow mnasema inafall, inafall ikenda upwards ama? mlisema tungojee date 15 ikapita, mkasema tungojee halloween halloween ikapita sasa unataka tungojee hadi when? mmmh? si ni we nilikua nakwambia kutakua na dry winter, ukasema wacha, aty lazima itafall, nikakwambia kutakua na very little snow fall. saa me nitasema aje kutakuwa na snow na me sijai experience? we ulisema kutakua nayo ukasema mpaka ningoje hadi after halloween nikangojea, hakuna snow fall, si ni we uliniambia juzi mulienda sijui sioux falls mukaona, eeh, sioux falls iko lakini vermillion hao haiko, eeh saa hii weather si mimi nimeile... si mimi naiongoza, si mimi inaileta, sikia famili, hii assignment zii",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "naa kwa ni hii slo mnasema inafolikenda pwadzama mbili Sema Tungojea yetu 15 ikapita mkasema tungoje haluini kapito sasa unataka ntungoje hadi wenu huu senyani kwanza kwambaetwa kuna dry winder mkasema wajahacha lazima itakfole ya kumbeo kutokona uresimu wewe mitu sloho Mtaka mintasema kutakuwa na sloona misi jaye ya experience.Wau uliisama kutakuwana.Una kukatama mpaka ni Gojavu Ta haluwi ni Kangojaa hakuna sloofo.Sini nilambia juu ziliumolienda zivyo sufo liko lakini wamilian haohaiiko.Haa?Haa? Asimu iliyodha si mimi na ile,si mimi na iongono si mimi la iletra.Sikia fagodi?Mhihi.Mhihi Nyosani maantizi.",
+          "seconds": 60.0,
+          "latency": 13.97
+        }
+      }
+    },
+    "free-08-224949.wav": {
+      "reference": "now you want me to complain? kwanza tuanze na ruto huyo msee mazee hapana ametufilisisha  mbaya tuingie sasa prices sasa inflation ndio hiyo, kila, bei kila kitu imepanda, sasa unashangaa kutaendaje na bei ya mafuta bado imepanda lakini kwa barabara bado traffic. unashangaa hawawatu wanatoa ya wapi pesa ya kununua gari umekaa Kwa traffic ndio hizo lights hazipandi kidogo kidogo ndio hiyo mvua, na uko kwa matatu na now you wonder, tutaomoka lini?",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "nao iwanu mtukomplei kwaanza tuanzo inaruto huyo msema nzee na pana ametufu ilisiwisha ambayo twenge sasa prasie sasa inflation ndio hiyo kila kibia kila kitu yanapanda sasa unashangaa kutayenda ajee na habihi ya mafuta badawe mpada la kila kwa warabara badug traffic unashangaha watu wanatoa wakipenga zaikunua gharba Kwa trafik zilizo lights ya zipandi kidovidogo doyuvua Doko kwa matatu na uiwanda tutewa moka linie",
+          "seconds": 47.19,
+          "latency": 11.52
+        }
+      }
+    },
+    "free-09-143811.wav": {
+      "reference": "Saa Hii kwa hii room nataka kwanza kutest nione kama hii microphone inafanya because nataka tufanye with a new kind of device",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Sahiko, Hirum nataka kwa za kutesini yone kama hii mikrofoni nafanya biko zinabakati wafanywe dhadi yao kila ndofu devais.",
+          "seconds": 7.32,
+          "latency": 5.02
+        }
+      }
+    },
+    "free-09-160804.wav": {
+      "reference": "Kilicho hapa ni simu ambayo ni iphone simu nyingine kubwa kubwa hapa ambayo ni samsung which doesnt have a perfect photo, kuna chakula cha qdoba Mhm, kuna msichana mrembo mwenye sianda ambaye anaeza vunja kitanda na ashavunja hata yake,eeh,  Kuna kijana mtanashati, eeeh, ambaye anatana shati kweli kweli, Ambaye Hananga Roho anayeza vunja roho yako into so many pieces. Na huyo msichana ambae anamtaka lakini tena hamtaki, mmh, Kuna nguo mingi na kitanda kilicho vunjika. Ambacho tunataka kukivunja tena.Huyu ni mwendawazimu, kuna, inaitwangwa tarakilishi? imestop, okay sawa perfect",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kilicho hapa ni simu ambayo ni iphone simuingine kubwa kubwa hapa ambayo ni samsani Wichita zanzibar hapa pekto foto kuna chakula cha kiudoba Mhumm kuna msiana mrebo mwenye sianga ambaye anazavunja kitanda na shavunja ya tangareke Kuna kijana mtanasha yake ambaye anatano syaratikulikuwele ambaye Hanangaroo amezo bunja rahuyeko into so many pieces enaguyu msichana ambaye anamtaka lakini itaia na hamtaki kuna nguo mingi na kitanda kilicho bunjika tampas hivyo kwa kibunja tena lini mwenda wazimu kuna inatunga tama kilishi yaoke saa wa",
+          "seconds": 60.0,
+          "latency": 12.92
+        }
+      }
+    },
+    "free-10-143926.wav": {
+      "reference": "nakuambia mimi kama kuna kitu ya huwezi ni convince, hauwezi ni convince juu ya Manchester, Manchester ndio team buda hizo team zingine hizo ni chama hakuna venye team yako aty, mmh watu wanacheza tu ball hakuna hata, hamuezi shinda any cup tournament kazi  yenu tu ni kucheza mpira kucheza mpira lakini hakuna kitu ya maana mnaweza kushinda. Soo team ni jamo team ni Manchester, team ni Manchester, Manchester United na sio Manchester City na ikikuja upande wa izo sport zingine obviously Kenyans are the best in marathon so hatuwezi shida tukisumbuana",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "na kuambia mimi kama kuna kitu hauwezi ni konvinsi hauweze ni konvinsi juya Manchester Manchester Diote Mboda hizo timzingeide hizo nichama hakuna vinyotimiyako hatii watu wanacheza tu bol la kunata muzishinda ene tonamene karine twinikuteza mpira kuteteza mpiro lakini ya kuraki amana manazashida Suu timu ni jambo timu ni Manchester Manchester United nesyo Manchester City pakikujwa mpande wa izosipote zingine obiasi likenya zaadabiosi ni mara tolso hatuguatwezi ishirati kisumbona",
+          "seconds": 41.82,
+          "latency": 12.35
+        }
+      }
+    },
+    "free-10-161130.wav": {
+      "reference": "so unasema shares ni better kuliko money?eeh,  na kampuni kianguka? kama wale wa nvidia imeondasho imeanguka? hajaanguka ni shares tu zimereduce tu nini, uum, value ,value yake imeenda chini ya shares,  but si watarudi bado back to normal  after nini, business imestabilize. na kampuni ikikufa? Kampuni kukufa hiyo ni one of the risk zenye unafaa kuconsider ukibuy shares so, it is okay, it happens, but Shares at a much question ni poa coz hata hainanga taxation. Hapana  me nanaka ukue na pesa yako ukae hapo ukule ndio usikie baas. shares ziko na interest na ikiwa bank haina interest. No no no no shares lazima, pesa yako lazima ukue naya kwa macho juu sasa kampuni unpatia watu ambao hata hawaelewi wanafanya nini. Imeisha? Yes, thank you so much, wacha turun sasa i think that's it",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Soon asemahfia zimbali tako likomani na kampuni kionguka kama uliye nvidi imeondasho himeanguka anzi anguka ni shias tuzimeribius mimi bali yake imeondatini ya shias baadhi si watarudi bado bagtumomo laftanini business destabilize na kampuni kikufa Kampuni kufa hiyo ni wanoderesk zanyi unafaa kukwa nchini mkibahi shiasoo it is okay tafens but she has atamaji kushoni kuwako za kainanga tarifesha Mia alaka upua na kusayaku ukaya ya kulendo usikiba soptu na unapoteku Nishimzi kwa na intrasi na ikawapo banga ine interest no no no no shaz wazimu ukesa yako lazima upua na komachudi sasa kampuni makatia watu ambao hatatawelewi wanafanya niidi Yes, thank you so much.",
+          "seconds": 60.0,
+          "latency": 17.32
+        }
+      }
+    },
+    "market-01.wav": {
+      "reference": "Hii ni ngapi? Hapana, hiyo ni bei ya juu sana.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Hii ni ngapi.Apana hiyo ni bei ajuu sana.",
+          "seconds": 7.44,
+          "latency": 4.7
+        }
+      }
+    },
+    "market-02.wav": {
+      "reference": "Nipe ya mia mbili, nitachukua tatu.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Ni kame ambili nchafuwa tu.",
+          "seconds": 5.43,
+          "latency": 4.27
+        }
+      }
+    },
+    "market-03.wav": {
+      "reference": "Unaweza punguza kidogo? Mimi ni customer wa kawaida.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Uneza napunguzia kidogo, minikastoma waka waida.",
+          "seconds": 7.2,
+          "latency": 4.27
+        }
+      }
+    },
+    "market-04.wav": {
+      "reference": "Nataka kilo mbili za nyanya na vitunguu ya hamsini.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Nataka kilumbili za nyanya na vituunguia hamsini.",
+          "seconds": 7.38,
+          "latency": 4.31
+        }
+      }
+    },
+    "market-05.wav": {
+      "reference": "Hii mboga ni fresh? Ya jana au ya leo asubuhi?",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Himboggani fresh ya jana au yaliyosubui.",
+          "seconds": 8.55,
+          "latency": 4.44
+        }
+      }
+    },
+    "market-06.wav": {
+      "reference": "Nimebeba mia tano tu, hakuna change hapa?",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Ni mbeba mia tano tu, hakuna chenja apa? Hakuna chenzaapa?",
+          "seconds": 6.69,
+          "latency": 4.57
+        }
+      }
+    },
+    "market-07.wav": {
+      "reference": "Wacha nizunguke kwanza, nitarudi baadaye.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Wacha ni zunguka kuanza, mtarundi baadaye.",
+          "seconds": 4.65,
+          "latency": 4.38
+        }
+      }
+    },
+    "market-08.wav": {
+      "reference": "Kama utaniuzia elfu moja na mia tano tunamalizana.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kama utanyuzia elfu moja na mia tano tunamali sana.",
+          "seconds": 6.63,
+          "latency": 4.37
+        }
+      }
+    },
+    "matatu-01.wav": {
+      "reference": "Manze hii mat imejaa, nitasimama tu mpaka Ngara.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Maanzai imati imejaa.Mtasimama tumbaka ngara.",
+          "seconds": 6.27,
+          "latency": 4.46
+        }
+      }
+    },
+    "matatu-02.wav": {
+      "reference": "Fare ni ngapi mpaka town? Jana ilikuwa hamsini.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kwa ya ni ngapi mpaka tauni njana ilikuwa msini.",
+          "seconds": 5.73,
+          "latency": 4.43
+        }
+      }
+    },
+    "matatu-03.wav": {
+      "reference": "Shukisha hapa mbele, hapo kwa hiyo bump.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Hibisho ya pwenda hilo, hapo kwenye Obamke.",
+          "seconds": 5.52,
+          "latency": 4.56
+        }
+      }
+    },
+    "matatu-04.wav": {
+      "reference": "Dere punguza speed bwana, hii ni too much.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Derepunguza spidwa nao.Hii ni tu machi.",
+          "seconds": 6.66,
+          "latency": 4.52
+        }
+      }
+    },
+    "matatu-05.wav": {
+      "reference": "Umenipatia change ya kumi tu, nilikupatia mia mbili.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Umelipatia tinge ya kumi tu inalilikopati yame ambili.",
+          "seconds": 6.15,
+          "latency": 4.63
+        }
+      }
+    },
+    "matatu-06.wav": {
+      "reference": "Hii route inapitia Westlands ama inaenda direct?",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "kirut ina piti ya wastelance ama ndaye ndaa direkt",
+          "seconds": 6.0,
+          "latency": 4.69
+        }
+      }
+    },
+    "matatu-07.wav": {
+      "reference": "Beba mzigo yangu carefully, kuna vitu breakable ndani.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Baba mzingo yangu kiafuni kuna vitu breakable ndani.",
+          "seconds": 7.53,
+          "latency": 4.36
+        }
+      }
+    },
+    "matatu-08.wav": {
+      "reference": "Tumekwama hapa nusu saa, si bora nishuke nitembee.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Tumekuwa maapanosusa si bora ni shuka ni tambae.",
+          "seconds": 5.73,
+          "latency": 2.97
+        }
+      }
+    },
+    "sw-01.wav": {
+      "reference": "Habari ya asubuhi, umeamkaje leo?",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "habari ya asubuhi umeamka ajeleo",
+          "seconds": 4.8,
+          "latency": 1.68
+        }
+      }
+    },
+    "sw-02.wav": {
+      "reference": "Naomba unisaidie kufika kituo cha basi.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Naomba unisaidie kufika kituo cha basi.",
+          "seconds": 4.89,
+          "latency": 2.09
+        }
+      }
+    },
+    "sw-03.wav": {
+      "reference": "Bei ya hii ni shilingi ngapi?",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Bia hii ni shilinga ngapi.",
+          "seconds": 3.27,
+          "latency": 2.54
+        }
+      }
+    },
+    "sw-04.wav": {
+      "reference": "Nitakuwa hapo saa nne asubuhi.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Nitakuwa hapo sana nne ya subui.",
+          "seconds": 3.75,
+          "latency": 2.54
+        }
+      }
+    },
+    "sw-05.wav": {
+      "reference": "Sielewi vizuri, tafadhali rudia polepole.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Sielevi vizuri, gafadhali rudia polepole.",
+          "seconds": 4.2,
+          "latency": 2.52
+        }
+      }
+    },
+    "sw-06.wav": {
+      "reference": "Chakula kilikuwa kitamu sana, asante.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kakula kilikuwa kitamu sana, Athante.",
+          "seconds": 5.61,
+          "latency": 2.46
+        }
+      }
+    },
+    "sw-07.wav": {
+      "reference": "Tunaweza kukutana kesho jioni?",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Tunaweza kukutaa na kesho jioni.",
+          "seconds": 4.92,
+          "latency": 2.51
+        }
+      }
+    },
+    "sw-08.wav": {
+      "reference": "Nina njaa na nimechoka sana leo.",
+      "lang": "sw",
+      "kind": "read",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Ninanjaa na nimechoka sana leo.",
+          "seconds": 4.98,
+          "latency": 2.48
+        }
+      }
+    }
+  }
+}
