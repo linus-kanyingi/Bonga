@@ -65,43 +65,53 @@
   },
   "free-01-000425.wav": {
     "text": "Waa my morning was really slow leo imagine nimeenda meeting hiyo meeting hakuna kitu tumeambiwa ya maana nikakuja nimepika lakini saa hii nimechoka I want to go and sleep infact i think hii recording ni ya mwisho because i'm not really feeling well",
-    "lang": "sw"
+    "lang": "sw",
+    "kind": "free"
   },
   "free-02-000503.wav": {
     "text": "Basically hii hai ina transcribe audio from audio yenye we haujui to language yenye we unajua.",
-    "lang": "sw"
+    "lang": "sw",
+    "kind": "free"
   },
   "free-01-224512.wav": {
     "text": "My morning was amazing. I had a busy day. I had to do like three classes, I had a meeting, there was no traffic coz i was walking and aah it's good",
-    "lang": "sw"
+    "lang": "sw",
+    "kind": "free"
   },
   "free-02-224545.wav": {
     "text": "Bonga is an up to transcribe audio inaweza kuzungumza Kiswahili ama lugha yoyote.",
-    "lang": "sw"
+    "lang": "sw",
+    "kind": "free"
   },
   "free-03-224632.wav": {
     "text": "How much is this? Hii ya hamsini ndugu na I don't know Swahili. Ok, this is 50. No,I only have 20. No,just 20. Ok,you can take it.",
-    "lang": "sw"
+    "lang": "sw",
+    "kind": "free"
   },
   "free-04-224721.wav": {
     "text": "Unoana vile umesimama hapa kanyaga wa kubwa kubwa hadi kwa ile post ya stima, utaona light hapo chini uende hiyo barabara utaona duka",
-    "lang": "sw"
+    "lang": "sw",
+    "kind": "free"
   },
   "free-05-224806.wav": {
     "text": "eeh umeona linda mwananchi karibu inataka kusambaratika",
-    "lang": "sw"
+    "lang": "sw",
+    "kind": "free"
   },
   "free-06-224838.wav": {
     "text": "So right now I'm trying to build this AI and it doesnt have data. Coz there's no like sheng corpus around the  internet for me to train it. So sijui nitafanya nini.",
-    "lang": "sw"
+    "lang": "sw",
+    "kind": "free"
   },
   "free-07-224915.wav": {
     "text": "So  I went to New York.I was alone, I had a blast, I had good time, I saw a lot, this place is beautiful it's just beautiful, And I want to go back again.",
-    "lang": "sw"
+    "lang": "sw",
+    "kind": "free"
   },
   "free-08-224949.wav": {
     "text": "now you want me to complain? kwanza tuanze na ruto huyo msee mazee hapana ametufilisisha  mbaya tuingie sasa prices sasa inflation ndio hiyo, kila, bei kila kitu imepanda, sasa unashangaa kutaendaje na bei ya mafuta bado imepanda lakini kwa barabara bado traffic. unashangaa hawawatu wanatoa ya wapi pesa ya kununua gari umekaa Kwa traffic ndio hizo lights hazipandi kidogo kidogo ndio hiyo mvua, na uko kwa matatu na now you wonder, tutaomoka lini?",
-    "lang": "sw"
+    "lang": "sw",
+    "kind": "free"
   },
   "market-01.wav": {
     "text": "Hii ni ngapi? Hapana, hiyo ni bei ya juu sana.",
@@ -182,5 +192,100 @@
     "text": "Tumekwama hapa nusu saa, si bora nishuke nitembee.",
     "lang": "sw",
     "kind": "read-mixed"
+  },
+  "free-01-141742.wav": {
+    "text": "How was your morning?.I'm supposed to talk? Yes si ndiyo hii ina nini...okay, mmh aaah? Nafaa ah kusema nini sasa hebu nipatie something to say sasa.Sasa kama leo umeamka ukakunywa nini... Umeee umekunywa breakfast? umm  My morning was good, uum I woke up fine.Nataka uongee kiswahili. oo nimeamka vizuri, haukusema, si niwe unaniambia hapa na nini...mmh, sa niseme, nimeamka vyema, so im supposed, inaskiza kila kitu? eeh inaskiza we ngoja utaona inaweka, nini... inaweka captions hapo,  uum nimeamka vyema, umm, nikaamka  nikakunywa maji moto, halafu nikaanza kufanya assignment yangu eeh aah after kufanya assignment nikakunywa chai yangu.",
+    "lang": "sw",
+    "kind": "free"
+  },
+  "free-02-141919.wav": {
+    "text": "Coz saa tukisema ni Kiswahili itanza kunichanganywa, kiswahili? mmh Tuongee kama nini? just anything, mmmh, kamaaa, nipatie topic, can i say anything? mmmh, Napenda wanyama no ghaai ghaai, do this, can you talk, so",
+    "lang": "sw",
+    "kind": "free"
+  },
+  "free-03-142052.wav": {
+    "text": "So,enter and? Hii chupa ni pesa ngapi. Aa nilinunua mia sita na hamsini. So unaniuzia how much. Ntakuuzia elfu mbili. Aah me sina hiyo pesa. mimi siezipita, siezipita one thousand. Mwisho ni elfu moja mia nane hamsini. Apana me sina hiyo pesa. Saa utafanya nini customer. itabidi nimekupea kitu ingine. kitu gani? kitu poa yenye utapenda lakini hiyo pesa hapana, utafika mwisho ngapi customer na usinifinye pia me nisikufinye ili  nisitoke soko kesho ili tuwezwe ku ili itasifinyane sana siwezi ongeza hiyo one thousand iko sawa but wacha tuone nitasema aje i think that was a good run,  it was, yes eeh hadi nikajipata nimekuwa mwanabiashara, mwanabiashara  unauza nini?",
+    "lang": "sw",
+    "kind": "free"
+  },
+  "free-04-142228.wav": {
+    "text": "Nikitaka kukuja Elm Street kutoka Kwangu naenda aje ama nikitaka kutoka hapa kuenda kwangu hebu nipatie directions unatoka elm street unateremka hadi downtown alafu unapiga corner  unaenda upande wa kushoto ukifika huo upande wa kushoto unayenda fiti mia sita alafu unapanda juu kwa upande wako wa kulia alafu unaona linden street kwa nyumba ya hamsini hapo ndio unaishi",
+    "lang": "sw",
+    "kind": "free"
+  },
+  "free-05-142442.wav": {
+    "text": "Sasa sijakwambia mushene aaah Tumee enda okay, tumeenda Sioux Falls tukaenda tukanunua unajula zile Biscuit nzinaitwa Crampord nikanunua ambayo ikona Oreo ilikuwa tamu sana halafu tukaenda tukafungua akaunti kwa bank ya Chess kwa sababu hiyo ndio bank mzuri sana Amerika aah.",
+    "lang": "sw",
+    "kind": "free"
+  },
+  "free-06-142633.wav": {
+    "text": "sasa hii project shida yake kubwa sana ni haina data juu sasa unapata kama hii project nafanya ya swahili, swahili yenye mi nafanya ni swahili yenye iko iko mixed mtu anazachanganya akitaka anezai ongea kiswahili ama ane za pia akitaka anaeza switch back to english juu sasa mbona uongee only one language na umekua blessed that you can able to speak lugha more than one ama niaje",
+    "lang": "sw",
+    "kind": "free"
+  },
+  "free-07-143329.wav": {
+    "text": "During the summer nilienda na nikatembea Boston ni kaona hiyo town yao vile inakaa nikapanda boat ride Nika enjoy the city nikachukua basi nikaenda New York. It's a very beautiful place nikatoka huko nikaenda Philladelphia, The places is really nice the city of brotherly love niKarudi, niKarudi Boston pia kuenjoy summer nikaenda new hamphire all in all nilijibamba sana na nilikuwa na summer ambayo iliweza, ilikuwa ya kukata na shoka. NA kisha pia nikarudi na ninatamani pia kurudi tena kisha tuone vile kutaenda",
+    "lang": "sw",
+    "kind": "free"
+  },
+  "free-09-143811.wav": {
+    "text": "Saa Hii kwa hii room nataka kwanza kutest nione kama hii microphone inafanya because nataka tufanye with a new kind of device",
+    "lang": "sw",
+    "kind": "free"
+  },
+  "free-10-143926.wav": {
+    "text": "nakuambia mimi kama kuna kitu ya huwezi ni convince, hauwezi ni convince juu ya Manchester, Manchester ndio team buda hizo team zingine hizo ni chama hakuna venye team yako aty, mmh watu wanacheza tu ball hakuna hata, hamuezi shinda any cup tournament kazi  yenu tu ni kucheza mpira kucheza mpira lakini hakuna kitu ya maana mnaweza kushinda. Soo team ni jamo team ni Manchester, team ni Manchester, Manchester United na sio Manchester City na ikikuja upande wa izo sport zingine obviously Kenyans are the best in marathon so hatuwezi shida tukisumbuana",
+    "lang": "sw",
+    "kind": "free"
+  },
+  "free-01-154052.wav": {
+    "text": "Mmh, soo, morning yako imekuaje. Uum imekua poa,mmh, nililiamka Saa mbili? Ehe, Saa mbili kwani ulilala saa ngapi? Uum saa tisa za siku, Ukifanya nini? Nikiwatch tiktok, mmmh, mmh.... Nini hiyo poa ulikua unaona huko? Video za AI, mmh. sina life... Sasa, sasa unasikia poa sasa juu una unatrain AI sasa unasikia poa saa juu umeacha kuona na video za AI... at least i'm contri... na contribute kwa eeh the AI economy can you imagine hadi saa tisa za usiku",
+    "lang": "sw",
+    "kind": "free"
+  },
+  "free-02-154222.wav": {
+    "text": "sasa hii software yetu yenye inaitwa bonga, mmh, ni ya kutranslate any language to any language, mmh, so kama unaongea swahili inaeza transalate  to english to swahili to french to spanish, mmh,  na inafaa kutranslate hata kama unaongea more than one language ,mmh,  so tusemee you want to talk in english na in that english unataka kuongeza maybe words kama za swahili you can be able to do either, na hiyo language ilikue translated from english to swahili to chinese, to yoruba, to whatever language you want .si umeona vile ni kazi rahisi sana? na kikuyu? hata kikuyu ikiwezekana, sindio,  na hii, hii architechture  ikiwork sasa unaweza iapply anywhere, mmh, kazi rahisi sana... limit, i think all of them should have a limit so that it can have a good...sixty seconds...",
+    "lang": "sw",
+    "kind": "free"
+  },
+  "free-03-154446.wav": {
+    "text": "nataka uniuzie hii simu, ni pesa ngapi? first of all hii simu yangu hata haiko for sale, wewe kama unataka kuinunua itabidi umefika bei... na unafanya nini soko kama hauuzi simu? nauza kitu ingine lakini sio simu, me nataka simu,  unataka simu? bei ni pesa ngapi? hii bei yake Si mbaya,si mingi sana hii nipatie tu dola takrimu mia tatu pekee yake, Apana me nitachukua hii na dola ngapi sitini.Dola sitini pelekea nyanya yako. Nyanya yangu ako kenya, mmmmh .Yes.itabidi itabidi umepiga safari guu mosi guu pili. Si ukue muuzaji mwenye dhamani uniuzie vizuri. Ndio nakuambia, Mwisho ni pesa ngapi.Recording will stop on its own.",
+    "lang": "sw",
+    "kind": "free"
+  },
+  "free-04-154925.wav": {
+    "text": "unataka kwenda dukani la nani? la mzee kipilipili,  mwenye jicho moja unaenda hivi unaona hivi, unaenda..., straight ni? sraight ni mbele ama ni nini?...unaenda hivyo mbele tuu uum fiti kama mia nane hamsini then alafu unaenda kushoto ukisha enda kushoto unatembea haraka haraka iwezekanavyo kwa takika kama kumi alafu sasa Unaingia kulia kwako alafu sasa utaona doka lake, aaah  rangi ya samawati ndio",
+    "lang": "sw",
+    "kind": "free"
+  },
+  "free-05-155305.wav": {
+    "text": "sijakwambia sijakwambia mushene, you know this rasta man, mmh  mwenye anafanyanga fanyanga hivi kama Bob Mali, mmh,eeh, baadala kufanya kazi qdoba, mmh, uyo msee kazi yake tu ni kupayuka eeh? Hata hanaga adabu mmmh, kazi yake, shida yake ni kupatiana tu stori za jaba na kuambia watu mushene hakuna ,kama gani sasa, aty kama gani? husikii aty alikuwa anaambia watu saa hii yeye hadeal na wakenya, mmh aty ameenda Eritrea, Ethiopia hataki wasichana wa nywele ngumu hehehe na yeye ukimwona hapa hata nywele ziko kwa kichwa yake ni za kukopa, si zake hehehe, afadhali yetu ni ngumu na ni natural, halafu sijui ka ni yeye ama ni dem yake akajipost mmh, then anaambia watu aty ooh im not the one who posted her eeh aty siku hizi whatsapp imeanza kujipost",
+    "lang": "sw",
+    "kind": "free"
+  },
+  "free-06-155607.wav": {
+    "text": "saa mimi kazi yangu nyenya inaniboo ni qdoba si aty spendi, i like working  with katelyn and the rest lakini ikifika jioni nasikia nimeboekanisha unaona hivyo msee itwa purba, Purba anaboo akifika, anaonanga tu anaona tu anataka kuni tumatuma sijuii kama akona childhood trauma yenye akiona dem anataka tu kuu...kumfanyia nini? aah, ile kitu? kumtuma tuma kazi ni kama he is a bully anatry kubully msee na mimi tutakosana siku moja na yeye,eeh,  kwasabuu, sijuangi shida yake inakuanga gani na si me ya pekee yangu so si ati ni mimi pekee yangu.  ni nani mwingine ame complain? wasee wengi including val, aah sijai skia val akicomplain, nani? val si hata walikuwa wamepelekana mbele? stop sasa, mmh aah you one minute to complain about...",
+    "lang": "sw",
+    "kind": "free"
+  },
+  "free-07-155919.wav": {
+    "text": "Tuelienda safari tukaenda badlands, mmh, nikaenda hapa na mshikaji wangu, hebu waeleze kuliendaje, what happend? uliona nini poa huko? baridi, halafu huyu  anasema ye ni mshikaji wangu na alikuwa anashida akiniacha anatoroka anapanda milima coz anajua siezi panda haraka kama yeye can you imagine? eeh huyu ni traitor,  he is a traitor then ako hapo anajifanya fanya anakasirika kasirika  Sijui shida yake ni gani, no no no sitakubali kuharibiwa jina hivyo, Apana, apana, apana ,hii fursa, si useme ulifanya nini? eeh hii trip ilikuwa mzuri nilienjoy lakini sasa unapata ulienda na yeye si mzuri, Sasa imepartial record sasa, mmmh, hiyo topic imeisha",
+    "lang": "sw",
+    "kind": "free"
+  },
+  "free-08-160323.wav": {
+    "text": "naa kwani hii snow mnasema inafall, inafall ikenda upwards ama? mlisema tungojee date 15 ikapita, mkasema tungojee halloween halloween ikapita sasa unataka tungojee hadi when? mmmh? si ni we nilikua nakwambia kutakua na dry winter, ukasema wacha, aty lazima itafall, nikakwambia kutakua na very little snow fall. saa me nitasema aje kutakuwa na snow na me sijai experience? we ulisema kutakua nayo ukasema mpaka ningoje hadi after halloween nikangojea, hakuna snow fall, si ni we uliniambia juzi mulienda sijui sioux falls mukaona, eeh, sioux falls iko lakini vermillion hao haiko, eeh saa hii weather si mimi nimeile... si mimi naiongoza, si mimi inaileta, sikia famili, hii assignment zii",
+    "lang": "sw",
+    "kind": "free"
+  },
+  "free-09-160804.wav": {
+    "text": "Kilicho hapa ni simu ambayo ni iphone simu nyingine kubwa kubwa hapa ambayo ni samsung which doesnt have a perfect photo, kuna chakula cha qdoba Mhm, kuna msichana mrembo mwenye sianda ambaye anaeza vunja kitanda na ashavunja hata yake,eeh,  Kuna kijana mtanashati, eeeh, ambaye anatana shati kweli kweli, Ambaye Hananga Roho anayeza vunja roho yako into so many pieces. Na huyo msichana ambae anamtaka lakini tena hamtaki, mmh, Kuna nguo mingi na kitanda kilicho vunjika. Ambacho tunataka kukivunja tena.Huyu ni mwendawazimu, kuna, inaitwangwa tarakilishi? imestop, okay sawa perfect",
+    "lang": "sw",
+    "kind": "free"
+  },
+  "free-10-161130.wav": {
+    "text": "so unasema shares ni better kuliko money?eeh,  na kampuni kianguka? kama wale wa nvidia imeondasho imeanguka? hajaanguka ni shares tu zimereduce tu nini, uum, value ,value yake imeenda chini ya shares,  but si watarudi bado back to normal  after nini, business imestabilize. na kampuni ikikufa? Kampuni kukufa hiyo ni one of the risk zenye unafaa kuconsider ukibuy shares so, it is okay, it happens, but Shares at a much question ni poa coz hata hainanga taxation. Hapana  me nanaka ukue na pesa yako ukae hapo ukule ndio usikie baas. shares ziko na interest na ikiwa bank haina interest. No no no no shares lazima, pesa yako lazima ukue naya kwa macho juu sasa kampuni unpatia watu ambao hata hawaelewi wanafanya nini. Imeisha? Yes, thank you so much, wacha turun sasa i think that's it",
+    "lang": "sw",
+    "kind": "free"
   }
 }
