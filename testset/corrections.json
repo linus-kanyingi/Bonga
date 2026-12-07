@@ -58,5 +58,138 @@
     "lang": "sw",
     "checked": true,
     "scenario": "Complain about something. Prices, traffic, weather, anything."
+  },
+  "free-01-141742.wav": {
+    "text": "How was your morning?.I'm supposed to talk? Yes si ndiyo hii ina nini...okay, mmh aaah? Nafaa ah kusema nini sasa hebu nipatie something to say sasa.Sasa kama leo umeamka ukakunywa nini... Umeee umekunywa breakfast? umm  My morning was good, uum I woke up fine.Nataka uongee kiswahili. oo nimeamka vizuri, haukusema, si niwe unaniambia hapa na nini...mmh, sa niseme, nimeamka vyema, so im supposed, inaskiza kila kitu? eeh inaskiza we ngoja utaona inaweka, nini... inaweka captions hapo,  uum nimeamka vyema, umm, nikaamka  nikakunywa maji moto, halafu nikaanza kufanya assignment yangu eeh aah after kufanya assignment nikakunywa chai yangu.",
+    "lang": "sw",
+    "checked": true,
+    "kind": "free",
+    "scenario": "Describe your morning — how you got here, what the traffic was like."
+  },
+  "free-02-141919.wav": {
+    "text": "Coz saa tukisema ni Kiswahili itanza kunichanganywa, kiswahili? mmh Tuongee kama nini? just anything, mmmh, kamaaa, nipatie topic, can i say anything? mmmh, Napenda wanyama no ghaai ghaai, do this, can you talk, so",
+    "lang": "sw",
+    "checked": true,
+    "kind": "free",
+    "scenario": "Explain to a friend what Bonga does and why you are building it."
+  },
+  "free-03-142052.wav": {
+    "text": "So,enter and? Hii chupa ni pesa ngapi. Aa nilinunua mia sita na hamsini. So unaniuzia how much. Ntakuuzia elfu mbili. Aah me sina hiyo pesa. mimi siezipita, siezipita one thousand. Mwisho ni elfu moja mia nane hamsini. Apana me sina hiyo pesa. Saa utafanya nini customer. itabidi nimekupea kitu ingine. kitu gani? kitu poa yenye utapenda lakini hiyo pesa hapana, utafika mwisho ngapi customer na usinifinye pia me nisikufinye ili  nisitoke soko kesho ili tuwezwe ku ili itasifinyane sana siwezi ongeza hiyo one thousand iko sawa but wacha tuone nitasema aje i think that was a good run,  it was, yes eeh hadi nikajipata nimekuwa mwanabiashara, mwanabiashara  unauza nini?",
+    "lang": "sw",
+    "checked": true,
+    "kind": "free",
+    "scenario": "Haggle for something at a market. Play both sides if you like."
+  },
+  "free-04-142228.wav": {
+    "text": "Ni kitaka kukuja Elm Street kutoka Kwaunguna ya ndaaji kama ni kitaka kutoka kwa kuota kwa nguvu na koteadirishonsi unatoka elm street una teremka hadi dauntown alafu unapika kona unayenda upande wa kushoto ukifikamu upande mkushoto unayenda fiti mia sita alafu unapanda juu kwa upande wako wa kulia alafu unaona linden strait kwa nyumba ya hamsini hapo ndio unaishi",
+    "lang": "sw",
+    "checked": false,
+    "kind": "free",
+    "scenario": "Give someone directions from where you are to the nearest shop."
+  },
+  "free-05-142442.wav": {
+    "text": "Sasa si jakoambia mwishene na Tumeenda Siu Falls tukayenda tukamunua unajula zile Biscuit nzinaitwa Crampord ni kanunua ambayo ikona Urio ilikuwa tamu sana alafutuka enda tukafungua akaunti kwa bank ya Chess kwa sababu hiyo ndobank mzuri sana Amerika Hai.",
+    "lang": "sw",
+    "checked": false,
+    "kind": "free",
+    "scenario": "Talk about a news story you read this week."
+  },
+  "free-06-142633.wav": {
+    "text": "sasa hii projekt shida yake kubwa sana ni haina data juu sasa unapata kama hii projekta nafanya ya sohili enyemi nafanya ni swahili niko ikomikst mtu anazachanganyakitaka anezaiongea kiswahilia maane za pia kitaka anazoswichu bakto inglish juu sasabona wangeo onli wan languji na humukua blest hat ukanabi able to speak lugha moja nwan amani ajim",
+    "lang": "sw",
+    "checked": false,
+    "kind": "free",
+    "scenario": "Explain a work problem you are stuck on, the way you would to a colleague."
+  },
+  "free-07-143329.wav": {
+    "text": "During the summer ni lienda na nikata mbeya Boston ni kaona hiyo taoni yao vilainakaa nikapandabotroyd Nika njui the city ni kaya chukua basi ni Kaendani New York It's a very beautiful place ni katoka huko ni Kaendeff la Delphia The places is really nice Tesidi ya umaradha lilavu ni Karudi, ni Karudi Boston pia kwenjoa isama nikahenda ni hamsha all in all ilijibamba sana na nilikuwa na Sama ambayo iliweza ile kuwa kukata na shoka.",
+    "lang": "sw",
+    "checked": false,
+    "kind": "free",
+    "scenario": "Tell someone about a trip you took — where, who with, what happened."
+  },
+  "free-09-143811.wav": {
+    "text": "Sariko Hirum nataka kwa za kutestini yonekama hii mikrofoni nafanya biko zinaweka tufanya hivyo kila ndofu device",
+    "lang": "sw",
+    "checked": false,
+    "kind": "free",
+    "scenario": "Describe what is in the room around you right now."
+  },
+  "free-10-143926.wav": {
+    "text": "na kuambia mimi kama kuna kitu ya huwezi ni konvinsi hauwezi ni Konvinsi juu ya Manchester Manchester Diote Mboda hizo timu zingine hizo nichama hakuna vinyotimu yako watu wanacheza tu bol la kunata muzee shinda enee tunamene karini twinie kuteza mpira kuteza pina lakini akulaki amana maweza shinda Suu timu ni jambo timu ni Manchester Manchester United na siyo Manchester City wa kikuuja mpande wa izosipote zingine hivyosili Kenya za dubiosi ni mara town so hatuguatwezi ishida tukisumbua na",
+    "lang": "sw",
+    "checked": false,
+    "kind": "free",
+    "scenario": "Argue for something you believe, as you would with friends."
+  },
+  "free-01-154052.wav": {
+    "text": "Nifo mwenye kwa imekuaji. Ami ya kupa liliangka Sambili? Ihe. Sambili mwanilala saa ngatu? Ni satisa za siku. Ukwanya miwa? Mki waki tikao pia. Mimi wa polko unaona upo. Vidyo za yai. Hina la ya? Sasa unasikia kuwa juu unatriini ya yai sasa unasiki ya ugoza za nyingine kuna cha kuwa na video za yai at least na kwa ntribute kwa ndee ya ikonumi ni majinadi sati saa zao siku",
+    "lang": "sw",
+    "checked": false,
+    "kind": "free",
+    "scenario": "Describe your morning — how you got here, what the traffic was like."
+  },
+  "free-02-154222.wav": {
+    "text": "saswa hii soto wetu inaitu wa bonga ni ya kutranslate ene langoji tu ene languge sokamuna mwange wa swahili inatanzote to inglish to swahili to france to spanish na inafaa kutranslute atakamuni wangamoza ni onlanguj mangu ujiko transmissive kufungi inglish kwa swarili utochainisi tu ujerumbo tu wanteo la nguji waanzo simwani vyenipolo kazi sana na kikuu ya alakikuwi kuwele karne Ila hii akitacheki wa sasa unazwaya fulaye enewe ya kazi reishi sana libyt Teku shubua wanatenshi wa walibirisot katika na harba boud",
+    "lang": "sw",
+    "checked": false,
+    "kind": "free",
+    "scenario": "Explain to a friend what Bonga does and why you are building it."
+  },
+  "free-03-154446.wav": {
+    "text": "na taka uniyozia hii simu ni pesangabe kasi huo ilisimi yangu watakai kwa fosa yao oo kama wanadaka kwenyewe tabiri umefikabili na unafanya nimi soko kama hauzi simu na uze kitumiziki na sio simu wi inatokasimu wandakaa simu beini pesangati aibi yake Simba Sima ndisa aina kwa tietudola takrimu mia tatu peki yake Apana milita chukua hii na yalangapi sitini.Mula sitimu pele Kenya ya Agu.Nyenye nguo wakokea nyami.Yes.Kitabidi kutabidi umepiga safari gumosegupiri.Siti hukuwa muzaji mwenye dhamani ni uzia vizuri.Mwisho ni pesa ngapi.Rakudi ngilistopo ni tupote.",
+    "lang": "sw",
+    "checked": false,
+    "kind": "free",
+    "scenario": "Haggle for something at a market. Play both sides if you like."
+  },
+  "free-04-154925.wav": {
+    "text": "unataka kwenda dukani la nane la mzee kipilipili mojicho moja unainda hivi unahuna hivi unayenda siti stake ni imbele amani ya nini unaenda hivyo mbele tu piti kama mia nane hamsini ben alafu unaenda kushoto ukisha enda kushoto unatembea haraka yanakana iwezekanavyo kwa takika kama kumi alafu sasa Uneingia kulia kwako alafu sasa utaona doka lake rangi ya samawati ndio",
+    "lang": "sw",
+    "checked": false,
+    "kind": "free",
+    "scenario": "Give someone directions from where you are to the nearest shop."
+  },
+  "free-05-155305.wav": {
+    "text": "Asija kuambia mwishene nguu Disrasta mahali mwenye nafanyanga fanyanga hivi kama Bob Mali baadala kufanya kazi kiodoba uyo msi ike zike tu ni kupaiuka huh? Hata naisataba kwa ziki ishidake ni kupati yana tosturi za jaba na inapombea tumusheme hakuna atika magani na usikia ilikuwa na mbio watu saa hiyo ya hadir na wakenya hati yameenda ilitri ya idiopia ataki wasichano wa nyele ngumu hehehe ndayuki muuna hapa tanywe aliziko kwa kitu yake ni za kukopa ti zake hehehe hapatali yetu ni ngomona ni natura uu situka mia amande demyake akajiposte Ven anahamdiwa watu hati hewe amno the one who posted her et alisikwizi watafimia njwa kujipost wa utabu zao",
+    "lang": "sw",
+    "checked": false,
+    "kind": "free",
+    "scenario": "Talk about a news story you read this week."
+  },
+  "free-06-155607.wav": {
+    "text": "samika ziangu nyingine ni buni kiudoba siaji spendi aileko waki mitikaitlini interest lakini ikifika jioni na sikia ni miboekanisha unaona hivyo sana itwa purba Purba anabuu akifika ananyunanga tuana unapunitumatuma sijikama akonachaututrauma yenye kionadhemu anataka tukumu kufanya nili ilikiuto kwa kutumatupa kazi ni kanakizabuli anachai kuguli msi na mime tutaposaana siku moja na yeye kusabuu sijwengi shida yake inakuangagani na sehemu ya pekea ngu so siati ni mimi pekee ngu mini ngarame komplemi wasewingi including val sijetia wala vikombele nani val siato walikuwa mepelekana ambele stokzata yaa yao walimu ni supoklaida bauti",
+    "lang": "sw",
+    "checked": false,
+    "kind": "free",
+    "scenario": "Explain a work problem you are stuck on, the way you would to a colleague."
+  },
+  "free-07-155919.wav": {
+    "text": "kuliona safari tukarenda badlands nkeendefana mshikaji wangu huweleza kuliandaji watapenda kuliona nini pohova baridi elafuuia nasema yen ni mshikaji wangu na ilikuwa na shidaki nyacha anatoroka anapanda milima kuzanajuasi hizi pande haraka kama yeye kennyi imaji weunitreita hizo treta Sijisho da yake ni gani koto zaweza kutita kubadikwa uribiwa jina hivyo Apana hapo na tofala jifu si sehemu ulefanya nimi ya trip ilikuwa mzuri nili enjoy lakini sasa unapata bulienda nayaye simzuri Sasa jijika takulipod sasa yaotofiki nisha",
+    "lang": "sw",
+    "checked": false,
+    "kind": "free",
+    "scenario": "Tell someone about a trip you took — where, who with, what happened."
+  },
+  "free-08-160323.wav": {
+    "text": "naa kwa ni hii slo mnasema inafole inafole ikenda hapoadzama mwilisema tungojea jet 15 ikapita mkasema tungojea halloween halloween ikapito sasa unataka tunkojea hadi wenu huu senyani kwanza kwamba yetukwa na dry winder kukasema wajahacha lazima itakfole ya kwambea kutokwa na uresini wenu tu sloho kutakuwa na sloona misi jaye eksperienzi wa uliisama kutakuwa namu na kukasema mpaka ni gojavta hauluwi ni kangojaa hakuna sloofo simili ambio juu zimulianda zivyo sifoli ya sifoli iko lakini wamilion hao haiko Kasa hivyo letha si mimi na mile si mimi la iongonza si mimi inayeleta sikia fagodi inasanima ntizi",
+    "lang": "sw",
+    "checked": false,
+    "kind": "free",
+    "scenario": "Complain about something. Prices, traffic, weather, anything."
+  },
+  "free-09-160804.wav": {
+    "text": "Kilicho hapa ni simu ambayo ni iphone simu nyingine kubwa kubwa hapa ambayo ni samsani Wichita zanzibar hampacti foto kuna chakula cha kiudoba Mhm kuna msiana mrebo mwenye sianga ambaye ananza uvunja kitanda na shavunja ya tangarekie Kuna kijana mtanashayati e ambaye wanatanasayati kulikuli Ambaye Hananga Roho anayezwa bunja roho yako intu so many pieces Hanguyo msichana ambae ana mtaka lakini tena hamtaki Kuna nguo mingi na kitanda kilicho bunjika Ampasuzima kama kukivunja tena Leni mwendawazimu kuna inizungia tama kilishi au kesawa",
+    "lang": "sw",
+    "checked": false,
+    "kind": "free",
+    "scenario": "Describe what is in the room around you right now."
+  },
+  "free-10-161130.wav": {
+    "text": "so na sema fiasa ni bila tako likomani na kampuni kianguka kama wale nvidi imeondasho himeanguka anzi anguka ni shers tu zimerivyusi mmevali mbaliyake maenda chini ya shers barth si watarudi baadu bagtumomo laftaneni business destabilize na kampuni kikufa? Kampuni kukufa hiyo ni wanoderesk za nyumnafafu kwa nchini mkibahi shiasoo it isokia it happens but Shares atamaji kushoni kuwako zata ainaangatakizisha Mianaka ukuwa na kusayakuka ya ukulezwe usikiba siku tu na unapoteku Nishimzi kuna intrasi na ikopo banga ina interest No no no no shares wazimu ukesa yako lazima upona kwa machudisosa kampuni makotea watu umbalawata hawaliuiwa unafanya niidi Ni ya nini. Yes, thank you so much.",
+    "lang": "sw",
+    "checked": false,
+    "kind": "free",
+    "scenario": "Argue for something you believe, as you would with friends."
   }
 }
