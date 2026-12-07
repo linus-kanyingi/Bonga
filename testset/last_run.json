@@ -1,1413 +1,741 @@
 {
-  "when": "2026-12-04 09:26:59",
+  "when": "2026-12-07 15:57:26",
   "models": [
-    "small"
+    "models\\ASR-Swahili-Small-ct2"
   ],
-  "source": "auto",
+  "source": null,
   "beam": 1,
   "fallback": false,
   "clips": {
-    "mia-spa-herring03-00551851.wav": {
-      "reference": "the one en en casa de",
-      "lang": null,
-      "kind": "free",
+    "en-01.wav": {
+      "reference": "Good morning, how did you sleep last night?",
+      "lang": "en",
+      "kind": "read",
       "models": {
-        "small": {
-          "text": "De un mal en casa de...",
-          "seconds": 2.42,
-          "latency": 9.91
-        }
-      }
-    },
-    "mia-spa-herring03-00835430.wav": {
-      "reference": "sí what is it for",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "So what is it for?",
-          "seconds": 1.44,
-          "latency": 4.97
-        }
-      }
-    },
-    "mia-spa-herring03-01013260.wav": {
-      "reference": "round it off to cuánto to nueve",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "¿Van a tener una número de 9?",
-          "seconds": 2.29,
-          "latency": 4.67
-        }
-      }
-    },
-    "mia-spa-herring03-01109471.wav": {
-      "reference": "no tiene que ser un restaurant",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "o no tiene que ser un restaurant.",
-          "seconds": 1.44,
-          "latency": 4.61
-        }
-      }
-    },
-    "mia-spa-herring03-01111476.wav": {
-      "reference": "tú fuiste la que hablaste del restaurant",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Tuve que ver el fuente de la cabalada del resto, ¿no?",
-          "seconds": 1.52,
-          "latency": 4.89
-        }
-      }
-    },
-    "mia-spa-herring03-01126773.wav": {
-      "reference": "yo quiero comerme un hotdog",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "両方分かりません。",
-          "seconds": 1.73,
-          "latency": 5.06
-        }
-      }
-    },
-    "mia-spa-herring03-01138496.wav": {
-      "reference": "yo me comí un hotdog hoy",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Ja, dat is het.",
-          "seconds": 1.37,
-          "latency": 4.58
-        }
-      }
-    },
-    "mia-spa-herring03-01151233.wav": {
-      "reference": "sí el carrito ese de comida trae hotdog",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "¿Sí, carrito ese de comida trae a todo?",
-          "seconds": 2.11,
-          "latency": 5.85
-        }
-      }
-    },
-    "mia-spa-herring03-01163796.wav": {
-      "reference": "y era un no era hotdog",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Era um... Não era rador.",
-          "seconds": 2.18,
-          "latency": 6.25
-        }
-      }
-    },
-    "mia-spa-herring03-01188165.wav": {
-      "reference": "uhhuh pero por la mitad del the hotdog is one dollar",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "pero el problema está dejando y se ha dado un dólar.",
-          "seconds": 3.71,
-          "latency": 5.9
-        }
-      }
-    },
-    "mia-spa-herring03-01192387.wav": {
-      "reference": "y el pan is twenty five cents",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "and plan is 25 cents.",
-          "seconds": 2.55,
-          "latency": 5.51
-        }
-      }
-    },
-    "mia-spa-herring03-01223996.wav": {
-      "reference": "en la esa no era para comerse nada más que el hotdog",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Bila tuh ya. Nambah, enak sih. Nambah. Komersialan makin hado.",
-          "seconds": 3.05,
-          "latency": 5.67
-        }
-      }
-    },
-    "mia-spa-herring03-01469660.wav": {
-      "reference": "ah so vamos so we have to go two times",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Oh, bien, abis itu, tiempo. Jadi kita harus pergi dua kali?",
-          "seconds": 3.4,
-          "latency": 6.36
-        }
-      }
-    },
-    "mia-spa-herring03-01699028.wav": {
-      "reference": "so a qué edad Rupert salió de la casa",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "no, no.",
-          "seconds": 4.63,
-          "latency": 5.39
-        }
-      }
-    },
-    "mia-spa-herring03-01740783.wav": {
-      "reference": "y arriba eso está haciéndole las carticas esas de de pronunciation",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "y arriba de eso está haciéndole las cárticas de proyección.",
-          "seconds": 5.01,
-          "latency": 6.22
-        }
-      }
-    },
-    "mia-spa-herring05-00125934.wav": {
-      "reference": "no pero tal vez consigue un roommate",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "This is the real me.",
-          "seconds": 2.19,
-          "latency": 10.01
-        }
-      }
-    },
-    "mia-spa-herring05-00162848.wav": {
-      "reference": "uhuh pero que estaban tratando de poner el museo como una entidad a parte no",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "pero que estaban tratando de poner el museo como una entidad parte.",
-          "seconds": 4.9,
-          "latency": 6.94
-        }
-      }
-    },
-    "mia-spa-herring05-00517757.wav": {
-      "reference": "tú quieres que te dé las bullet points",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "tú quieres que te dé la bullet points.",
-          "seconds": 2.55,
-          "latency": 6.38
-        }
-      }
-    },
-    "mia-spa-herring05-00758385.wav": {
-      "reference": "bueno ahora tenemos que repensar qué vamos a hacer con los dos mil dólares menos que estamos recibiendo del del income tax",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Bueno, ahora tenemos que revenzar qué vamos a hacer con los $2.000 menos que estamos recibiendo del Lincoln Tax.",
-          "seconds": 8.53,
-          "latency": 6.08
-        }
-      }
-    },
-    "mia-spa-herring05-01559168.wav": {
-      "reference": "y entonces m:hm m:hm",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "",
-          "seconds": 1.42,
-          "latency": 5.3
-        }
-      }
-    },
-    "mia-spa-zeledon01-00024019.wav": {
-      "reference": "necesito un tampon papi",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "",
-          "seconds": 1.13,
-          "latency": 5.89
-        }
-      }
-    },
-    "mia-spa-zeledon01-00027271.wav": {
-      "reference": "y yo con veinte años diciéndole a mi papá que necesito necesito que me dé cinco mil pesos para ir a comprarme una caja de de de tampons pues",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "y yo era con 20 años, decían a mi papá que necesito que me de 5 mil pesos para ir a comprarme una caja de 10 pares.",
-          "seconds": 6.3,
-          "latency": 11.32
-        }
-      }
-    },
-    "mia-spa-zeledon01-00167308.wav": {
-      "reference": "que by the way se vino ilegal",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "que, by the way se vino ilegal.",
-          "seconds": 2.24,
-          "latency": 7.03
-        }
-      }
-    },
-    "mia-spa-zeledon01-00253471.wav": {
-      "reference": "es super crazy mi mamá me cuenta la historia y yo me he quedado así yo",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "It's super crazy.",
-          "seconds": 3.59,
-          "latency": 6.56
-        }
-      }
-    },
-    "mia-spa-zeledon01-00358979.wav": {
-      "reference": "the the first year I wanted to to go back to Venezuela you know",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "The first year I wanted to go back to Venezuela.",
-          "seconds": 2.96,
-          "latency": 8.7
-        }
-      }
-    },
-    "mia-spa-zeledon01-00383234.wav": {
-      "reference": "and in May instead in Venezuela when once you start your career that's gonna be the people you're gonna be for five years together",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "instead in Venezuela when once you start your career that's going to be the people are gonna be for five years together.",
-          "seconds": 6.56,
-          "latency": 16.75
-        }
-      }
-    },
-    "mia-spa-zeledon01-00399729.wav": {
-      "reference": "he graduated in Colombia",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "in Columbia, I believe.",
-          "seconds": 1.43,
-          "latency": 10.22
-        }
-      }
-    },
-    "mia-spa-zeledon01-00401516.wav": {
-      "reference": "and the funny thing is that I was talking to him because I was telling him how different it is you know from Colombia here",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "And the funny thing is that I was talking to him because i will tell them how different it is you know from Columbia here.",
-          "seconds": 5.51,
-          "latency": 12.02
-        }
-      }
-    },
-    "mia-spa-zeledon01-00503239.wav": {
-      "reference": "whereas in you know Colombia Venezuela they're smaller",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "whereas in Colombia, Venezuela they're smaller.",
-          "seconds": 3.16,
-          "latency": 12.13
-        }
-      }
-    },
-    "mia-spa-zeledon01-00519460.wav": {
-      "reference": "where in Colombia or Venezuela you you know just Latin America",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "We're in Columbia, over Venezuela or just Latin America.",
-          "seconds": 3.75,
-          "latency": 22.2
-        }
-      }
-    },
-    "mia-spa-zeledon01-00557552.wav": {
-      "reference": "in Colombia in Venezuela you depend on your parents",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Colombia and Venezuela, you depend on your parents.",
-          "seconds": 2.43,
-          "latency": 8.67
-        }
-      }
-    },
-    "mia-spa-zeledon01-00618065.wav": {
-      "reference": "no ya estaba yo misma así oh my god",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "No, ya está bueno.",
-          "seconds": 2.08,
-          "latency": 8.3
-        }
-      }
-    },
-    "mia-spa-zeledon01-00655904.wav": {
-      "reference": "pero at a different level",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "but at a different level.",
-          "seconds": 1.13,
-          "latency": 8.05
-        }
-      }
-    },
-    "mia-spa-zeledon01-00668084.wav": {
-      "reference": "entonces no es solamente el paperwork",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Entonces no es solamente el paperwork.",
-          "seconds": 1.61,
-          "latency": 7.15
-        }
-      }
-    },
-    "mia-spa-zeledon01-00671807.wav": {
-      "reference": "es you know es safety",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "It's, you know... it is safety.",
-          "seconds": 3.04,
-          "latency": 6.7
-        }
-      }
-    },
-    "mia-spa-zeledon01-00725079.wav": {
-      "reference": "y en ese shift pues yo soy la jefa de la gente que está trabajando allí conmigo",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "y en ese shift, pues yo soy la jefe de la gente que está trabajando ahí conmigo.",
-          "seconds": 3.65,
-          "latency": 6.93
-        }
-      }
-    },
-    "mia-spa-zeledon01-00729417.wav": {
-      "reference": "mira el trabajo es bastante o sea tú creerías que trabajar en Subway oh sí big deal nothing",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Mira, el trabajo es bastante... O sea tú creerías que trabajan en software o si? Beg de dónde atén.",
-          "seconds": 4.98,
-          "latency": 7.49
-        }
-      }
-    },
-    "mia-spa-zeledon01-00740096.wav": {
-      "reference": "haciendo un sándwich limpiando cortando una cebolla nothing",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "haciendo un sandal, limpiando, cortando una cebolla.",
-          "seconds": 3.04,
-          "latency": 7.33
-        }
-      }
-    },
-    "mia-spa-zeledon01-00761475.wav": {
-      "reference": "y no importa el lema éste de aquí de que the customer is always right",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "And it doesn't matter to the customer that they're right.",
-          "seconds": 3.85,
-          "latency": 8.94
-        }
-      }
-    },
-    "mia-spa-zeledon01-00846674.wav": {
-      "reference": "just because it it doesn't happen in every Subway",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "just because it doesn't happen in every subway.",
-          "seconds": 3.23,
-          "latency": 10.13
-        }
-      }
-    },
-    "mia-spa-zeledon01-01006786.wav": {
-      "reference": "but if not there's a million Subways out there",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "But if not, there's a million stuff without them.",
-          "seconds": 2.1,
-          "latency": 29.21
-        }
-      }
-    },
-    "mia-spa-zeledon01-01009163.wav": {
-      "reference": "if you really like Subway you can find another one",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "if he really likes that way you can find another one.",
-          "seconds": 1.82,
-          "latency": 10.45
-        }
-      }
-    },
-    "mia-spa-zeledon01-01049742.wav": {
-      "reference": "uhhuh bueno es verdad",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "hasta que no te toca estar en el primer lugar.",
-          "seconds": 2.27,
-          "latency": 9.6
-        }
-      }
-    },
-    "mia-spa-zeledon01-01052018.wav": {
-      "reference": "sí yo lo sé porque mi yo yo trabajé en un retail store también",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Yo trabajé en Ricton Stewart también.",
-          "seconds": 3.43,
-          "latency": 9.87
-        }
-      }
-    },
-    "mia-spa-zeledon01-01064198.wav": {
-      "reference": "no tengo ni manager que me esté jodiendo",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "No tengo ni manager que me esté jodiendo.",
-          "seconds": 1.88,
-          "latency": 9.5
-        }
-      }
-    },
-    "mia-spa-zeledon01-01066225.wav": {
-      "reference": "ni pelearme con ninguno de los employees porque todos me tienen que respetar pues soy la dueña del lugar también",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Ni pelearme con ninguno de los empleos porque todo me tiene que respetar Porque soy la dueña del lugar también",
-          "seconds": 4.51,
-          "latency": 10.98
-        }
-      }
-    },
-    "mia-spa-zeledon01-01070959.wav": {
-      "reference": "y bueno si tengo problema con un customer también le digo mira",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Y bueno, si tengo un problema con un caso me está a mí le digo, mira.",
-          "seconds": 2.35,
-          "latency": 10.02
-        }
-      }
-    },
-    "mia-spa-zeledon01-01118188.wav": {
-      "reference": "y bueno él ha hecho makeovers a actrices y actores mejicanos colombianos y ahí va",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Bueno, el hecho de hacer makeovers a actrices y actores mexicanos, colombianos...",
-          "seconds": 6.7,
-          "latency": 11.08
-        }
-      }
-    },
-    "mia-spa-zeledon01-01142069.wav": {
-      "reference": "pero el noventa por ciento de los pacientes es puro cash income every day",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Pero el 90% de los pacientes es puro cash income everyday.",
-          "seconds": 4.98,
-          "latency": 9.73
-        }
-      }
-    },
-    "mia-spa-zeledon01-01171304.wav": {
-      "reference": "m:hm sí sí sí",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Ja, ik vind het wel goed.",
-          "seconds": 1.68,
-          "latency": 7.66
-        }
-      }
-    },
-    "mia-spa-zeledon01-01171501.wav": {
-      "reference": "bien educado si tienes que pagar algo no ponen complaint eso lo que tienen que pagar porque tú vas a que te presten un servicio",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "bien, educado. Si tienes que pagar algo no ponen complain eso es lo que tienen que pagar porque tu vas a que te persigue un servicio",
-          "seconds": 6.28,
-          "latency": 5.79
-        }
-      }
-    },
-    "mia-spa-zeledon01-01240582.wav": {
-      "reference": "new money que le llaman",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "New money.",
-          "seconds": 1.44,
-          "latency": 5.18
-        }
-      }
-    },
-    "mia-spa-zeledon01-01245169.wav": {
-      "reference": "pero yo también yo admito que yo que trabajé en un retail store me yo hasta ya me lloraba así de mal de que los clientes lo mal que te tratan",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Pero yo también, me toco y yo trago y voy a trabajar rito solo a mí Y hasta ya me he llorado así de mal De que los clientes lo mal que te tratan",
-          "seconds": 7.5,
-          "latency": 9.25
-        }
-      }
-    },
-    "mia-spa-zeledon01-01346158.wav": {
-      "reference": "y ella después le dijo al al manager le dijo",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "y después le dijo al hermano que le...",
-          "seconds": 1.83,
-          "latency": 5.99
-        }
-      }
-    },
-    "mia-spa-zeledon01-01377726.wav": {
-      "reference": "cada 0vez que salimos cada 0vez que oye el tremendo tip el tremendo o sea porque uno dice dios mío esta gente",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "cada vez que salimos, cada vez que oye el tremendo típico,",
-          "seconds": 5.11,
-          "latency": 5.36
-        }
-      }
-    },
-    "mia-spa-zeledon01-01429783.wav": {
-      "reference": "y customer service a la gente que le toca trabajar en customer service eso es el terror",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "y costumercer es la gente que le toca trabajar con costumercer y eso va a ser caro",
-          "seconds": 3.97,
-          "latency": 6.21
-        }
-      }
-    },
-    "mia-spa-zeledon01-01532722.wav": {
-      "reference": "porque él tiene en vez de por ejemplo contar con como le va el schedule y eso",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "porque en vez de, por ejemplo, contar con cómo vale el schedule y eso.",
-          "seconds": 3.9,
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "How did you sleep last night?",
+          "seconds": 3.66,
           "latency": 5.83
         }
       }
     },
-    "mia-spa-zeledon01-01576815.wav": {
-      "reference": "que by the way es venezolano",
-      "lang": null,
-      "kind": "free",
+    "en-02.wav": {
+      "reference": "Could you help me find the bus station?",
+      "lang": "en",
+      "kind": "read",
       "models": {
-        "small": {
-          "text": "by the way is venezuelano",
-          "seconds": 1.5,
-          "latency": 7.68
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Could you help me find the bastion?",
+          "seconds": 4.14,
+          "latency": 4.28
         }
       }
     },
-    "mia-spa-zeledon01-01630410.wav": {
-      "reference": "tiene varios boutiques aquí y todo",
-      "lang": null,
-      "kind": "free",
+    "en-03.wav": {
+      "reference": "How much does this cost in shillings?",
+      "lang": "en",
+      "kind": "read",
       "models": {
-        "small": {
-          "text": "Têm várias botixas aqui.",
-          "seconds": 1.85,
-          "latency": 5.27
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "How much does it cost in the Philippines?",
+          "seconds": 3.96,
+          "latency": 4.07
         }
       }
     },
-    "mia-spa-zeledon01-01663424.wav": {
-      "reference": "eso fue en el front desk en el reception",
-      "lang": null,
-      "kind": "free",
+    "en-04.wav": {
+      "reference": "I will be there at ten in the morning.",
+      "lang": "en",
+      "kind": "read",
       "models": {
-        "small": {
-          "text": "I'm Sophie Van Nyl and I'll find that skin on reception.",
-          "seconds": 2.36,
-          "latency": 5.17
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "I will be there at the end of the morning.",
+          "seconds": 3.69,
+          "latency": 4.6
         }
       }
     },
-    "mia-spa-zeledon01-01747204.wav": {
-      "reference": "no a mí me dio miedo yo ya estaba preparándome para buscar uno de los fire extinguishers para pegarle un golpe en la cabeza",
-      "lang": null,
-      "kind": "free",
+    "en-05.wav": {
+      "reference": "I don't understand, please repeat that slowly.",
+      "lang": "en",
+      "kind": "read",
       "models": {
-        "small": {
-          "text": "No, a mí me dio miedo. Yo ya estaba preparándome para buscar uno de los fire extinguishers para pegarle un golpe en la cabeza",
-          "seconds": 6.1,
-          "latency": 5.72
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "I don't understand. Play it real quick, that's really...",
+          "seconds": 3.99,
+          "latency": 4.51
         }
       }
     },
-    "mia-spa-zeledon14-00046243.wav": {
-      "reference": "aparte que te da free tickets",
-      "lang": null,
-      "kind": "free",
+    "en-06.wav": {
+      "reference": "The food was delicious, thank you very much.",
+      "lang": "en",
+      "kind": "read",
       "models": {
-        "small": {
-          "text": "Kortiket ya, free ticket.",
-          "seconds": 1.9,
-          "latency": 5.4
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "The food was delicious. Thank you very much.",
+          "seconds": 4.86,
+          "latency": 4.3
         }
       }
     },
-    "mia-spa-zeledon14-00104369.wav": {
-      "reference": "he got married the twenty fourth of Thanksgiving igual que Carla",
-      "lang": null,
-      "kind": "free",
+    "en-07.wav": {
+      "reference": "Can we meet tomorrow evening?",
+      "lang": "en",
+      "kind": "read",
       "models": {
-        "small": {
-          "text": "He got married at the 24th Thanksgiving in Guadgenaya.",
-          "seconds": 4.6,
-          "latency": 7.98
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "We meet tomorrow evening.",
+          "seconds": 3.48,
+          "latency": 4.5
         }
       }
     },
-    "mia-spa-zeledon14-00113100.wav": {
-      "reference": "yeah entonces but he lives in New York",
-      "lang": null,
-      "kind": "free",
+    "en-08.wav": {
+      "reference": "I am hungry and very tired today.",
+      "lang": "en",
+      "kind": "read",
       "models": {
-        "small": {
-          "text": "But he lives in New York.",
-          "seconds": 2.55,
-          "latency": 7.4
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "I am hungry, and very tired today.",
+          "seconds": 4.74,
+          "latency": 4.29
         }
       }
     },
-    "mia-spa-zeledon14-00116179.wav": {
-      "reference": "you can come whenever you want sabes bueno",
-      "lang": null,
+    "free-01-000425.wav": {
+      "reference": "Waa my morning was really slow leo imagine nimeenda meeting hiyo meeting hakuna kitu tumeambiwa ya maana nikakuja nimepika lakini saa hii nimechoka I want to go and sleep infact i think hii recording ni ya mwisho because i'm not really feeling well",
+      "lang": "sw",
       "kind": "free",
       "models": {
-        "small": {
-          "text": "Come whenever you want, so I've been...",
-          "seconds": 1.93,
-          "latency": 11.65
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Wal maimoni mwaziri ilisluo leo imaji ni mianda meeting ya meeting hakuna kitu tumayambiwa ya wamaano ni kakuja nimepika Takini sana hii nimechoka Antagon slipu ina fakta itengere kodi mia mweza bikoz amatri lili feeling wali",
+          "seconds": 27.99,
+          "latency": 5.64
         }
       }
     },
-    "mia-spa-zeledon14-00119254.wav": {
-      "reference": "qué pero igual cuando te mudes todos los fines de semana I'm there",
-      "lang": null,
+    "free-01-141742.wav": {
+      "reference": "How was your morning?.I'm supposed to talk? Yes si ndiyo hii ina nini...okay, mmh aaah? Nafaa ah kusema nini sasa hebu nipatie something to say sasa.Sasa kama leo umeamka ukakunywa nini... Umeee umekunywa breakfast? umm  My morning was good, uum I woke up fine.Nataka uongee kiswahili. oo nimeamka vizuri, haukusema, si niwe unaniambia hapa na nini...mmh, sa niseme, nimeamka vyema, so im supposed, inaskiza kila kitu? eeh inaskiza we ngoja utaona inaweka, nini... inaweka captions hapo,  uum nimeamka vyema, umm, nikaamka  nikakunywa maji moto, halafu nikaanza kufanya assignment yangu eeh aah after kufanya assignment nikakunywa chai yangu.",
+      "lang": "sw",
       "kind": "free",
       "models": {
-        "small": {
-          "text": "Pero igual, como te mueses, todos los fines de semana and there.",
-          "seconds": 2.44,
-          "latency": 11.31
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Hauzi wa mwani.Amsapostu toka? Yasidio ina nimea.Mwa kia? Nafaa kusama ni sasa.Mji katika sana uteketosa. Sata kama leo ugayamaka kwa kunywa wane mbili.Umakunyo breakfast. Mimoning was good, Iwakapa ili.Taka umbekusi wa ili. oo ni mia mka vima suu amesapo inaskiza kila kito inaskiza huja utawala na kwazi inayokani nne inakatafsi wa sapo sefu ni mia Mka Vema ni Kaamka ni Kakunywa maji moto alafu nikazakofanya asainment yangu ya ya ya aftakufanya asemment ni kakunywa chai yangu",
+          "seconds": 55.35,
+          "latency": 16.46
         }
       }
     },
-    "mia-spa-zeledon14-00121687.wav": {
-      "reference": "y si trabajar en en Jetblue boarding pass every weekend",
-      "lang": null,
+    "free-01-154052.wav": {
+      "reference": "Mmh, soo, morning yako imekuaje. Uum imekua poa,mmh, nililiamka Saa mbili? Ehe, Saa mbili kwani ulilala saa ngapi? Uum saa tisa za siku, Ukifanya nini? Nikiwatch tiktok, mmmh, mmh.... Nini hiyo poa ulikua unaona huko? Video za AI, mmh. sina life... Sasa, sasa unasikia poa sasa juu una unatrain AI sasa unasikia poa saa juu umeacha kuona na video za AI... at least i'm contri... na contribute kwa eeh the AI economy can you imagine hadi saa tisa za usiku",
+      "lang": "sw",
       "kind": "free",
       "models": {
-        "small": {
-          "text": "It's a try in J-Blue, but it has every weekend.",
-          "seconds": 3.09,
-          "latency": 6.8
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Ni mfumefu moja yako imekuwa wajah. Ami ya kupo liliangka sambili? Ihe.Sambili kwenye bila la swangaku? Sati sasa siku.Ukifanya miwe. Mkiwaki tukitokta. Ni ni upoliko unaona uvaa.Vidoza yaeai.Hina lae. Sasabu na sikia kuwa juuna unatriini yaeaisaza unaskia vodha za njini tunacha kuwa na videoza yaeae. Hatrice na kwa ntributu kwa yaa yaa ikonumi ni majina disati sanzo msiko",
+          "seconds": 43.32,
+          "latency": 11.83
         }
       }
     },
-    "mia-spa-zeledon14-00156536.wav": {
-      "reference": "pero ya tu aplicaste a Pace",
-      "lang": null,
+    "free-01-224512.wav": {
+      "reference": "My morning was amazing. I had a busy day. I had to do like three classes, I had a meeting, there was no traffic coz i was walking and aah it's good",
+      "lang": "sw",
       "kind": "free",
       "models": {
-        "small": {
-          "text": "Pero tú ya aplicaste text.",
-          "seconds": 1.32,
-          "latency": 6.62
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Mai moni mweza maizengu had a busy day. Had to do like pro classes, had meeting. Dozoto wa fiko za uzioso wa kinga ndaa it's good",
+          "seconds": 14.61,
+          "latency": 5.09
         }
       }
     },
-    "mia-spa-zeledon14-00157761.wav": {
-      "reference": "mandaste el essay o no",
-      "lang": null,
+    "free-02-000503.wav": {
+      "reference": "Basically hii hai ina transcribe audio from audio yenye we haujui to language yenye we unajua.",
+      "lang": "sw",
       "kind": "free",
       "models": {
-        "small": {
-          "text": "¿Mona fea el acaí o no? No.",
-          "seconds": 1.43,
-          "latency": 6.59
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Basically hii ya hai ina transcribe audio la ujwitu la uweja nyua na juu.",
+          "seconds": 13.26,
+          "latency": 4.76
         }
       }
     },
-    "mia-spa-zeledon14-00206240.wav": {
-      "reference": "yo y que la yo me imaginaba a ti con el orange jacket walking down",
-      "lang": null,
+    "free-02-141919.wav": {
+      "reference": "Coz saa tukisema ni Kiswahili itanza kunichanganywa, kiswahili? mmh Tuongee kama nini? just anything, mmmh, kamaaa, nipatie topic, can i say anything? mmmh, Napenda wanyama no ghaai ghaai, do this, can you talk, so",
+      "lang": "sw",
       "kind": "free",
       "models": {
-        "small": {
-          "text": "So I have imagined orange checking walking down.",
-          "seconds": 4.21,
-          "latency": 9.5
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kusatu kisama ni Kiswahili itanzakuni changanywa kiswahili? uhu Twangia kama nene Kasahini Kalala Ni pati ya topeka Kenny si yenidhi Na penda wa nyamo na katika dudhiza kenyoto waksudani",
+          "seconds": 39.57,
+          "latency": 8.11
         }
       }
     },
-    "mia-spa-zeledon14-00414830.wav": {
-      "reference": "pero a Cecilia le dieron visa",
-      "lang": null,
+    "free-02-154222.wav": {
+      "reference": "sasa hii software yetu yenye inaitwa bonga, mmh, ni ya kutranslate any language to any language, mmh, so kama unaongea swahili inaeza transalate  to english to swahili to french to spanish, mmh,  na inafaa kutranslate hata kama unaongea more than one language ,mmh,  so tusemee you want to talk in english na in that english unataka kuongeza maybe words kama za swahili you can be able to do either, na hiyo language ilikue translated from english to swahili to chinese, to yoruba, to whatever language you want .si umeona vile ni kazi rahisi sana? na kikuyu? hata kikuyu ikiwezekana, sindio,  na hii, hii architechture  ikiwork sasa unaweza iapply anywhere, mmh, kazi rahisi sana... limit, i think all of them should have a limit so that it can have a good...sixty seconds...",
+      "lang": "sw",
       "kind": "free",
       "models": {
-        "small": {
-          "text": "Pero ayer el dile de rompeza.",
-          "seconds": 1.55,
-          "latency": 7.63
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "saswa hii soko yetu inayotua bonga ni ya kutranslete n languji tu n languji soka mwana mwangia wa swahili inatanzo yetu to english to swahitu sifranchi to spanish na inafaa kutranslute atakamuna wangianoza ni online ula nguji soto sema yoyote tukoke in english anaineketenglish utaka kuakeza nebbi wasikama za swahili ukambibu iltuzulu heiza na hiyo lagu jiko transmissorytum kufungi inglish kwa surili wa chainese tujuru uchujurubwa kuotea langodwanzo suman vyenipolo kazi sana na kikuyu ya alakikuyu kuelekaana sender ila hii akitacheki wangu sasa unazwayaflae nwe kazi reishi sana libyt tika kushabua walenthefu la walibis wat katika lahal hapo gondes",
+          "seconds": 60.0,
+          "latency": 13.56
         }
       }
     },
-    "mia-spa-zeledon14-00417936.wav": {
-      "reference": "sí she's coming in August",
-      "lang": null,
+    "free-02-224545.wav": {
+      "reference": "Bonga is an up to transcribe audio inaweza kuzungumza Kiswahili ama lugha yoyote.",
+      "lang": "sw",
       "kind": "free",
       "models": {
-        "small": {
-          "text": "She's coming in August.",
-          "seconds": 1.62,
-          "latency": 6.87
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Bonga is an up to transcribe audio inaweza kuzungumza Kiswahili ama lugha yoyote.",
+          "seconds": 13.53,
+          "latency": 5.04
         }
       }
     },
-    "mia-spa-zeledon14-00435908.wav": {
-      "reference": "en mi graduación de high school en mi graduación de todo chama",
-      "lang": null,
+    "free-03-142052.wav": {
+      "reference": "So,enter and? Hii chupa ni pesa ngapi. Aa nilinunua mia sita na hamsini. So unaniuzia how much. Ntakuuzia elfu mbili. Aah me sina hiyo pesa. mimi siezipita, siezipita one thousand. Mwisho ni elfu moja mia nane hamsini. Apana me sina hiyo pesa. Saa utafanya nini customer. itabidi nimekupea kitu ingine. kitu gani? kitu poa yenye utapenda lakini hiyo pesa hapana, utafika mwisho ngapi customer na usinifinye pia me nisikufinye ili  nisitoke soko kesho ili tuwezwe ku ili itasifinyane sana siwezi ongeza hiyo one thousand iko sawa but wacha tuone nitasema aje i think that was a good run,  it was, yes eeh hadi nikajipata nimekuwa mwanabiashara, mwanabiashara  unauza nini?",
+      "lang": "sw",
       "kind": "free",
       "models": {
-        "small": {
-          "text": "en miración de high school, miración de tallo.",
-          "seconds": 2.39,
-          "latency": 7.14
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Sofa,anza end? Hiii chupa ni pesangavi. Aa nilenonomi ya sita na hamsene. Sona ni wazia umaji. Mtakuzia elfu mbili. A misina yeopesa. Nimi? Siri pita Wangauzani. Misho ni elfu moja mia nane hamsene? Apana misinayo pesa. Sautafanya nini kastoma. Kitabini na mikupea kitu injumi. Kitu gani kitu kuwa ya utapenda na kini hiyo pesa wa pana utafika mwisho ngapi kastoma na usinifinyi pia minisikofinyi ili misitoke soko kesho ini tuweza kufingili itusifijane sana siwezi wajesa hiyo watu auza ni kusawa bach chatu wanatosema jeliga za mudra nne tohazi yas hiye adeni kajepata ni uikuwa mwanabiashae rungauza ni mia Mto.",
+          "seconds": 60.0,
+          "latency": 18.54
         }
       }
     },
-    "mia-spa-zeledon14-00476886.wav": {
-      "reference": "porque you are doing everything that she can never do",
-      "lang": null,
+    "free-03-154446.wav": {
+      "reference": "nataka uniuzie hii simu, ni pesa ngapi? first of all hii simu yangu hata haiko for sale, wewe kama unataka kuinunua itabidi umefika bei... na unafanya nini soko kama hauuzi simu? nauza kitu ingine lakini sio simu, me nataka simu,  unataka simu? bei ni pesa ngapi? hii bei yake Si mbaya,si mingi sana hii nipatie tu dola takrimu mia tatu pekee yake, Apana me nitachukua hii na dola ngapi sitini.Dola sitini pelekea nyanya yako. Nyanya yangu ako kenya, mmmmh .Yes.itabidi itabidi umepiga safari guu mosi guu pili. Si ukue muuzaji mwenye dhamani uniuzie vizuri. Ndio nakuambia, Mwisho ni pesa ngapi.Recording will stop on its own.",
+      "lang": "sw",
       "kind": "free",
       "models": {
-        "small": {
-          "text": "because you're doing everything that she could never do.",
-          "seconds": 1.88,
-          "latency": 7.53
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "na taka uniyozia hii simu ni pesangabe faswa walisi miango watahiko fosani o kama wanadaka kuinunui tabiri umefika bii na unafanya nimi soko kama hauzi simu na uze kitumizwe la kineseo simu wi inatakasi ime wandakasi imee beini pesangati aibu yake simba sima ndisa anaini kwa tietudola takrimu mia tatu peki yake Apana milita chukua hii na yalangapi sitimu.Nuna sitimu pelekea nyanayagwa.Nyanyangwa kwa wakokea nyamii.Yes, tabidi kitabidi umepiga safari gumose gupewe.Siti huku ya muzaji mwenye dhamani ni uzia vizuri.Mwisho ni pesa ngapi.Rakudi ngulistopo nitipote.",
+          "seconds": 60.0,
+          "latency": 13.94
         }
       }
     },
-    "mia-spa-zeledon14-00496256.wav": {
-      "reference": "me dieron la visa no sé qué",
-      "lang": null,
+    "free-03-224632.wav": {
+      "reference": "How much is this? Hii ya hamsini ndugu na I don't know Swahili. Ok, this is 50. No,I only have 20. No,just 20. Ok,you can take it.",
+      "lang": "sw",
       "kind": "free",
       "models": {
-        "small": {
-          "text": "e mi dico la visa non si che beva",
-          "seconds": 1.46,
-          "latency": 7.44
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Hini ya msini ndugu na I don't know Swahili. Ok, this is 50. No,I only have 20. No just 20. Ok,you can take it.",
+          "seconds": 27.99,
+          "latency": 5.66
         }
       }
     },
-    "mia-spa-zeledon14-00519627.wav": {
-      "reference": "no lo que pasa es que we got it cheap porque por lo de los dólares",
-      "lang": null,
+    "free-04-142228.wav": {
+      "reference": "Nikitaka kukuja Elm Street kutoka Kwangu naenda aje ama nikitaka kutoka hapa kuenda kwangu hebu nipatie directions unatoka elm street unateremka hadi downtown alafu unapiga corner  unaenda upande wa kushoto ukifika huo upande wa kushoto unayenda fiti mia sita alafu unapanda juu kwa upande wako wa kulia alafu unaona linden street kwa nyumba ya hamsini hapo ndio unaishi",
+      "lang": "sw",
       "kind": "free",
       "models": {
-        "small": {
-          "text": "No, lo que más es que we got it cheap porque... Exacto. Por los de los dólares.",
-          "seconds": 3.44,
-          "latency": 8.07
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Ni kita kakukuja Elm Street kutoka kwa nguna yanda yaji. Ama ni kitaka kutoka pakoa na kumungu nukwetea directions. Unatoka Elm Street unateremka hadi Dauntown alafu unapika kona unaenda upande wa kushoto ukifikamu upande wa Kushoto unaenda fitimia sita alafu unapanda juu kwa upande wako wa kulia alafu unaona linden strait kwa nyumba ya hamsini hapo ndio unaishi",
+          "seconds": 43.26,
+          "latency": 11.34
         }
       }
     },
-    "mia-spa-zeledon14-00564087.wav": {
-      "reference": "I don't have money to send you anymore porque estoy perdiendo",
-      "lang": null,
+    "free-04-154925.wav": {
+      "reference": "unataka kwenda dukani la nani? la mzee kipilipili,  mwenye jicho moja unaenda hivi unaona hivi, unaenda..., straight ni? sraight ni mbele ama ni nini?...unaenda hivyo mbele tuu uum fiti kama mia nane hamsini then alafu unaenda kushoto ukisha enda kushoto unatembea haraka haraka iwezekanavyo kwa takika kama kumi alafu sasa Unaingia kulia kwako alafu sasa utaona doka lake, aaah  rangi ya samawati ndio",
+      "lang": "sw",
       "kind": "free",
       "models": {
-        "small": {
-          "text": "No tengo dinero para venderme porque estoy perdiendo.",
-          "seconds": 3.52,
-          "latency": 6.73
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "unataka kwenda dukani la nane la mzee ipilipili mojicho moja unainda hivi unayondahive unayondaa siti stake ni imbele amani ya nini una enda hivi imbele tu piti kama mia nane hamsini ben alafu unaendakushoto Ukisha enda kushoto unatembea haraka yanachana iwezekanavyo kwa dakika kama kumi alafu sasa unaingia kulia kwako alafu Sasa utawala doka lake rangi ya samawati ndio",
+          "seconds": 60.0,
+          "latency": 11.59
         }
       }
     },
-    "mia-spa-zeledon14-00568279.wav": {
-      "reference": "I I was gonna do un comercial en en en la televisión",
-      "lang": null,
+    "free-04-224721.wav": {
+      "reference": "Unoana vile umesimama hapa kanyaga wa kubwa kubwa hadi kwa ile post ya stima, utaona light hapo chini uende hiyo barabara utaona duka",
+      "lang": "sw",
       "kind": "free",
       "models": {
-        "small": {
-          "text": "a buscar un comercial en la televisión.",
-          "seconds": 5.01,
-          "latency": 6.45
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Uluna vilemesimama hapa kanyaga kubwa kubwa alikoele post ya stima utawana light hapo chini kuwendenaiheba na bara utawa naduka",
+          "seconds": 19.95,
+          "latency": 5.35
         }
       }
     },
-    "mia-spa-zeledon14-00573250.wav": {
-      "reference": "y tuvo que cambiar forty thousand dollars",
-      "lang": null,
+    "free-05-142442.wav": {
+      "reference": "Sasa sijakwambia mushene aaah Tumee enda okay, tumeenda Sioux Falls tukaenda tukanunua unajula zile Biscuit nzinaitwa Crampord nikanunua ambayo ikona Oreo ilikuwa tamu sana halafu tukaenda tukafungua akaunti kwa bank ya Chess kwa sababu hiyo ndio bank mzuri sana Amerika aah.",
+      "lang": "sw",
       "kind": "free",
       "models": {
-        "small": {
-          "text": "i tu ets que he canviat 40.000 nòsties.",
-          "seconds": 1.9,
-          "latency": 6.69
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "sasa si jakoambia mwishene na tumeenda sifols tukayenda tukanunua unajula zile biscuit zinaitwa crampon ni kanunua ambayo ikona ulio ilikuwa tamu sana alafutukaenda tukafungua akaunti kwa bank ya ches kwa sababu hiyo ndobank mzuri sana amerika Hai.",
+          "seconds": 33.21,
+          "latency": 10.5
         }
       }
     },
-    "mia-spa-zeledon14-00584176.wav": {
-      "reference": "okay mama thank very much",
-      "lang": null,
+    "free-05-155305.wav": {
+      "reference": "sijakwambia sijakwambia mushene, you know this rasta man, mmh  mwenye anafanyanga fanyanga hivi kama Bob Mali, mmh,eeh, baadala kufanya kazi qdoba, mmh, uyo msee kazi yake tu ni kupayuka eeh? Hata hanaga adabu mmmh, kazi yake, shida yake ni kupatiana tu stori za jaba na kuambia watu mushene hakuna ,kama gani sasa, aty kama gani? husikii aty alikuwa anaambia watu saa hii yeye hadeal na wakenya, mmh aty ameenda Eritrea, Ethiopia hataki wasichana wa nywele ngumu hehehe na yeye ukimwona hapa hata nywele ziko kwa kichwa yake ni za kukopa, si zake hehehe, afadhali yetu ni ngumu na ni natural, halafu sijui ka ni yeye ama ni dem yake akajipost mmh, then anaambia watu aty ooh im not the one who posted her eeh aty siku hizi whatsapp imeanza kujipost",
+      "lang": "sw",
       "kind": "free",
       "models": {
-        "small": {
-          "text": "Okay, thank you very much.",
-          "seconds": 1.56,
-          "latency": 6.49
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Asija kuambia mwishene nguu Disrasta mafu mwenye nafanyanga fanyanga hivi kama Bob Mali baadala kupanya kazi kiodoba uyo msi ike zike tu ni kupaiuka huh? Hata naisi za tofu kwa ziki ishidaki ni kupatiana tu storiza jaba na inapombea tumusheme hakuna atika magani Nafsikia ilikuwa na mbio watu saa hiyo ya hadir na wakanya Hati ya maenda irritwi ya Idiopia atakiwasichana wa nyele ngumu Naukimuna hapa tanyweziko kwa kitu yake ni za kukopa Tizake hapa dhali yetu ni ngumuna ni natura Uusitika mia amani demyake akajiposti Ven anamdiwa watu hatiki hewe amno the one who posted her Achi siku hizi matafu imeanza kujipwa stwaa tochambeza",
+          "seconds": 60.0,
+          "latency": 18.19
         }
       }
     },
-    "mia-spa-zeledon14-00601964.wav": {
-      "reference": "o sea le depositas los dólares or whatever",
-      "lang": null,
+    "free-05-224806.wav": {
+      "reference": "eeh umeona linda mwananchi karibu inataka kusambaratika",
+      "lang": "sw",
       "kind": "free",
       "models": {
-        "small": {
-          "text": "I mean, it's not worth it. It's just the dollar is her whatever.",
-          "seconds": 2.08,
-          "latency": 6.74
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "ee umeona linda mwanainchi karibu inataka kuhutambaratika",
+          "seconds": 9.36,
+          "latency": 4.89
         }
       }
     },
-    "mia-spa-zeledon14-00678135.wav": {
-      "reference": "qué pero no yo te visito antes de que termine el summer",
-      "lang": null,
+    "free-06-142633.wav": {
+      "reference": "sasa hii project shida yake kubwa sana ni haina data juu sasa unapata kama hii project nafanya ya swahili, swahili yenye mi nafanya ni swahili yenye iko iko mixed mtu anazachanganya akitaka anezai ongea kiswahili ama ane za pia akitaka anaeza switch back to english juu sasa mbona uongee only one language na umekua blessed that you can able to speak lugha more than one ama niaje",
+      "lang": "sw",
       "kind": "free",
       "models": {
-        "small": {
-          "text": "¿Qué? Pero no, yo te visito antes que te miro el samba.",
-          "seconds": 3.25,
-          "latency": 7.63
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Sasa hii projekta shida yake kubwa sana ni haina data juu sasa unapata kama hii projekta nafanya ya sohili enyemi nafanya ni swahili niko ikomikst mtu anazachanganyakitaka anezaiongea kiswahilia maane za pia kitaka anazaswichu bakto inglish juu sassa mbona wangeo only one languji na umekwa blest hat ukaandii bibl to speak lugha moja nwan amani ajib",
+          "seconds": 32.04,
+          "latency": 15.31
         }
       }
     },
-    "mia-spa-zeledon14-00690532.wav": {
-      "reference": "o sea me falta stats dos research methods y psychological social psychology lab y social psychology no sé qué",
-      "lang": null,
+    "free-06-155607.wav": {
+      "reference": "saa mimi kazi yangu nyenya inaniboo ni qdoba si aty spendi, i like working  with katelyn and the rest lakini ikifika jioni nasikia nimeboekanisha unaona hivyo msee itwa purba, Purba anaboo akifika, anaonanga tu anaona tu anataka kuni tumatuma sijuii kama akona childhood trauma yenye akiona dem anataka tu kuu...kumfanyia nini? aah, ile kitu? kumtuma tuma kazi ni kama he is a bully anatry kubully msee na mimi tutakosana siku moja na yeye,eeh,  kwasabuu, sijuangi shida yake inakuanga gani na si me ya pekee yangu so si ati ni mimi pekee yangu.  ni nani mwingine ame complain? wasee wengi including val, aah sijai skia val akicomplain, nani? val si hata walikuwa wamepelekana mbele? stop sasa, mmh aah you one minute to complain about...",
+      "lang": "sw",
       "kind": "free",
       "models": {
-        "small": {
-          "text": "Eu falo das testas dos research methods e do psicológico social psychology lab.",
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "samu mikazi yangi nyingine ni buni kiudoba siaji spendi aileko waki mitikaitlini interest lakini ikifika jioni na sikia nimiboekanisha unanamimu sana itwa purba Purba anabuu akifika ananyunanga toa na una kunitumatuma sijikama akonachaututrauma yenye kionademu anataka tukumu msajani ya nili iletoto kwa kutumatua kazi ni kanakizabuli anachai kuguli msi na mime tutaposaana siku moja na yeye ha? kusabuu sijwengi shida yake inakuangagani na simu ya pekeangu soo siati ni mimi pekee angu mami nyingine ame komplemi wasewingi including val fansi jajia pia wala hikombele nani vansi atualikuwa mepelekana mbele stok sata yao wali miniswa wa play the bounce",
+          "seconds": 60.0,
+          "latency": 18.18
+        }
+      }
+    },
+    "free-06-224838.wav": {
+      "reference": "So right now I'm trying to build this AI and it doesnt have data. Coz there's no like sheng corpus around the  internet for me to train it. So sijui nitafanya nini.",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Sono yao na kutumeta bilge zaaya wa ni dada za data. Kwa la shengokuwa na interneti na mtu torileetu. Soo sijui ni tafanya nini.",
+          "seconds": 17.19,
+          "latency": 5.26
+        }
+      }
+    },
+    "free-07-143329.wav": {
+      "reference": "During the summer nilienda na nikatembea Boston ni kaona hiyo town yao vile inakaa nikapanda boat ride Nika enjoy the city nikachukua basi nikaenda New York. It's a very beautiful place nikatoka huko nikaenda Philladelphia, The places is really nice the city of brotherly love niKarudi, niKarudi Boston pia kuenjoy summer nikaenda new hamphire all in all nilijibamba sana na nilikuwa na summer ambayo iliweza, ilikuwa ya kukata na shoka. NA kisha pia nikarudi na ninatamani pia kurudi tena kisha tuone vile kutaenda",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Jurying the Sama ni lienda na nikata mbeya Boston ni Kaona hiyo taoni au vilainakaa nikapanda Botredi Nika njui the city ni kaa chukua basi ni kaandani New York It's a very beautiful place ni katoka huko ni kaenda Philadelphia the places is really nice the city of brotherly love Ni Karudi, Ni Karudi Boston pia kuenjoo isama ni Kaenda ni Hamshah Olinol nilijibamba sana na nilikuwa na Sama ambayo iliweza ile kuwa kukata na shoka. Nakisha pia ni Karudi na nina tamani pia kuu militana akishatwone vile kuta enda.",
+          "seconds": 46.62,
+          "latency": 10.91
+        }
+      }
+    },
+    "free-07-155919.wav": {
+      "reference": "Tuelienda safari tukaenda badlands, mmh, nikaenda hapa na mshikaji wangu, hebu waeleze kuliendaje, what happend? uliona nini poa huko? baridi, halafu huyu  anasema ye ni mshikaji wangu na alikuwa anashida akiniacha anatoroka anapanda milima coz anajua siezi panda haraka kama yeye can you imagine? eeh huyu ni traitor,  he is a traitor then ako hapo anajifanya fanya anakasirika kasirika  Sijui shida yake ni gani, no no no sitakubali kuharibiwa jina hivyo, Apana, apana, apana ,hii fursa, si useme ulifanya nini? eeh hii trip ilikuwa mzuri nilienjoy lakini sasa unapata ulienda na yeye si mzuri, Sasa imepartial record sasa, mmmh, hiyo topic imeisha",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "kuliona safari tukarenda badlands ni keendefana mshikaji wangu huo eleza kuliendaje watapenda uleonanyini kwa huva Baridi elafuu ya nasema yeni mshikajwango na ilikuwa na shidhaa kiniacha anatoroka anapanda milima kuzaanajuasi hizi pande haraka kama yeye kennyi majin wewe ni traitor hezatreiter Len akoapo anajifanyafanya amekasirika kaskaziri ya sijishida yake ni gani Utozra wujio Kutita kubadhi kuoligwa jina hivyo Apana hapo inatapohala Ni nfoto Susemi ulefanya nimi Trip ilikuwa mzuri nili enjoy lakini sasa unapata bulienda na yeye simzuri Sasa jiji kataku report sasa ya kafiki naisha kutika",
+          "seconds": 60.0,
+          "latency": 17.29
+        }
+      }
+    },
+    "free-07-224915.wav": {
+      "reference": "So  I went to New York.I was alone, I had a blast, I had good time, I saw a lot, this place is beautiful it's just beautiful, And I want to go back again.",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Wawek ni New York, wawek ni kwa yao. Waida blastu na walaimia kutoka. Walisa na kuwa ni. Kuna hivyo hili ya kipadini, hivyo kikaa. Waliwari ubali kwa mbaka.",
+          "seconds": 20.82,
+          "latency": 6.07
+        }
+      }
+    },
+    "free-08-160323.wav": {
+      "reference": "naa kwani hii snow mnasema inafall, inafall ikenda upwards ama? mlisema tungojee date 15 ikapita, mkasema tungojee halloween halloween ikapita sasa unataka tungojee hadi when? mmmh? si ni we nilikua nakwambia kutakua na dry winter, ukasema wacha, aty lazima itafall, nikakwambia kutakua na very little snow fall. saa me nitasema aje kutakuwa na snow na me sijai experience? we ulisema kutakua nayo ukasema mpaka ningoje hadi after halloween nikangojea, hakuna snow fall, si ni we uliniambia juzi mulienda sijui sioux falls mukaona, eeh, sioux falls iko lakini vermillion hao haiko, eeh saa hii weather si mimi nimeile... si mimi naiongoza, si mimi inaileta, sikia famili, hii assignment zii",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "naa kwa ni hii slo mnasema inafolikenda pwadzama mbili Sema Tungojea yetu 15 ikapita mkasema tungoje haluini kapito sasa unataka ntungoje hadi wenu huu senyani kwanza kwambaetwa kuna dry winder mkasema wajahacha lazima itakfole ya kumbeo kutokona uresimu wewe mitu sloho Mtaka mintasema kutakuwa na sloona misi jaye ya experience.Wau uliisama kutakuwana.Una kukatama mpaka ni Gojavu Ta haluwi ni Kangojaa hakuna sloofo.Sini nilambia juu ziliumolienda zivyo sufo liko lakini wamilian haohaiiko.Haa?Haa? Asimu iliyodha si mimi na ile,si mimi na iongono si mimi la iletra.Sikia fagodi?Mhihi.Mhihi Nyosani maantizi.",
+          "seconds": 60.0,
+          "latency": 13.97
+        }
+      }
+    },
+    "free-08-224949.wav": {
+      "reference": "now you want me to complain? kwanza tuanze na ruto huyo msee mazee hapana ametufilisisha  mbaya tuingie sasa prices sasa inflation ndio hiyo, kila, bei kila kitu imepanda, sasa unashangaa kutaendaje na bei ya mafuta bado imepanda lakini kwa barabara bado traffic. unashangaa hawawatu wanatoa ya wapi pesa ya kununua gari umekaa Kwa traffic ndio hizo lights hazipandi kidogo kidogo ndio hiyo mvua, na uko kwa matatu na now you wonder, tutaomoka lini?",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "nao iwanu mtukomplei kwaanza tuanzo inaruto huyo msema nzee na pana ametufu ilisiwisha ambayo twenge sasa prasie sasa inflation ndio hiyo kila kibia kila kitu yanapanda sasa unashangaa kutayenda ajee na habihi ya mafuta badawe mpada la kila kwa warabara badug traffic unashangaha watu wanatoa wakipenga zaikunua gharba Kwa trafik zilizo lights ya zipandi kidovidogo doyuvua Doko kwa matatu na uiwanda tutewa moka linie",
+          "seconds": 47.19,
+          "latency": 11.52
+        }
+      }
+    },
+    "free-09-143811.wav": {
+      "reference": "Saa Hii kwa hii room nataka kwanza kutest nione kama hii microphone inafanya because nataka tufanye with a new kind of device",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Sahiko, Hirum nataka kwa za kutesini yone kama hii mikrofoni nafanya biko zinabakati wafanywe dhadi yao kila ndofu devais.",
+          "seconds": 7.32,
+          "latency": 5.02
+        }
+      }
+    },
+    "free-09-160804.wav": {
+      "reference": "Kilicho hapa ni simu ambayo ni iphone simu nyingine kubwa kubwa hapa ambayo ni samsung which doesnt have a perfect photo, kuna chakula cha qdoba Mhm, kuna msichana mrembo mwenye sianda ambaye anaeza vunja kitanda na ashavunja hata yake,eeh,  Kuna kijana mtanashati, eeeh, ambaye anatana shati kweli kweli, Ambaye Hananga Roho anayeza vunja roho yako into so many pieces. Na huyo msichana ambae anamtaka lakini tena hamtaki, mmh, Kuna nguo mingi na kitanda kilicho vunjika. Ambacho tunataka kukivunja tena.Huyu ni mwendawazimu, kuna, inaitwangwa tarakilishi? imestop, okay sawa perfect",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kilicho hapa ni simu ambayo ni iphone simuingine kubwa kubwa hapa ambayo ni samsani Wichita zanzibar hapa pekto foto kuna chakula cha kiudoba Mhumm kuna msiana mrebo mwenye sianga ambaye anazavunja kitanda na shavunja ya tangareke Kuna kijana mtanasha yake ambaye anatano syaratikulikuwele ambaye Hanangaroo amezo bunja rahuyeko into so many pieces enaguyu msichana ambaye anamtaka lakini itaia na hamtaki kuna nguo mingi na kitanda kilicho bunjika tampas hivyo kwa kibunja tena lini mwenda wazimu kuna inatunga tama kilishi yaoke saa wa",
+          "seconds": 60.0,
+          "latency": 12.92
+        }
+      }
+    },
+    "free-10-143926.wav": {
+      "reference": "nakuambia mimi kama kuna kitu ya huwezi ni convince, hauwezi ni convince juu ya Manchester, Manchester ndio team buda hizo team zingine hizo ni chama hakuna venye team yako aty, mmh watu wanacheza tu ball hakuna hata, hamuezi shinda any cup tournament kazi  yenu tu ni kucheza mpira kucheza mpira lakini hakuna kitu ya maana mnaweza kushinda. Soo team ni jamo team ni Manchester, team ni Manchester, Manchester United na sio Manchester City na ikikuja upande wa izo sport zingine obviously Kenyans are the best in marathon so hatuwezi shida tukisumbuana",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "na kuambia mimi kama kuna kitu hauwezi ni konvinsi hauweze ni konvinsi juya Manchester Manchester Diote Mboda hizo timzingeide hizo nichama hakuna vinyotimiyako hatii watu wanacheza tu bol la kunata muzishinda ene tonamene karine twinikuteza mpira kuteteza mpiro lakini ya kuraki amana manazashida Suu timu ni jambo timu ni Manchester Manchester United nesyo Manchester City pakikujwa mpande wa izosipote zingine obiasi likenya zaadabiosi ni mara tolso hatuguatwezi ishirati kisumbona",
+          "seconds": 41.82,
+          "latency": 12.35
+        }
+      }
+    },
+    "free-10-161130.wav": {
+      "reference": "so unasema shares ni better kuliko money?eeh,  na kampuni kianguka? kama wale wa nvidia imeondasho imeanguka? hajaanguka ni shares tu zimereduce tu nini, uum, value ,value yake imeenda chini ya shares,  but si watarudi bado back to normal  after nini, business imestabilize. na kampuni ikikufa? Kampuni kukufa hiyo ni one of the risk zenye unafaa kuconsider ukibuy shares so, it is okay, it happens, but Shares at a much question ni poa coz hata hainanga taxation. Hapana  me nanaka ukue na pesa yako ukae hapo ukule ndio usikie baas. shares ziko na interest na ikiwa bank haina interest. No no no no shares lazima, pesa yako lazima ukue naya kwa macho juu sasa kampuni unpatia watu ambao hata hawaelewi wanafanya nini. Imeisha? Yes, thank you so much, wacha turun sasa i think that's it",
+      "lang": "sw",
+      "kind": "free",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Soon asemahfia zimbali tako likomani na kampuni kionguka kama uliye nvidi imeondasho himeanguka anzi anguka ni shias tuzimeribius mimi bali yake imeondatini ya shias baadhi si watarudi bado bagtumomo laftanini business destabilize na kampuni kikufa Kampuni kufa hiyo ni wanoderesk zanyi unafaa kukwa nchini mkibahi shiasoo it is okay tafens but she has atamaji kushoni kuwako za kainanga tarifesha Mia alaka upua na kusayaku ukaya ya kulendo usikiba soptu na unapoteku Nishimzi kwa na intrasi na ikawapo banga ine interest no no no no shaz wazimu ukesa yako lazima upua na komachudi sasa kampuni makatia watu ambao hatatawelewi wanafanya niidi Yes, thank you so much.",
+          "seconds": 60.0,
+          "latency": 17.32
+        }
+      }
+    },
+    "market-01.wav": {
+      "reference": "Hii ni ngapi? Hapana, hiyo ni bei ya juu sana.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Hii ni ngapi.Apana hiyo ni bei ajuu sana.",
+          "seconds": 7.44,
+          "latency": 4.7
+        }
+      }
+    },
+    "market-02.wav": {
+      "reference": "Nipe ya mia mbili, nitachukua tatu.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Ni kame ambili nchafuwa tu.",
+          "seconds": 5.43,
+          "latency": 4.27
+        }
+      }
+    },
+    "market-03.wav": {
+      "reference": "Unaweza punguza kidogo? Mimi ni customer wa kawaida.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Uneza napunguzia kidogo, minikastoma waka waida.",
+          "seconds": 7.2,
+          "latency": 4.27
+        }
+      }
+    },
+    "market-04.wav": {
+      "reference": "Nataka kilo mbili za nyanya na vitunguu ya hamsini.",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Nataka kilumbili za nyanya na vituunguia hamsini.",
+          "seconds": 7.38,
+          "latency": 4.31
+        }
+      }
+    },
+    "market-05.wav": {
+      "reference": "Hii mboga ni fresh? Ya jana au ya leo asubuhi?",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Himboggani fresh ya jana au yaliyosubui.",
+          "seconds": 8.55,
+          "latency": 4.44
+        }
+      }
+    },
+    "market-06.wav": {
+      "reference": "Nimebeba mia tano tu, hakuna change hapa?",
+      "lang": "sw",
+      "kind": "read-mixed",
+      "models": {
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Ni mbeba mia tano tu, hakuna chenja apa? Hakuna chenzaapa?",
           "seconds": 6.69,
-          "latency": 7.13
+          "latency": 4.57
         }
       }
     },
-    "mia-spa-zeledon14-00700139.wav": {
-      "reference": "por lo tanto stats dos la tengo que ver para entrar a research methods",
-      "lang": null,
-      "kind": "free",
+    "market-07.wav": {
+      "reference": "Wacha nizunguke kwanza, nitarudi baadaye.",
+      "lang": "sw",
+      "kind": "read-mixed",
       "models": {
-        "small": {
-          "text": "Por lo tanto, estas dos la tengo que ver para entrar al research method.",
-          "seconds": 4.87,
-          "latency": 6.58
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Wacha ni zunguka kuanza, mtarundi baadaye.",
+          "seconds": 4.65,
+          "latency": 4.38
         }
       }
     },
-    "mia-spa-zeledon14-00704975.wav": {
-      "reference": "research methods la tengo que ver para entrar a la otra",
-      "lang": null,
-      "kind": "free",
+    "market-08.wav": {
+      "reference": "Kama utaniuzia elfu moja na mia tano tunamalizana.",
+      "lang": "sw",
+      "kind": "read-mixed",
       "models": {
-        "small": {
-          "text": "y si me haces la toca ver para entrar a la otra",
-          "seconds": 2.57,
-          "latency": 6.79
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kama utanyuzia elfu moja na mia tano tunamali sana.",
+          "seconds": 6.63,
+          "latency": 4.37
         }
       }
     },
-    "mia-spa-zeledon14-00708456.wav": {
-      "reference": "summer a tengo que hacer esa",
-      "lang": null,
-      "kind": "free",
+    "matatu-01.wav": {
+      "reference": "Manze hii mat imejaa, nitasimama tu mpaka Ngara.",
+      "lang": "sw",
+      "kind": "read-mixed",
       "models": {
-        "small": {
-          "text": "Summer A, to Casa de Esa.",
-          "seconds": 1.6,
-          "latency": 6.3
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Maanzai imati imejaa.Mtasimama tumbaka ngara.",
+          "seconds": 6.27,
+          "latency": 4.46
         }
       }
     },
-    "mia-spa-zeledon14-00713570.wav": {
-      "reference": "y summer y august fall tengo que hacer one class",
-      "lang": null,
-      "kind": "free",
+    "matatu-02.wav": {
+      "reference": "Fare ni ngapi mpaka town? Jana ilikuwa hamsini.",
+      "lang": "sw",
+      "kind": "read-mixed",
       "models": {
-        "small": {
-          "text": "each summer, August fall because it's one class.",
-          "seconds": 4.38,
-          "latency": 6.56
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kwa ya ni ngapi mpaka tauni njana ilikuwa msini.",
+          "seconds": 5.73,
+          "latency": 4.43
         }
       }
     },
-    "mia-spa-zeledon14-00720258.wav": {
-      "reference": "pero I'm still gonna apply to",
-      "lang": null,
-      "kind": "free",
+    "matatu-03.wav": {
+      "reference": "Shukisha hapa mbele, hapo kwa hiyo bump.",
+      "lang": "sw",
+      "kind": "read-mixed",
       "models": {
-        "small": {
-          "text": "But I'm still gonna apply too.",
-          "seconds": 1.46,
-          "latency": 7.11
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Hibisho ya pwenda hilo, hapo kwenye Obamke.",
+          "seconds": 5.52,
+          "latency": 4.56
         }
       }
     },
-    "mia-spa-zeledon14-00736703.wav": {
-      "reference": "porque sabes que I got rejected for May",
-      "lang": null,
-      "kind": "free",
+    "matatu-04.wav": {
+      "reference": "Dere punguza speed bwana, hii ni too much.",
+      "lang": "sw",
+      "kind": "read-mixed",
       "models": {
-        "small": {
-          "text": "For a second I got rejected for me.",
-          "seconds": 2.71,
-          "latency": 7.13
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Derepunguza spidwa nao.Hii ni tu machi.",
+          "seconds": 6.66,
+          "latency": 4.52
         }
       }
     },
-    "mia-spa-zeledon14-00741043.wav": {
-      "reference": "Carla and I got rejected",
-      "lang": null,
-      "kind": "free",
+    "matatu-05.wav": {
+      "reference": "Umenipatia change ya kumi tu, nilikupatia mia mbili.",
+      "lang": "sw",
+      "kind": "read-mixed",
       "models": {
-        "small": {
-          "text": "No, I didn't.",
-          "seconds": 1.35,
-          "latency": 6.99
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Umelipatia tinge ya kumi tu inalilikopati yame ambili.",
+          "seconds": 6.15,
+          "latency": 4.63
         }
       }
     },
-    "mia-spa-zeledon14-00916779.wav": {
-      "reference": "no sí es que it's like",
-      "lang": null,
-      "kind": "free",
+    "matatu-06.wav": {
+      "reference": "Hii route inapitia Westlands ama inaenda direct?",
+      "lang": "sw",
+      "kind": "read-mixed",
       "models": {
-        "small": {
-          "text": "No, I'll see. Okay it's like...",
-          "seconds": 2.5,
-          "latency": 6.86
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "kirut ina piti ya wastelance ama ndaye ndaa direkt",
+          "seconds": 6.0,
+          "latency": 4.69
         }
       }
     },
-    "mia-spa-zeledon14-00919269.wav": {
-      "reference": "it was like thirty nine one way and thirty nine back una broma así",
-      "lang": null,
-      "kind": "free",
+    "matatu-07.wav": {
+      "reference": "Beba mzigo yangu carefully, kuna vitu breakable ndani.",
+      "lang": "sw",
+      "kind": "read-mixed",
       "models": {
-        "small": {
-          "text": "It was like 39 one way and then 39 back.",
-          "seconds": 4.42,
-          "latency": 6.64
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Baba mzingo yangu kiafuni kuna vitu breakable ndani.",
+          "seconds": 7.53,
+          "latency": 4.36
         }
       }
     },
-    "mia-spa-zeledon14-01016281.wav": {
-      "reference": "oh no y ella obviamente en tennis shoes",
-      "lang": null,
-      "kind": "free",
+    "matatu-08.wav": {
+      "reference": "Tumekwama hapa nusu saa, si bora nishuke nitembee.",
+      "lang": "sw",
+      "kind": "read-mixed",
       "models": {
-        "small": {
-          "text": "Y ya, obviamente en Chinese music.",
-          "seconds": 2.87,
-          "latency": 6.2
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Tumekuwa maapanosusa si bora ni shuka ni tambae.",
+          "seconds": 5.73,
+          "latency": 2.97
         }
       }
     },
-    "mia-spa-zeledon14-01114417.wav": {
-      "reference": "you went to the life of New York literally",
-      "lang": null,
-      "kind": "free",
+    "sw-01.wav": {
+      "reference": "Habari ya asubuhi, umeamkaje leo?",
+      "lang": "sw",
+      "kind": "read",
       "models": {
-        "small": {
-          "text": "You went to the life of New York, literally.",
-          "seconds": 2.29,
-          "latency": 6.89
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "habari ya asubuhi umeamka ajeleo",
+          "seconds": 4.8,
+          "latency": 1.68
         }
       }
     },
-    "mia-spa-zeledon14-01116676.wav": {
-      "reference": "en vez de los tourist place",
-      "lang": null,
-      "kind": "free",
+    "sw-02.wav": {
+      "reference": "Naomba unisaidie kufika kituo cha basi.",
+      "lang": "sw",
+      "kind": "read",
       "models": {
-        "small": {
-          "text": "Den är med låtor i ett stort.",
-          "seconds": 1.92,
-          "latency": 6.69
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Naomba unisaidie kufika kituo cha basi.",
+          "seconds": 4.89,
+          "latency": 2.09
         }
       }
     },
-    "mia-spa-zeledon14-01128558.wav": {
-      "reference": "así cuál es your second option",
-      "lang": null,
-      "kind": "free",
+    "sw-03.wav": {
+      "reference": "Bei ya hii ni shilingi ngapi?",
+      "lang": "sw",
+      "kind": "read",
       "models": {
-        "small": {
-          "text": "I'll take one of your second options.",
-          "seconds": 2.1,
-          "latency": 6.53
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Bia hii ni shilinga ngapi.",
+          "seconds": 3.27,
+          "latency": 2.54
         }
       }
     },
-    "mia-spa-zeledon14-01293417.wav": {
-      "reference": "pero tú hiciste tours en las universidades",
-      "lang": null,
-      "kind": "free",
+    "sw-04.wav": {
+      "reference": "Nitakuwa hapo saa nne asubuhi.",
+      "lang": "sw",
+      "kind": "read",
       "models": {
-        "small": {
-          "text": "for you to visit us tours and on your website.",
-          "seconds": 2.0,
-          "latency": 6.79
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Nitakuwa hapo sana nne ya subui.",
+          "seconds": 3.75,
+          "latency": 2.54
         }
       }
     },
-    "mia-spa-zeledon14-01410909.wav": {
-      "reference": "sería un credit que me lo tiene que aceptar es FIU",
-      "lang": null,
-      "kind": "free",
+    "sw-05.wav": {
+      "reference": "Sielewi vizuri, tafadhali rudia polepole.",
+      "lang": "sw",
+      "kind": "read",
       "models": {
-        "small": {
-          "text": "ساری آونکھوائر ہے کہ ملدین کا ستار ہے حقیص",
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Sielevi vizuri, gafadhali rudia polepole.",
           "seconds": 4.2,
-          "latency": 7.62
+          "latency": 2.52
         }
       }
     },
-    "mia-spa-zeledon14-01430314.wav": {
-      "reference": "pero te quería ofrecer un salón for yourself",
-      "lang": null,
-      "kind": "free",
+    "sw-06.wav": {
+      "reference": "Chakula kilikuwa kitamu sana, asante.",
+      "lang": "sw",
+      "kind": "read",
       "models": {
-        "small": {
-          "text": "pero te quería expresar un salón.",
-          "seconds": 2.7,
-          "latency": 7.36
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Kakula kilikuwa kitamu sana, Athante.",
+          "seconds": 5.61,
+          "latency": 2.46
         }
       }
     },
-    "mia-spa-zeledon14-01437774.wav": {
-      "reference": "no pero I don't know",
-      "lang": null,
-      "kind": "free",
+    "sw-07.wav": {
+      "reference": "Tunaweza kukutana kesho jioni?",
+      "lang": "sw",
+      "kind": "read",
       "models": {
-        "small": {
-          "text": "No, but I don't know.",
-          "seconds": 1.6,
-          "latency": 6.66
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Tunaweza kukutaa na kesho jioni.",
+          "seconds": 4.92,
+          "latency": 2.51
         }
       }
     },
-    "mia-spa-zeledon14-01451330.wav": {
-      "reference": "porque we're planning to go the whole family",
-      "lang": null,
-      "kind": "free",
+    "sw-08.wav": {
+      "reference": "Nina njaa na nimechoka sana leo.",
+      "lang": "sw",
+      "kind": "read",
       "models": {
-        "small": {
-          "text": "Okay, we're planning to go the whole family.",
-          "seconds": 1.61,
-          "latency": 7.11
-        }
-      }
-    },
-    "mia-spa-zeledon14-01509366.wav": {
-      "reference": "bueno you know what I'm just get a new like you have to get rid of the cat or or I'm not gonna move in",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Well, you know what? I'm just gonna get a new... like You have to be really careful or i am not going",
-          "seconds": 6.18,
-          "latency": 6.99
-        }
-      }
-    },
-    "mia-spa-zeledon14-01520878.wav": {
-      "reference": "mira Mariela nos vamos a tener que get rid of",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Ramina, Ramina. No I'm hot in here. Get ready to...",
-          "seconds": 2.29,
-          "latency": 7.14
-        }
-      }
-    },
-    "mia-spa-zeledon14-01527038.wav": {
-      "reference": "Apolo has to leave",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Από όλο, you have to leave.",
-          "seconds": 4.15,
-          "latency": 6.9
-        }
-      }
-    },
-    "mia-spa-zeledon14-01537841.wav": {
-      "reference": "we have to get rid of Apolo",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "We have to get rid of Apollo.",
-          "seconds": 2.15,
-          "latency": 6.66
-        }
-      }
-    },
-    "mia-spa-zeledon14-01588128.wav": {
-      "reference": "that's not really fair porque si vienen los dos al mismo tiempo your kids don't have where to stay",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "That's not really fair, because if you come at the same time your kids don't have where to stay.",
-          "seconds": 5.0,
-          "latency": 6.29
-        }
-      }
-    },
-    "mia-spa-zeledon14-01593787.wav": {
-      "reference": "entonces my mom's like",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Entonces, a mi mamá me dice...",
-          "seconds": 1.4,
-          "latency": 6.43
-        }
-      }
-    },
-    "mia-spa-zeledon14-01598551.wav": {
-      "reference": "okay let's rent an apartment",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Okay, let's print an apartment.",
-          "seconds": 1.64,
-          "latency": 6.42
-        }
-      }
-    },
-    "mia-spa-zeledon14-01609233.wav": {
-      "reference": "Mariela said that she's gonna leave some time soon",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "I said that she was going to leave sometimes soon.",
-          "seconds": 2.71,
-          "latency": 6.59
-        }
-      }
-    },
-    "mia-spa-zeledon14-01611789.wav": {
-      "reference": "so they're waiting for her to que se vaya de la casa para que they move in",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "So they're waiting for her to go home so that she can move in.",
-          "seconds": 6.39,
-          "latency": 6.57
-        }
-      }
-    },
-    "mia-spa-zeledon14-01627451.wav": {
-      "reference": "everywhere they go se tiene que llevar a la niñera",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Everywhere they go, you just have to get the money.",
-          "seconds": 2.6,
-          "latency": 7.08
-        }
-      }
-    },
-    "mia-spa-zeledon14-01630037.wav": {
-      "reference": "porque la niñera vive ahí con él twenty four seven entonces",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "con la niñera Viva y el 24-7.",
-          "seconds": 4.47,
-          "latency": 6.9
-        }
-      }
-    },
-    "mia-spa-zeledon14-01650445.wav": {
-      "reference": "no yo sí estoy de acuerdo porque siento que mi primo ha madurado in some aspects con ella",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "No, yo estoy de acuerdo porque siento que mi primo ha madurado en ese aspecto con ella.",
-          "seconds": 5.25,
-          "latency": 6.96
-        }
-      }
-    },
-    "mia-spa-zeledon14-01879455.wav": {
-      "reference": "maybe porque ya le han dicho pues",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Me vi porque ya le han dicho.",
-          "seconds": 2.49,
-          "latency": 6.8
-        }
-      }
-    },
-    "mia-spa-zeledon14-01890885.wav": {
-      "reference": "I'm not saying porque pareciera interesada or whatever",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "I'm nothing because it's interesting or whatever.",
-          "seconds": 3.81,
-          "latency": 6.43
-        }
-      }
-    },
-    "mia-spa-zeledon14-01948646.wav": {
-      "reference": "qué es todo un un un negrito todo pimp",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "It was a long time ago. So, it's been about two years now.",
-          "seconds": 3.31,
-          "latency": 6.72
-        }
-      }
-    },
-    "mia-spa-zeledon14-01967252.wav": {
-      "reference": "I'm not gonna go porque I don't like it",
-      "lang": null,
-      "kind": "free",
-      "models": {
-        "small": {
-          "text": "Yeah, I'm not gonna go book. I don't like it.",
-          "seconds": 1.96,
-          "latency": 7.67
+        "models\\ASR-Swahili-Small-ct2": {
+          "text": "Ninanjaa na nimechoka sana leo.",
+          "seconds": 4.98,
+          "latency": 2.48
         }
       }
     }
