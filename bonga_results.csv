@@ -1,0 +1,55 @@
+﻿experiment,row,measure,value,nearby_text
+Datasets used,FLEURS,Role in this project,Read-speech backbone; cross-language comparison on matched content,Public corpora used in the measurements reported below:
+Datasets used,FLEURS,Amount used,"240 clips (es, sw, hi, ne)",Public corpora used in the measurements reported below:
+Datasets used,KenSpeech,Role in this project,"Kenyan Swahili, read and broadcast register",Public corpora used in the measurements reported below:
+Datasets used,KenSpeech,Amount used,"114 clips, speaker-disjoint",Public corpora used in the measurements reported below:
+Datasets used,Bangor Miami,Role in this project,"Spanish–English bilingual conversation, with per-word language labels",Public corpora used in the measurements reported below:
+Datasets used,Bangor Miami,Amount used,"117 audio clips (5 speakers); 30,019 labelled utterances",Public corpora used in the measurements reported below:
+Datasets used,FLORES-200,Role in this project,Parallel English reference text for translation scoring,Public corpora used in the measurements reported below:
+Datasets used,FLORES-200,Amount used,aligned to every FLEURS clip by sentence id,Public corpora used in the measurements reported below:
+Datasets used,JamPatoisNLI,Role in this project,Jamaican Patois text only; no speech audio,Public corpora used in the measurements reported below:
+Datasets used,JamPatoisNLI,Amount used,650 sentence pairs,Public corpora used in the measurements reported below:
+In-house recordings,"Swahili, read",Clips,8,"In-house recordings, used for the register comparison:"
+In-house recordings,"Swahili, read",Role,monolingual baseline,"In-house recordings, used for the register comparison:"
+In-house recordings,"English, read",Clips,8,"In-house recordings, used for the register comparison:"
+In-house recordings,"English, read",Role,monolingual baseline,"In-house recordings, used for the register comparison:"
+In-house recordings,"Swahili–English, read code-switched",Clips,16,"In-house recordings, used for the register comparison:"
+In-house recordings,"Swahili–English, read code-switched",Role,"language mixing, register held constant","In-house recordings, used for the register comparison:"
+In-house recordings,"Swahili–English, spontaneous",Clips,10,"In-house recordings, used for the register comparison:"
+In-house recordings,"Swahili–English, spontaneous",Role,register varied,"In-house recordings, used for the register comparison:"
+In-house recordings,Total,Clips,42,"In-house recordings, used for the register comparison:"
+Experiment 2 — register and code-switching,"Read, monolingual",n,16,We evaluated all 42 in-house Swahili–English clips and compared recognition errors with translation similarity.
+Experiment 2 — register and code-switching,"Read, monolingual",WER,30.0%,We evaluated all 42 in-house Swahili–English clips and compared recognition errors with translation similarity.
+Experiment 2 — register and code-switching,"Read, monolingual",Meaning kept,71.3%,We evaluated all 42 in-house Swahili–English clips and compared recognition errors with translation similarity.
+Experiment 2 — register and code-switching,"Read, code-switched",n,16,We evaluated all 42 in-house Swahili–English clips and compared recognition errors with translation similarity.
+Experiment 2 — register and code-switching,"Read, code-switched",WER,71.4%,We evaluated all 42 in-house Swahili–English clips and compared recognition errors with translation similarity.
+Experiment 2 — register and code-switching,"Read, code-switched",Meaning kept,32.3%,We evaluated all 42 in-house Swahili–English clips and compared recognition errors with translation similarity.
+Experiment 2 — register and code-switching,Spontaneous,n,10,We evaluated all 42 in-house Swahili–English clips and compared recognition errors with translation similarity.
+Experiment 2 — register and code-switching,Spontaneous,WER,46.6%,We evaluated all 42 in-house Swahili–English clips and compared recognition errors with translation similarity.
+Experiment 2 — register and code-switching,Spontaneous,Meaning kept,60.0%,We evaluated all 42 in-house Swahili–English clips and compared recognition errors with translation similarity.
+Experiment 2 — register and code-switching,All clips,n,42,We evaluated all 42 in-house Swahili–English clips and compared recognition errors with translation similarity.
+Experiment 2 — register and code-switching,All clips,WER,49.7%,We evaluated all 42 in-house Swahili–English clips and compared recognition errors with translation similarity.
+Experiment 2 — register and code-switching,All clips,Meaning kept,53.8%,We evaluated all 42 in-house Swahili–English clips and compared recognition errors with translation similarity.
+Experiment 3 — read vs spontaneous,"Spanish, read (FLEURS)",Clips,60,We used the same speech recognizer to compare 60 read Spanish clips from FLEURS with 117 spontaneous Spanish–English clips from Bangor Miami
+Experiment 3 — read vs spontaneous,"Spanish, read (FLEURS)",WER,6.9%,We used the same speech recognizer to compare 60 read Spanish clips from FLEURS with 117 spontaneous Spanish–English clips from Bangor Miami
+Experiment 3 — read vs spontaneous,"Spanish–English, spontaneous code-switched (Bangor Miami)",Clips,117,We used the same speech recognizer to compare 60 read Spanish clips from FLEURS with 117 spontaneous Spanish–English clips from Bangor Miami
+Experiment 3 — read vs spontaneous,"Spanish–English, spontaneous code-switched (Bangor Miami)",WER,54.1%,We used the same speech recognizer to compare 60 read Spanish clips from FLEURS with 117 spontaneous Spanish–English clips from Bangor Miami
+Experiment 4 — pinning the spoken language,Pin Spanish,WER,67.0%,Forcing Spanish caused Whisper to turn some embedded English speech into Spanish rather than transcribing the original words. Letting the mo
+Experiment 4 — pinning the spoken language,Pin nothing; detect per clip,WER,59.0%,Forcing Spanish caused Whisper to turn some embedded English speech into Spanish rather than transcribing the original words. Letting the mo
+Experiment 4 — pinning the spoken language,"Constrain to {Spanish, English}; decide per utterance",WER,54.1%,Forcing Spanish caused Whisper to turn some embedded English speech into Spanish rather than transcribing the original words. Letting the mo
+"Experiment 5 — span detector, old rule vs new",Word accuracy (baseline 97.5%),Original rule,97.8%,"We then replaced the decision rule. Two things were wrong with it. The word-level scan used the language detector&apos;s own segmenter, whic"
+"Experiment 5 — span detector, old rule vs new",Word accuracy (baseline 97.5%),Replaced rule,98.2%,"We then replaced the decision rule. Two things were wrong with it. The word-level scan used the language detector&apos;s own segmenter, whic"
+"Experiment 5 — span detector, old rule vs new",Embedded words labelled correctly,Original rule,43.1%,"We then replaced the decision rule. Two things were wrong with it. The word-level scan used the language detector&apos;s own segmenter, whic"
+"Experiment 5 — span detector, old rule vs new",Embedded words labelled correctly,Replaced rule,57.7%,"We then replaced the decision rule. Two things were wrong with it. The word-level scan used the language detector&apos;s own segmenter, whic"
+"Experiment 5 — span detector, old rule vs new",Code-switched utterances detected,Original rule,22.8%,"We then replaced the decision rule. Two things were wrong with it. The word-level scan used the language detector&apos;s own segmenter, whic"
+"Experiment 5 — span detector, old rule vs new",Code-switched utterances detected,Replaced rule,68.1%,"We then replaced the decision rule. Two things were wrong with it. The word-level scan used the language detector&apos;s own segmenter, whic"
+"Experiment 5 — span detector, old rule vs new",Monolingual utterances left whole,Original rule,99.3%,"We then replaced the decision rule. Two things were wrong with it. The word-level scan used the language detector&apos;s own segmenter, whic"
+"Experiment 5 — span detector, old rule vs new",Monolingual utterances left whole,Replaced rule,97.1%,"We then replaced the decision rule. Two things were wrong with it. The word-level scan used the language detector&apos;s own segmenter, whic"
+Experiment 6 — translation ceiling,Spanish,Translation ceiling (chrF),61.8%,"To separate translation from recognition, we gave NLLB the correct human transcripts from FLEURS and measured its translation similarity aga"
+Experiment 6 — translation ceiling,Swahili,Translation ceiling (chrF),60.8%,"To separate translation from recognition, we gave NLLB the correct human transcripts from FLEURS and measured its translation similarity aga"
+Experiment 6 — translation ceiling,Hindi,Translation ceiling (chrF),64.2%,"To separate translation from recognition, we gave NLLB the correct human transcripts from FLEURS and measured its translation similarity aga"
+Experiment 6 — translation ceiling,Nepali,Translation ceiling (chrF),62.3%,"To separate translation from recognition, we gave NLLB the correct human transcripts from FLEURS and measured its translation similarity aga"
+"Experiment 7 — end to end, before and after the detector change",Before the detector change,WER,54.1%,Experiment 5 measured language labelling on text. The question that matters for the product is whether the improvement survives translation 
+"Experiment 7 — end to end, before and after the detector change",Before the detector change,Meaning kept,52.7%,Experiment 5 measured language labelling on text. The question that matters for the product is whether the improvement survives translation 
+"Experiment 7 — end to end, before and after the detector change",After,WER,51.2%,Experiment 5 measured language labelling on text. The question that matters for the product is whether the improvement survives translation 
+"Experiment 7 — end to end, before and after the detector change",After,Meaning kept,52.8%,Experiment 5 measured language labelling on text. The question that matters for the product is whether the improvement survives translation 
