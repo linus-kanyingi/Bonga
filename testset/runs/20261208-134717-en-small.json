@@ -1,0 +1,695 @@
+{
+  "when": "2026-12-08 13:47:17",
+  "models": [
+    "small"
+  ],
+  "source": null,
+  "beam": 1,
+  "fallback": false,
+  "clips": {
+    "patwa-01.wav": {
+      "reference": "Di ppl dem pan di road nuh have no weh a go. I need to come off the road. Mi presha",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "The people in Panirut have no ego. We need to come after the Ruit with pressure",
+          "seconds": 8.3,
+          "latency": 10.35
+        }
+      }
+    },
+    "patwa-02.wav": {
+      "reference": "A cyaa my madda alone use to pack up clothes wah mi naw wear and give them weh WITHOUT CONSULTING ME.",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "I came here with my mother and used to pack up clothes on me now wear and get them wet without consulting me.",
+          "seconds": 7.87,
+          "latency": 4.27
+        }
+      }
+    },
+    "patwa-03.wav": {
+      "reference": "then it look like mi haffi go start mek patty!! a patty and fruits this child wah eat alone",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Then it looked like Miafego start make patty a patting her fruits this child one eat alone",
+          "seconds": 7.1,
+          "latency": 3.99
+        }
+      }
+    },
+    "patwa-04.wav": {
+      "reference": "Cyah believe Sting nuh keep again, is like all a di nice tings dem stop gwan when mi finally reach of age",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Kiya and Belief's thing not keep again. It is like all the nice things them stop going when we finally reach our VH",
+          "seconds": 9.41,
+          "latency": 5.29
+        }
+      }
+    },
+    "patwa-05.wav": {
+      "reference": "All now mi nuh reach inna the portmore cinema. Need fi make the trod one of these days.",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "I'll know me in the region that put more cinema need for make a try on these days",
+          "seconds": 7.79,
+          "latency": 3.76
+        }
+      }
+    },
+    "patwa-06.wav": {
+      "reference": "2 movies mi watch since I got home. Mi have the people dem work fi do innuh.",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Two more for my since ritual. They have the people and walk for doing it",
+          "seconds": 6.51,
+          "latency": 4.66
+        }
+      }
+    },
+    "patwa-07.wav": {
+      "reference": "Mi waah some taste good food weh nah go bruck me but me nuh waah nuh rice. Mi nah go sleep early fi work again. Mi aguh miss all the good stuff",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "I want some taste good food and I broke my butt. I don't wanna rice Me now go sleep early for work again. May I commis all the good stuff?",
+          "seconds": 10.6,
+          "latency": 4.11
+        }
+      }
+    },
+    "patwa-08.wav": {
+      "reference": "Wi cyaa watch weh everybody else a do. Just haffi do yuh thing and mek dem see it. Carnival a keep inna July and all now me cyaa see dem seh ntn bout Rio",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "We can't watch where everybody else are doing. Just have to do your thing and make them see it Can if I like keeping a Julyan all know making us see them say nothing more real",
+          "seconds": 10.94,
+          "latency": 4.1
+        }
+      }
+    },
+    "patwa-09.wav": {
+      "reference": "Mi nuh like beg people favors. Not even mi parents. Either mi dweet miself or mah guh pay someone but beg? Nope. Not even inna mi dreams mi can afford MacBook.",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Me and I like big people favor not even parents either me do it myself or Michael P. Smaddy bought big No, that evening on my dreams making a footmark book",
+          "seconds": 11.97,
+          "latency": 4.47
+        }
+      }
+    },
+    "patwa-10.wav": {
+      "reference": "Why squaddie even bother wid di mask?  It ah hold up him chin but nah offer no protection whatsoever. All ah mi fren dem ah lose weight and mi ah ketch it",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Why is quite even bother with the mask? It all up him chin but not for no protection whatsoever I'll unfriend them and lose weight and may catch it",
+          "seconds": 11.03,
+          "latency": 4.08
+        }
+      }
+    },
+    "patwa-11.wav": {
+      "reference": "One time me used to kill up mi self fi buy shoes and clothes fi christmus and now mi juss deh yah. Mi stop buy clothes but food inna mi house.",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "One time used to kill up myself for buying shoes and clothes for Christmas and now I'm just there. I start by clothes but food and amuse",
+          "seconds": 8.64,
+          "latency": 3.91
+        }
+      }
+    },
+    "patwa-12.wav": {
+      "reference": "Mi nuh know if a how UTech teach it or what, but mi hate SQL and cyah use it fi save mi life. cyah wake early fi go wuk fi save my life",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "I know how you teach it to our but we hate SQL and can't use if they save my life Can wake up early for go off a save my life",
+          "seconds": 10.52,
+          "latency": 4.0
+        }
+      }
+    },
+    "patwa-13.wav": {
+      "reference": "Rain a fall and mi bruk mi neck go tek up mi clothes. As mi come inside rain stop and sun come out. Wen rain fall, or Parson sick, me son Uriah preach!",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Reena fall on my block minute go take up my clothes as my come inside rain stop our son promote when rain fall Our pass and seek miss on you right preach",
+          "seconds": 11.2,
+          "latency": 4.09
+        }
+      }
+    },
+    "patwa-14.wav": {
+      "reference": "Flow just di same, can't believe mi a say dis, but WhatsApp calling a get better dan digicel n flow to how dem get horrible. Look how long dem fi fix dis",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Flow adjust the CM. Can't believe me I said this but what's up Kyle and I get better than digital flow to hold them get horrible look how long dem fix this",
+          "seconds": 10.69,
+          "latency": 4.03
+        }
+      }
+    },
+    "patwa-15.wav": {
+      "reference": "If somebody Nuh inna yuh dem just nuh inna yuh. Doe try force dem fi feel otherwise. Man dem a force di rae dem fi like dem.",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "If somebody know you now, then just know you. Do try force them to feel otherwise Man never tried forced to rate them for like them",
+          "seconds": 9.32,
+          "latency": 3.91
+        }
+      }
+    },
+    "patwa-16.wav": {
+      "reference": "Next time you see the Salvation Army pan juss mek sure you remember wen u did need help and drop extra inna it.",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Next time you see the Salvation Army pun, just make sure you remember when You didn't need help and drop extra night.",
+          "seconds": 8.81,
+          "latency": 3.73
+        }
+      }
+    },
+    "patwa-17.wav": {
+      "reference": "Mi just realize seh play station prices dem a guh up. Crazy inna dis yah economy. Also, Unuh realize seh cake sales deh in a competition wid KFC prices?",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "I just realized the PlayStation prices them a go up crazy in a decision economy Also, when realize a key excels there competition with KFC prices",
+          "seconds": 11.03,
+          "latency": 3.99
+        }
+      }
+    },
+    "patwa-18.wav": {
+      "reference": "Waking up pon mi hillside inna Mobay wid likkle cool breeze a beat me. Nothing nuh beat dat. October basically finished. Not one Christmus breeze mi nuh feel yet. I'm concerned.",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Waking up on the middle side and I'm obeyed with a cold breeze that beat me. Nothing no beat that October basically finished not one Christmas breeze men are feeling it, I am concerned",
+          "seconds": 11.88,
+          "latency": 4.37
+        }
+      }
+    },
+    "patwa-19.wav": {
+      "reference": "As you get a likkle wuk and start mek a little money, your parents start fi tell yuh how fi spend YOUR money. Me nuh mek nuh money fi 2020 n I feel a way",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "As you get a little more money, your parents start to tell you how to spend your money. I don't make no money for 2020 and feel that way!",
+          "seconds": 9.83,
+          "latency": 8.92
+        }
+      }
+    },
+    "patwa-20.wav": {
+      "reference": "Mi cya play pool inna real life and mi cya play it pon mi phone. Mi just never mek fi learn how fi play pool den",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "I can play pool in a real life and I can play it on my phone. But just never make for learn or if you play pool then",
+          "seconds": 8.47,
+          "latency": 3.95
+        }
+      }
+    },
+    "patwa-21.wav": {
+      "reference": "A better mi did watch Madrid than Man U play todeh, Man U a kill mi vibe weekly of late. Sleep all did a kill mi, shoulda just guh a mi bed",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "I bet I made it watch my dream down money you play today. Money will kill me, vibe weekly off late. Sleep all day to kill me. Should have just gone a bit.",
+          "seconds": 10.86,
+          "latency": 4.43
+        }
+      }
+    },
+    "patwa-22.wav": {
+      "reference": "And if dem tek everything and all mi have a mi breath , mi happy same way. At di end a di day life a di most important ting.",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "And if them take everything I'll have on my bread. May happy see you, my dear. At the end of day life are the most important thing.",
+          "seconds": 10.17,
+          "latency": 4.08
+        }
+      }
+    },
+    "patwa-23.wav": {
+      "reference": "Mi nah lie still enuh. Mi know Chelsea did aguh lose todeh but, jah know, di banters and di insults are too much now. Nah lie, mi well nervous fi di next match",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "I know that I lost to the both of them but I still know that I'm not going to lose to them. The bandas and the insults are too much now, Now I like my will nervous for next match",
+          "seconds": 12.05,
+          "latency": 4.18
+        }
+      }
+    },
+    "patwa-24.wav": {
+      "reference": "From mi likkle mi tell mi self seh me have a plan. Mi wah famous like ninja man, mi wah rich like buju banton. Suh everday mi build 17 song",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "From me, the committee of myself may have a plan. More fee more slight ninja man More reach like Bujuban tan So everyday maybe 17 song",
+          "seconds": 11.11,
+          "latency": 3.93
+        }
+      }
+    },
+    "patwa-25.wav": {
+      "reference": "Church start at 10.30 and mi deh yah drink tea and scroll. Just wa ketch di sermon still. Dah preacher deh a di best",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Church start at 10 30 am a day I drink tea and a scroll Just want to catch the sir one still. I preach any other bis",
+          "seconds": 9.92,
+          "latency": 3.79
+        }
+      }
+    },
+    "patwa-26.wav": {
+      "reference": "Pay day a Thursday, if mi nuh get ntn by Friday, or Monday di latest, a problem! If a one thing me nuh ramp bout a my pay",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Peer the a Thursday if I'm gonna get nothing by Friday or Monday the latest a problem If are wanting me to ramp boat on my pee",
+          "seconds": 10.94,
+          "latency": 3.75
+        }
+      }
+    },
+    "patwa-27.wav": {
+      "reference": "Mi nah tek da bus ya ever again. There is no reason why mi fi a get toss up like raw veg and squeeze up like sardine",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Mina take that bus ever again. There is no reason why Mithia get toss up like ravage and squeeze up likes Ardine",
+          "seconds": 9.58,
+          "latency": 3.76
+        }
+      }
+    },
+    "patwa-28.wav": {
+      "reference": "Mi realize seh mi life way better than me acknowledge ,so today, even wid everything else a gwaan, mi aguh pause fi show mi gratitude.",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "I realized that my life is way better than what I know. So today, even with everything else gone I have the power to show you my gratitude",
+          "seconds": 9.66,
+          "latency": 3.96
+        }
+      }
+    },
+    "patwa-29.wav": {
+      "reference": "Mi tek one likkle blink and di place dark. Dis daylight saving thing nuh mek nuh sense, cause wen a summa, di sun out til all 9 o clock",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "I take one lick of blink on the place dark this deal. I'd see everything no medicine Cause when a summer the sun out till all nine o'clock",
+          "seconds": 11.11,
+          "latency": 3.88
+        }
+      }
+    },
+    "patwa-30.wav": {
+      "reference": "Sometime mi affi wanda if jamaican people have sense. Anuh one man dat mi just see outta door wid a goat inna him passenger seat",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Sometimes I have a wonder if Jamaican people have since and no one man that may just see what they do with a goat in their passenger seat.",
+          "seconds": 9.15,
+          "latency": 3.84
+        }
+      }
+    },
+    "patwa-31.wav": {
+      "reference": "Can call it seh covid basically done now. Glad all mi nuh ketch it inuh cause If you haffi call UHWI fi save your life, just know seh a it that",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Can call it a COVID basically done now. Glad I'll be able to catch you tonight, cause if ya have a call UHWFC of your life just know say I hit that",
+          "seconds": 10.69,
+          "latency": 4.37
+        }
+      }
+    },
+    "patwa-32.wav": {
+      "reference": "Jamaica a nuff up them-self inna caricom business and nah benefit. Nuh see the sense being in a group then. Being humble nuh mean seh yuh fi mek people tek step a yuh!.",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Jamaica enough up themselves in a carry-on business and not benefit. Not so decent being in that group then, Being humble nor mean to you if it make people take step higher",
+          "seconds": 11.37,
+          "latency": 4.12
+        }
+      }
+    },
+    "patwa-33.wav": {
+      "reference": "Everything and everyone ago annoy me right now. Bes me stay to miself fi the res ah the night cause dem people yah mek mi head chip a come a talk bout man bruk",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Everything and everyone are gone I am right now. Best misdeed to myself for the rest of the night cause them people that met me had chipa come atop my top bow man brook",
+          "seconds": 10.43,
+          "latency": 4.08
+        }
+      }
+    },
+    "patwa-34.wav": {
+      "reference": "Me grudge yuh. Hear seh u spend 3 days a di hotel last month, and all guh farin weh day. Mi couldn’t even tell when a di last time mi foot touch sand much less water n di beach deh right round deh suh.",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "me grudjo here is a spin tree the other hotel last month and I'll go firing with you but could even tell one of the last time who touched sand much less water on the beach there right round this",
+          "seconds": 13.16,
+          "latency": 4.24
+        }
+      }
+    },
+    "patwa-35.wav": {
+      "reference": "One night, mi an mi cousin jim screechie outta d house fi guh party, wen wi comeback, a mummy dat a wait pon wi wid di belt",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "One night, me and my cousin James Creechy go to the house figure party. When we come back a mummy that I will be with the belt",
+          "seconds": 9.58,
+          "latency": 3.89
+        }
+      }
+    },
+    "patwa-36.wav": {
+      "reference": "Maybe mi fi mek a burner account. mi nuh brave enough fi seh wah me wah seh wid me chest woulda tell unuh fi stop make people diss unnuh and come back and seh sorry. Dem a go dweet again",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Me a bit me if you make a burner account When I breathe enough it's all more I sell with my chess Without telling off is that make people this one on comeback can't say sorry Then i'll go do it again",
+          "seconds": 11.37,
+          "latency": 4.1
+        }
+      }
+    },
+    "patwa-37.wav": {
+      "reference": "Mi feel seh people very vindictive and nuh wa see yuh prosper, that is not how it should be but a wul heep a badmind people deh round di place",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "It feels like people very vindictive and not want to see a prosper. That is, now how it should be what I will eat for badmine people around the place.",
+          "seconds": 9.58,
+          "latency": 3.97
+        }
+      }
+    },
+    "patwa-38.wav": {
+      "reference": "Some insensitive people inna dis a world yah yuh would ah swear dem nuh have a soul. If mi did a  Kyle, mi woulda lef come back a mi yaad and play inna di local league",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Some insensitive people in the world are going to swear them never saw. If Medida Kyle, mother left combo came here and played at the local league",
+          "seconds": 10.6,
+          "latency": 3.87
+        }
+      }
+    },
+    "patwa-39.wav": {
+      "reference": "Me turn of the notification fi facebook and yet them still fine way fi me mek people birthday pop up on the phone same way. Swear dem people yah control everything",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Turn off the notification for Facebook and get them still fine way if you make people birthday pop up on the phone, same way.",
+          "seconds": 11.63,
+          "latency": 3.77
+        }
+      }
+    },
+    "patwa-40.wav": {
+      "reference": "One thing wid mi, mi aguh use mi indicator all if a mi one deh pon di road. Affi careful out here cause a nuff mad people dem gi license",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "One thing with me, may I use the key if i want to pay for it. I think here flow tier cause enough mad people and license",
+          "seconds": 9.75,
+          "latency": 3.84
+        }
+      }
+    },
+    "patwa-41.wav": {
+      "reference": "A nuff stylings ya guh get inna life, nuh mek them depress yuh, mek then grow yuh. Affi look pon di ruff times as lessons inna life",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "enough styling to get in a life, now make them depress you. Make them grow old Have it look upon the rough times as lessons in our lives",
+          "seconds": 9.32,
+          "latency": 4.17
+        }
+      }
+    },
+    "patwa-42.wav": {
+      "reference": "Mi excited fi si how cashpot aguh advertise inna di miggle a some a di worl cup match dem. Hear she dem aguh tek break every half fi hydration or smth like dat",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Me excited to see how cash but I got advertised and I didn't make you as somebody world cup much them Here's the demo take break every half a hydration or something like that",
+          "seconds": 10.86,
+          "latency": 4.17
+        }
+      }
+    },
+    "patwa-43.wav": {
+      "reference": "Me a procrastinate fi bout 7 hrs now and as soon as me fi do me essay me tired. Wonda a why mi find it hard fi focus nowadays",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Me a procrastinate for both seven hours now and as soon as me feel me a cemetery Wonder why I'm a fine it hard before course nowadays",
+          "seconds": 9.66,
+          "latency": 4.12
+        }
+      }
+    },
+    "patwa-44.wav": {
+      "reference": "Feel like wing it inna dah exam yah cause dem past paper yah a hurt me feelings. Aguh watch dah game yah .If dah coach yah come out halftime wid him team setup like this him nuh supposed to finish the game as wi manager",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Feel like wing it another exam your cast then pass me up. I hurt my feelings I go watch that game if the coach a come out after with the team set up like this You're not supposed to finish the game as well manager",
+          "seconds": 13.33,
+          "latency": 4.64
+        }
+      }
+    },
+    "patwa-45.wav": {
+      "reference": "Dats why yuh must grow wid yuh granny or at least visit har because dem got the remedy fi everything. Dem know all a di likkle tricks and things fi solve all problems",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "That's why you must grow with your granny or at least visit her because they've got the remedy for everything They know all of the little tricks and things to solve our problems",
+          "seconds": 10.52,
+          "latency": 4.11
+        }
+      }
+    },
+    "patwa-46.wav": {
+      "reference": "Guh a  Wendy's wid me likkle bit a money fi buy salad and haffie get biggie box instead yessideh. Ntn nuh shame mi suh",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Go away and this with me, I can pay you if it's a salad Don't have to get biggie bags instead yesterday Not she and missile",
+          "seconds": 9.24,
+          "latency": 3.98
+        }
+      }
+    },
+    "patwa-47.wav": {
+      "reference": "Big ppl drink tea and coffee and juice. Lil pikney drink horlicks, milo, porridge and dem ting deh. And a one ting wid old people... dem believe inna Courts like how dem believe inna tea",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Big people drink tea and coffee and juice. Little picnic drinks, harleaks, myelo, porridge and them tingdee And are wanting with old peep Them believing a quote like old them believe in a teak",
+          "seconds": 14.61,
+          "latency": 4.45
+        }
+      }
+    },
+    "patwa-48.wav": {
+      "reference": "Cyah bring me go Taco a Tuesday enuh, go deh wid a empty belly and leave wid a empty wallet. Mi need fi learn how fi budget cause this cyah gwaan",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Kian bring me got taco Tuesday. No Goddewid empty belly and leave with a empty wallet We need to learn off-the-budget cars this can go on",
+          "seconds": 10.17,
+          "latency": 4.43
+        }
+      }
+    },
+    "patwa-49.wav": {
+      "reference": "Mi tired Fi mek decisions fi ppl. Mi just waa relax now and somebody plan for mi. Dats y sometime mi wish mi did a still pickeny",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "I'm tired for making decisions and people. I just want to relax now while somebody plans me. That's why sometimes, I wish that made it still picking me.",
+          "seconds": 10.26,
+          "latency": 4.01
+        }
+      }
+    },
+    "patwa-50.wav": {
+      "reference": "Feel fi go stay inna one a them hotel deh pon di 7 mile beach next week. But mi bruck suh mi nuh know how dat aguh guh",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Feel free to stay in one of the motels at the 7 mile beach next week, but I'm a brook so me not know how that'll go.",
+          "seconds": 8.64,
+          "latency": 3.85
+        }
+      }
+    },
+    "patwa-51.wav": {
+      "reference": "City ppl nuh come out till sun down, u feel the sun round deh? It hot pon a diff lvl. Dats y mi glad mi a country man, wid mi cool breeze and mi jelly wata",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "City people are not coming to the sun down. You feel the sun running? It happened at a different level That's why I'm glad Mayor Countryman with McCool Breeze and Majeli Water",
+          "seconds": 11.2,
+          "latency": 4.02
+        }
+      }
+    },
+    "patwa-52.wav": {
+      "reference": "Like dem fi add the option fi be more hands on inna college and mek we try earn money while doing our specializations. We haffi try mek sense inna di nonsense.",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Like them, they had the option to be more hands on in a college and make we try earn money while doing our specializations We have to make sure I make sense in the nonsense",
+          "seconds": 11.54,
+          "latency": 4.6
+        }
+      }
+    },
+    "patwa-53.wav": {
+      "reference": "Pree how mi almost buck off me farrid inna di bus a sleep and now mi reach mi bed mi cyah drop asleep",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Priyomi almost booked off my father and the boss asleep I know I reached my bed making Andrew sleep",
+          "seconds": 7.87,
+          "latency": 3.78
+        }
+      }
+    },
+    "patwa-54.wav": {
+      "reference": "All when mi cousin dem Mek the monster trucks wid di big jo orange juice and run dem dung hill street. A dem time deh life did nice",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "All when my cousin them met the man such a quick to be Joe Aaron Josa run named dong hill Street At damn time. The life did nice",
+          "seconds": 9.75,
+          "latency": 3.81
+        }
+      }
+    },
+    "patwa-55.wav": {
+      "reference": "Mi stop loan money. Ppl dont pay back and things expensive. Mek du bank dem tek on that.",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Mr. Plow and Mourning, people don't pay back and things expensive Make the bank them take on that",
+          "seconds": 8.98,
+          "latency": 3.67
+        }
+      }
+    },
+    "patwa-56.wav": {
+      "reference": "Di weather confuse today, it wah rain and the sun wah shine! Make up your mind deh please. Mi nuh wah guh outta door",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "The weather can't fuse today. It won't rain and the sun will shine make up your mind that please Me no one go to door",
+          "seconds": 10.52,
+          "latency": 3.81
+        }
+      }
+    },
+    "patwa-57.wav": {
+      "reference": "Nah lie when mi lose motivation, mi just guh pree the job listings and how much dem a pay and dat mek mi focus again.",
+      "lang": "en",
+      "kind": "read",
+      "models": {
+        "small": {
+          "text": "Now I lie when we lose motivation. We just go pray the job listing how much they might pay and that met before us again",
+          "seconds": 9.15,
+          "latency": 3.72
+        }
+      }
+    }
+  }
+}
