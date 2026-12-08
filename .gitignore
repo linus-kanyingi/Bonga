@@ -43,3 +43,4 @@ testset_miami_audio/
 bonga/web/static/index_prev_backup.html
 patwa/
 testset_patois/*.wav
+# references.json and ATTRIBUTION.txt ARE tracked: they are the scoreable part
