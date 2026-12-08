@@ -1,0 +1,22 @@
+Jamaican Patois speech set
+==========================
+
+57 clips, 9.7 minutes, one speaker, recorded December 2026 by Ian Adams
+for the Bonga project (CSC 457/557, University of South Dakota).
+
+Audio
+  Recorded on a phone at 48 kHz mono AAC, converted here to 16 kHz mono
+  16-bit WAV. source_mapping.json records which original file became
+  which numbered clip; the originals are in patwa/ and are not tracked.
+
+Reference text
+  Patois transcripts and English translations supplied by the speaker in
+  Patois_english_translation.csv. The prompt sentences derive from
+  JamPatoisNLI; cite that dataset wherever this material or anything
+  trained on it appears.
+
+A note on the language code
+  Jamaican Patois has no Whisper language code. references.json carries
+  lang="en", which is what the recogniser is asked for, and
+  actual_language="jam" for the truth. NLLB-200 provides no Patois
+  translation direction, so this set measures recognition only.

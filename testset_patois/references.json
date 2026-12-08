@@ -1,0 +1,515 @@
+{
+ "patwa-01.wav": {
+  "text": "Di ppl dem pan di road nuh have no weh a go. I need to come off the road. Mi presha",
+  "lang": "en",
+  "kind": "read",
+  "english": "The people on the road have nowhere to go. I need to get off the road. I'm stressed.",
+  "split": "train",
+  "source_clip": "clip_001",
+  "actual_language": "jam"
+ },
+ "patwa-02.wav": {
+  "text": "A cyaa my madda alone use to pack up clothes wah mi naw wear and give them weh WITHOUT CONSULTING ME.",
+  "lang": "en",
+  "kind": "read",
+  "english": "It can't be only my mother who used to pack up clothes I wasn't wearing and give them away without consulting me.",
+  "split": "train",
+  "source_clip": "clip_002",
+  "actual_language": "jam"
+ },
+ "patwa-03.wav": {
+  "text": "then it look like mi haffi go start mek patty!! a patty and fruits this child wah eat alone",
+  "lang": "en",
+  "kind": "read",
+  "english": "Then it looks like I'll have to start making patties! This child only wants to eat patties and fruit.",
+  "split": "train",
+  "source_clip": "clip_003",
+  "actual_language": "jam"
+ },
+ "patwa-04.wav": {
+  "text": "Cyah believe Sting nuh keep again, is like all a di nice tings dem stop gwan when mi finally reach of age",
+  "lang": "en",
+  "kind": "read",
+  "english": "I can't believe Sting isn't being held anymore. It's like all the nice things stopped happening when I finally came of age.",
+  "split": "train",
+  "source_clip": "clip_004",
+  "actual_language": "jam"
+ },
+ "patwa-05.wav": {
+  "text": "All now mi nuh reach inna the portmore cinema. Need fi make the trod one of these days.",
+  "lang": "en",
+  "kind": "read",
+  "english": "I still haven't been to the Portmore cinema. I need to make the trip one of these days.",
+  "split": "train",
+  "source_clip": "clip_005",
+  "actual_language": "jam"
+ },
+ "patwa-06.wav": {
+  "text": "2 movies mi watch since I got home. Mi have the people dem work fi do innuh.",
+  "lang": "en",
+  "kind": "read",
+  "english": "I've watched two movies since I got home. I have work to do for these people, you know.",
+  "split": "train",
+  "source_clip": "clip_006",
+  "actual_language": "jam"
+ },
+ "patwa-07.wav": {
+  "text": "Mi waah some taste good food weh nah go bruck me but me nuh waah nuh rice. Mi nah go sleep early fi work again. Mi aguh miss all the good stuff",
+  "lang": "en",
+  "kind": "read",
+  "english": "I want some tasty food that won't leave me broke, but I don't want rice. I'm not going to sleep early for work anymore. I'll miss all the good stuff.",
+  "split": "train",
+  "source_clip": "clip_007",
+  "actual_language": "jam"
+ },
+ "patwa-08.wav": {
+  "text": "Wi cyaa watch weh everybody else a do. Just haffi do yuh thing and mek dem see it. Carnival a keep inna July and all now me cyaa see dem seh ntn bout Rio",
+  "lang": "en",
+  "kind": "read",
+  "english": "We can't watch what everybody else is doing. Just have to do your thing and let them see it. Carnival is happening in July and I still haven't seen them say anything about Rio.",
+  "split": "train",
+  "source_clip": "clip_008",
+  "actual_language": "jam"
+ },
+ "patwa-09.wav": {
+  "text": "Mi nuh like beg people favors. Not even mi parents. Either mi dweet miself or mah guh pay someone but beg? Nope. Not even inna mi dreams mi can afford MacBook.",
+  "lang": "en",
+  "kind": "read",
+  "english": "I don't like asking people for favors, not even my parents. Either I do it myself or pay someone, but beg? Nope. I can't afford a MacBook even in my dreams.",
+  "split": "train",
+  "source_clip": "clip_009",
+  "actual_language": "jam"
+ },
+ "patwa-10.wav": {
+  "text": "Why squaddie even bother wid di mask?  It ah hold up him chin but nah offer no protection whatsoever. All ah mi fren dem ah lose weight and mi ah ketch it",
+  "lang": "en",
+  "kind": "read",
+  "english": "Why does the police officer even bother with the mask? It's holding up his chin but offering no protection whatsoever. All my friends are losing weight and I'm gaining it.",
+  "split": "train",
+  "source_clip": "clip_010",
+  "actual_language": "jam"
+ },
+ "patwa-11.wav": {
+  "text": "One time me used to kill up mi self fi buy shoes and clothes fi christmus and now mi juss deh yah. Mi stop buy clothes but food inna mi house.",
+  "lang": "en",
+  "kind": "read",
+  "english": "I used to go out of my way to buy shoes and clothes for Christmas, and now I'm just here. I've stopped buying clothes, but there's food in my house.",
+  "split": "train",
+  "source_clip": "clip_011",
+  "actual_language": "jam"
+ },
+ "patwa-12.wav": {
+  "text": "Mi nuh know if a how UTech teach it or what, but mi hate SQL and cyah use it fi save mi life. cyah wake early fi go wuk fi save my life",
+  "lang": "en",
+  "kind": "read",
+  "english": "I don't know if it's how UTech teaches it or what, but I hate SQL and can't use it to save my life. I can't wake up early for work to save my life.",
+  "split": "train",
+  "source_clip": "clip_012",
+  "actual_language": "jam"
+ },
+ "patwa-13.wav": {
+  "text": "Rain a fall and mi bruk mi neck go tek up mi clothes. As mi come inside rain stop and sun come out. Wen rain fall, or Parson sick, me son Uriah preach!",
+  "lang": "en",
+  "kind": "read",
+  "english": "Rain was falling and I rushed to take my clothes in. As soon as I came inside, the rain stopped and the sun came out. When rain falls or the parson is sick, my son Uriah preaches!",
+  "split": "train",
+  "source_clip": "clip_013",
+  "actual_language": "jam"
+ },
+ "patwa-14.wav": {
+  "text": "Flow just di same, can't believe mi a say dis, but WhatsApp calling a get better dan digicel n flow to how dem get horrible. Look how long dem fi fix dis",
+  "lang": "en",
+  "kind": "read",
+  "english": "Flow is just the same. I can't believe I'm saying this, but WhatsApp calling is getting better than Digicel and Flow, given how horrible they've become. Look how long they're taking to fix this.",
+  "split": "train",
+  "source_clip": "clip_014",
+  "actual_language": "jam"
+ },
+ "patwa-15.wav": {
+  "text": "If somebody Nuh inna yuh dem just nuh inna yuh. Doe try force dem fi feel otherwise. Man dem a force di rae dem fi like dem.",
+  "lang": "en",
+  "kind": "read",
+  "english": "If somebody isn't into you, they just aren't into you. Don't try to force them to feel otherwise. Men are forcing the girls to like them.",
+  "split": "train",
+  "source_clip": "clip_015",
+  "actual_language": "jam"
+ },
+ "patwa-16.wav": {
+  "text": "Next time you see the Salvation Army pan juss mek sure you remember wen u did need help and drop extra inna it.",
+  "lang": "en",
+  "kind": "read",
+  "english": "Next time you see the Salvation Army collection pan, remember when you needed help and put a little extra in it.",
+  "split": "train",
+  "source_clip": "clip_016",
+  "actual_language": "jam"
+ },
+ "patwa-17.wav": {
+  "text": "Mi just realize seh play station prices dem a guh up. Crazy inna dis yah economy. Also, Unuh realize seh cake sales deh in a competition wid KFC prices?",
+  "lang": "en",
+  "kind": "read",
+  "english": "I just realized PlayStation prices are going up. Crazy in this economy. Also, have you all noticed that cake sales are competing with KFC prices?",
+  "split": "train",
+  "source_clip": "clip_017",
+  "actual_language": "jam"
+ },
+ "patwa-18.wav": {
+  "text": "Waking up pon mi hillside inna Mobay wid likkle cool breeze a beat me. Nothing nuh beat dat. October basically finished. Not one Christmus breeze mi nuh feel yet. I'm concerned.",
+  "lang": "en",
+  "kind": "read",
+  "english": "Waking up on my hillside in Montego Bay with a little cool breeze blowing on me. Nothing beats that. October is basically finished. I haven't felt a single Christmas breeze yet. I'm concerned.",
+  "split": "train",
+  "source_clip": "clip_018",
+  "actual_language": "jam"
+ },
+ "patwa-19.wav": {
+  "text": "As you get a likkle wuk and start mek a little money, your parents start fi tell yuh how fi spend YOUR money. Me nuh mek nuh money fi 2020 n I feel a way",
+  "lang": "en",
+  "kind": "read",
+  "english": "As soon as you get a little job and start making a little money, your parents start telling you how to spend your money. I haven't made any money in 2020 and I feel some type of way about it.",
+  "split": "train",
+  "source_clip": "clip_019",
+  "actual_language": "jam"
+ },
+ "patwa-20.wav": {
+  "text": "Mi cya play pool inna real life and mi cya play it pon mi phone. Mi just never mek fi learn how fi play pool den",
+  "lang": "en",
+  "kind": "read",
+  "english": "I can't play pool in real life and I can't play it on my phone. I was just never meant to learn how to play pool, then.",
+  "split": "train",
+  "source_clip": "clip_020",
+  "actual_language": "jam"
+ },
+ "patwa-21.wav": {
+  "text": "A better mi did watch Madrid than Man U play todeh, Man U a kill mi vibe weekly of late. Sleep all did a kill mi, shoulda just guh a mi bed",
+  "lang": "en",
+  "kind": "read",
+  "english": "I should have watched Madrid instead of Man U today. Man U has been killing my vibe every week lately. I was even extremely sleepy; I should have just gone to bed.",
+  "split": "val",
+  "source_clip": "clip_021",
+  "actual_language": "jam"
+ },
+ "patwa-22.wav": {
+  "text": "And if dem tek everything and all mi have a mi breath , mi happy same way. At di end a di day life a di most important ting.",
+  "lang": "en",
+  "kind": "read",
+  "english": "Even if they take everything and all I have left is my breath, I'll still be happy. At the end of the day, life is the most important thing.",
+  "split": "val",
+  "source_clip": "clip_022",
+  "actual_language": "jam"
+ },
+ "patwa-23.wav": {
+  "text": "Mi nah lie still enuh. Mi know Chelsea did aguh lose todeh but, jah know, di banters and di insults are too much now. Nah lie, mi well nervous fi di next match",
+  "lang": "en",
+  "kind": "read",
+  "english": "I'm not going to lie. I knew Chelsea was going to lose today, but God knows, the banter and insults are too much now. I'm not going to lie, I'm really nervous about the next match.",
+  "split": "val",
+  "source_clip": "clip_023",
+  "actual_language": "jam"
+ },
+ "patwa-24.wav": {
+  "text": "From mi likkle mi tell mi self seh me have a plan. Mi wah famous like ninja man, mi wah rich like buju banton. Suh everday mi build 17 song",
+  "lang": "en",
+  "kind": "read",
+  "english": "Since I was little, I told myself I had a plan. I want to be famous like Ninjaman and rich like Buju Banton. So every day I make seventeen songs.",
+  "split": "val",
+  "source_clip": "clip_024",
+  "actual_language": "jam"
+ },
+ "patwa-25.wav": {
+  "text": "Church start at 10.30 and mi deh yah drink tea and scroll. Just wa ketch di sermon still. Dah preacher deh a di best",
+  "lang": "en",
+  "kind": "read",
+  "english": "Church starts at 10:30 and I'm here drinking tea and scrolling. I just want to catch the sermon, though. That preacher is the best.",
+  "split": "val",
+  "source_clip": "clip_025",
+  "actual_language": "jam"
+ },
+ "patwa-26.wav": {
+  "text": "Pay day a Thursday, if mi nuh get ntn by Friday, or Monday di latest, a problem! If a one thing me nuh ramp bout a my pay",
+  "lang": "en",
+  "kind": "read",
+  "english": "Payday is Thursday. If I don't get anything by Friday, or Monday at the latest, there's a problem! If there's one thing I don't play around with, it's my pay.",
+  "split": "val",
+  "source_clip": "clip_026",
+  "actual_language": "jam"
+ },
+ "patwa-27.wav": {
+  "text": "Mi nah tek da bus ya ever again. There is no reason why mi fi a get toss up like raw veg and squeeze up like sardine",
+  "lang": "en",
+  "kind": "read",
+  "english": "I'm never taking this bus again. There's no reason I should be tossed around like raw vegetables and squeezed like sardines.",
+  "split": "val",
+  "source_clip": "clip_027",
+  "actual_language": "jam"
+ },
+ "patwa-28.wav": {
+  "text": "Mi realize seh mi life way better than me acknowledge ,so today, even wid everything else a gwaan, mi aguh pause fi show mi gratitude.",
+  "lang": "en",
+  "kind": "read",
+  "english": "I've realized that my life is much better than I acknowledge, so today, even with everything else going on, I'm going to pause to show my gratitude.",
+  "split": "val",
+  "source_clip": "clip_028",
+  "actual_language": "jam"
+ },
+ "patwa-29.wav": {
+  "text": "Mi tek one likkle blink and di place dark. Dis daylight saving thing nuh mek nuh sense, cause wen a summa, di sun out til all 9 o clock",
+  "lang": "en",
+  "kind": "read",
+  "english": "I blinked once and it was dark. This daylight saving thing makes no sense, because in summer the sun is out until as late as nine o'clock.",
+  "split": "val",
+  "source_clip": "clip_029",
+  "actual_language": "jam"
+ },
+ "patwa-30.wav": {
+  "text": "Sometime mi affi wanda if jamaican people have sense. Anuh one man dat mi just see outta door wid a goat inna him passenger seat",
+  "lang": "en",
+  "kind": "read",
+  "english": "Sometimes I have to wonder whether Jamaican people have sense. Didn't I just see a man outside with a goat in his passenger seat?",
+  "split": "val",
+  "source_clip": "clip_030",
+  "actual_language": "jam"
+ },
+ "patwa-31.wav": {
+  "text": "Can call it seh covid basically done now. Glad all mi nuh ketch it inuh cause If you haffi call UHWI fi save your life, just know seh a it that",
+  "lang": "en",
+  "kind": "read",
+  "english": "You could say COVID is basically over now. I'm glad I didn't catch it, because if you have to call UHWI to save your life, just know that's it for you.",
+  "split": "val",
+  "source_clip": "clip_031",
+  "actual_language": "jam"
+ },
+ "patwa-32.wav": {
+  "text": "Jamaica a nuff up them-self inna caricom business and nah benefit. Nuh see the sense being in a group then. Being humble nuh mean seh yuh fi mek people tek step a yuh!.",
+  "lang": "en",
+  "kind": "read",
+  "english": "Jamaica is inserting itself into CARICOM business and isn't benefiting. I don't see the point of being in a group then. Being humble doesn't mean you should let people walk all over you.",
+  "split": "val",
+  "source_clip": "clip_032",
+  "actual_language": "jam"
+ },
+ "patwa-33.wav": {
+  "text": "Everything and everyone ago annoy me right now. Bes me stay to miself fi the res ah the night cause dem people yah mek mi head chip a come a talk bout man bruk",
+  "lang": "en",
+  "kind": "read",
+  "english": "Everything and everyone is going to annoy me right now. I'd better keep to myself for the rest of the night because these people are driving me crazy, coming to talk about men being broke.",
+  "split": "val",
+  "source_clip": "clip_033",
+  "actual_language": "jam"
+ },
+ "patwa-34.wav": {
+  "text": "Me grudge yuh. Hear seh u spend 3 days a di hotel last month, and all guh farin weh day. Mi couldn’t even tell when a di last time mi foot touch sand much less water n di beach deh right round deh suh.",
+  "lang": "en",
+  "kind": "read",
+  "english": "I envy you. I heard you spent three days at the hotel last month and even went abroad the other day. I couldn't even tell you the last time my feet touched sand, much less water, and the beach is right around there.",
+  "split": "val",
+  "source_clip": "clip_034",
+  "actual_language": "jam"
+ },
+ "patwa-35.wav": {
+  "text": "One night, mi an mi cousin jim screechie outta d house fi guh party, wen wi comeback, a mummy dat a wait pon wi wid di belt",
+  "lang": "en",
+  "kind": "read",
+  "english": "One night my cousin and I sneaked out of the house to go to a party. When we came back, Mom was waiting for us with the belt.",
+  "split": "val",
+  "source_clip": "clip_035",
+  "actual_language": "jam"
+ },
+ "patwa-36.wav": {
+  "text": "Maybe mi fi mek a burner account. mi nuh brave enough fi seh wah me wah seh wid me chest woulda tell unuh fi stop make people diss unnuh and come back and seh sorry. Dem a go dweet again",
+  "lang": "en",
+  "kind": "read",
+  "english": "Maybe I should make a burner account. I'm not brave enough to say what I want to say boldly. I'd tell you all to stop letting people disrespect you and come back and apologize. They're going to do it again.",
+  "split": "val",
+  "source_clip": "clip_036",
+  "actual_language": "jam"
+ },
+ "patwa-37.wav": {
+  "text": "Mi feel seh people very vindictive and nuh wa see yuh prosper, that is not how it should be but a wul heep a badmind people deh round di place",
+  "lang": "en",
+  "kind": "read",
+  "english": "I feel that people are very vindictive and don't want to see you prosper. That's not how it should be, but there are a whole lot of spiteful people around.",
+  "split": "val",
+  "source_clip": "clip_037",
+  "actual_language": "jam"
+ },
+ "patwa-38.wav": {
+  "text": "Some insensitive people inna dis a world yah yuh would ah swear dem nuh have a soul. If mi did a  Kyle, mi woulda lef come back a mi yaad and play inna di local league",
+  "lang": "en",
+  "kind": "read",
+  "english": "Some people in this world are so insensitive you'd swear they had no soul. If I were Kyle, I'd leave, come back home and play in the local league.",
+  "split": "val",
+  "source_clip": "clip_038",
+  "actual_language": "jam"
+ },
+ "patwa-39.wav": {
+  "text": "Me turn of the notification fi facebook and yet them still fine way fi me mek people birthday pop up on the phone same way. Swear dem people yah control everything",
+  "lang": "en",
+  "kind": "read",
+  "english": "I turned off Facebook notifications, yet they still find a way to make people's birthdays pop up on my phone anyway. I swear these people control everything.",
+  "split": "val",
+  "source_clip": "clip_039",
+  "actual_language": "jam"
+ },
+ "patwa-40.wav": {
+  "text": "One thing wid mi, mi aguh use mi indicator all if a mi one deh pon di road. Affi careful out here cause a nuff mad people dem gi license",
+  "lang": "en",
+  "kind": "read",
+  "english": "One thing about me is that I'll use my turn signal even if I'm the only one on the road. You have to be careful out here because they've given licenses to a lot of crazy people.",
+  "split": "val",
+  "source_clip": "clip_040",
+  "actual_language": "jam"
+ },
+ "patwa-41.wav": {
+  "text": "A nuff stylings ya guh get inna life, nuh mek them depress yuh, mek then grow yuh. Affi look pon di ruff times as lessons inna life",
+  "lang": "en",
+  "kind": "read",
+  "english": "You'll face a lot of disrespect in life. Don't let it depress you; let it help you grow. You have to look at the rough times as lessons in life.",
+  "split": "test",
+  "source_clip": "clip_041",
+  "actual_language": "jam"
+ },
+ "patwa-42.wav": {
+  "text": "Mi excited fi si how cashpot aguh advertise inna di miggle a some a di worl cup match dem. Hear she dem aguh tek break every half fi hydration or smth like dat",
+  "lang": "en",
+  "kind": "read",
+  "english": "I'm excited to see how Cash Pot will advertise in the middle of some of the World Cup matches. I heard they're going to take a break every half for hydration or something like that.",
+  "split": "test",
+  "source_clip": "clip_042",
+  "actual_language": "jam"
+ },
+ "patwa-43.wav": {
+  "text": "Me a procrastinate fi bout 7 hrs now and as soon as me fi do me essay me tired. Wonda a why mi find it hard fi focus nowadays",
+  "lang": "en",
+  "kind": "read",
+  "english": "I've been procrastinating for about seven hours now, and as soon as I have to do my essay, I'm tired. I wonder why I find it hard to focus nowadays.",
+  "split": "test",
+  "source_clip": "clip_043",
+  "actual_language": "jam"
+ },
+ "patwa-44.wav": {
+  "text": "Feel like wing it inna dah exam yah cause dem past paper yah a hurt me feelings. Aguh watch dah game yah .If dah coach yah come out halftime wid him team setup like this him nuh supposed to finish the game as wi manager",
+  "lang": "en",
+  "kind": "read",
+  "english": "I feel like winging this exam because these past papers are hurting my feelings. I'm going to watch this game. If this coach comes out after halftime with his team set up like this, he shouldn't finish the game as our manager.",
+  "split": "test",
+  "source_clip": "clip_044",
+  "actual_language": "jam"
+ },
+ "patwa-45.wav": {
+  "text": "Dats why yuh must grow wid yuh granny or at least visit har because dem got the remedy fi everything. Dem know all a di likkle tricks and things fi solve all problems",
+  "lang": "en",
+  "kind": "read",
+  "english": "That's why you should grow up with your grandmother or at least visit her, because they have a remedy for everything. They know all the little tricks and things to solve every problem.",
+  "split": "test",
+  "source_clip": "clip_045",
+  "actual_language": "jam"
+ },
+ "patwa-46.wav": {
+  "text": "Guh a  Wendy's wid me likkle bit a money fi buy salad and haffie get biggie box instead yessideh. Ntn nuh shame mi suh",
+  "lang": "en",
+  "kind": "read",
+  "english": "I went to Wendy's yesterday with my little bit of money to buy a salad and had to get a Biggie Box instead. Nothing embarrasses me like that.",
+  "split": "test",
+  "source_clip": "clip_046",
+  "actual_language": "jam"
+ },
+ "patwa-47.wav": {
+  "text": "Big ppl drink tea and coffee and juice. Lil pikney drink horlicks, milo, porridge and dem ting deh. And a one ting wid old people... dem believe inna Courts like how dem believe inna tea",
+  "lang": "en",
+  "kind": "read",
+  "english": "Adults drink tea, coffee and juice. Little children drink Horlicks, Milo, porridge and things like that. And one thing about old people is that they believe in Courts the way they believe in tea.",
+  "split": "test",
+  "source_clip": "clip_047",
+  "actual_language": "jam"
+ },
+ "patwa-48.wav": {
+  "text": "Cyah bring me go Taco a Tuesday enuh, go deh wid a empty belly and leave wid a empty wallet. Mi need fi learn how fi budget cause this cyah gwaan",
+  "lang": "en",
+  "kind": "read",
+  "english": "You can't take me to Taco Tuesday, you know. I go there with an empty stomach and leave with an empty wallet. I need to learn how to budget because this can't continue.",
+  "split": "test",
+  "source_clip": "clip_048",
+  "actual_language": "jam"
+ },
+ "patwa-49.wav": {
+  "text": "Mi tired Fi mek decisions fi ppl. Mi just waa relax now and somebody plan for mi. Dats y sometime mi wish mi did a still pickeny",
+  "lang": "en",
+  "kind": "read",
+  "english": "I'm tired of making decisions for people. I just want to relax now and have somebody plan for me. That's why sometimes I wish I were still a child.",
+  "split": "test",
+  "source_clip": "clip_049",
+  "actual_language": "jam"
+ },
+ "patwa-50.wav": {
+  "text": "Feel fi go stay inna one a them hotel deh pon di 7 mile beach next week. But mi bruck suh mi nuh know how dat aguh guh",
+  "lang": "en",
+  "kind": "read",
+  "english": "I feel like staying in one of those hotels on Seven Mile Beach next week. But I'm broke, so I don't know how that's going to work.",
+  "split": "test",
+  "source_clip": "clip_050",
+  "actual_language": "jam"
+ },
+ "patwa-51.wav": {
+  "text": "City ppl nuh come out till sun down, u feel the sun round deh? It hot pon a diff lvl. Dats y mi glad mi a country man, wid mi cool breeze and mi jelly wata",
+  "lang": "en",
+  "kind": "read",
+  "english": "City people don't come out until sundown. Have you felt the sun around there? It's hot on a different level. That's why I'm glad I'm a country man, with my cool breeze and coconut water.",
+  "split": "test",
+  "source_clip": "clip_051",
+  "actual_language": "jam"
+ },
+ "patwa-52.wav": {
+  "text": "Like dem fi add the option fi be more hands on inna college and mek we try earn money while doing our specializations. We haffi try mek sense inna di nonsense.",
+  "lang": "en",
+  "kind": "read",
+  "english": "I'd like them to add the option to be more hands-on in college and let us try to earn money while doing our specializations. We have to try to make sense of the nonsense.",
+  "split": "test",
+  "source_clip": "clip_052",
+  "actual_language": "jam"
+ },
+ "patwa-53.wav": {
+  "text": "Pree how mi almost buck off me farrid inna di bus a sleep and now mi reach mi bed mi cyah drop asleep",
+  "lang": "en",
+  "kind": "read",
+  "english": "Imagine how I almost hit my forehead on the bus while falling asleep, and now that I've reached my bed I can't fall asleep.",
+  "split": "test",
+  "source_clip": "clip_053",
+  "actual_language": "jam"
+ },
+ "patwa-54.wav": {
+  "text": "All when mi cousin dem Mek the monster trucks wid di big jo orange juice and run dem dung hill street. A dem time deh life did nice",
+  "lang": "en",
+  "kind": "read",
+  "english": "Back when my cousins made monster trucks with the big Jo orange juice containers and ran them down Hill Street. Life was nice back then.",
+  "split": "test",
+  "source_clip": "clip_054",
+  "actual_language": "jam"
+ },
+ "patwa-55.wav": {
+  "text": "Mi stop loan money. Ppl dont pay back and things expensive. Mek du bank dem tek on that.",
+  "lang": "en",
+  "kind": "read",
+  "english": "I've stopped lending money. People don't pay it back and things are expensive. Let the banks take that on.",
+  "split": "test",
+  "source_clip": "clip_055",
+  "actual_language": "jam"
+ },
+ "patwa-56.wav": {
+  "text": "Di weather confuse today, it wah rain and the sun wah shine! Make up your mind deh please. Mi nuh wah guh outta door",
+  "lang": "en",
+  "kind": "read",
+  "english": "The weather is confused today. It wants to rain and the sun wants to shine! Please make up your mind. I don't want to go outside.",
+  "split": "test",
+  "source_clip": "clip_056",
+  "actual_language": "jam"
+ },
+ "patwa-57.wav": {
+  "text": "Nah lie when mi lose motivation, mi just guh pree the job listings and how much dem a pay and dat mek mi focus again.",
+  "lang": "en",
+  "kind": "read",
+  "english": "I'm not going to lie, when I lose motivation I just go look at job listings and how much they're paying, and that makes me focus again.",
+  "split": "test",
+  "source_clip": "clip_057",
+  "actual_language": "jam"
+ }
+}
