@@ -41,3 +41,5 @@ testset_miami_audio/
 # archives — we share via this repository, not by passing zips around
 *.zip
 bonga/web/static/index_prev_backup.html
+patwa/
+testset_patois/*.wav
