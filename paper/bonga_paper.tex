@@ -39,7 +39,10 @@ at 22.8\% switch detection; sweeping its decision threshold showed the signal
 was present (word-level AUC 0.974) and our rule was discarding it. Replacing
 the rule raised switch detection to 68.1\%, yet end-to-end meaning retention
 did not move (52.7\% to 52.8\% chrF). We report that negative result because
-it localises the remaining problem in recognition.
+it localises the remaining problem in recognition. A blind two-rater study
+finds chrF tracks human judgement by ordering (Spearman $-0.80$, $\kappa=0.41$
+with 100\% agreement within one category), but misses meaning reversals: 16\%
+of pairs gained or lost a negation at a mean chrF of 40\%.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -534,16 +537,57 @@ estimate of conversational Patois.
 
 \subsection{Experiment 9: Human Adequacy Judgement}
 \label{sec:exp8}
-\fbox{\begin{minipage}{0.95\columnwidth}
-\textbf{[TO BE COMPLETED]} This section reports whether human judgement agrees
-with chrF. Fifty clip pairs were sampled across the chrF range and rated blind
-on a three-point scale (same / partly / lost) by independent raters. To be
-filled in: number of raters, pairwise agreement, Fleiss' $\kappa$, mean chrF
-per human label, Spearman correlation, and the disagreement cases --- in
-particular whether raters caught meaning reversals that chrF scored highly.
-Experiment~\ref{sec:patois} predicts they will: 19\% of Patois clips gained or
-lost a negation without either metric registering it.
-\end{minipage}}
+Fifty clip pairs were sampled across the chrF range and rated blind by two
+raters on a three-point scale: \emph{same} (a listener gets the same message),
+\emph{partly}, or \emph{lost}. Raters saw only the two English texts, in
+different orders, with no scores and no configuration shown. Neither sheet was
+opened until both were complete.
+
+\begin{table}[t]
+\caption{Human adequacy judgement, 50 pairs, two raters}
+\label{tab:human}
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Humans said} & \textbf{n} & \textbf{mean chrF} \\
+\midrule
+same    & 7  & 92.6\% \\
+partly  & 18 & 65.3\% \\
+lost    & 25 & 31.4\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Do the raters agree?} Exact agreement is 62\% and Fleiss'
+$\kappa=0.41$, which is moderate. The more informative figure is that
+agreement within one category is 100\%: on no item did one rater say
+\emph{same} while the other said \emph{lost}. The disagreement is not noise
+but a severity offset --- one rater was harsher on 18 items and more lenient
+on 1. The two raters agree about what happened to each clip and differ about
+where to put the threshold.
+
+\textbf{Does chrF track the judgement?} Yes, by ordering. Mean chrF falls
+monotonically across the three human labels (92.6\%, 65.3\%, 31.4\%) and the
+Spearman correlation is $-0.80$. Where the raters agree, the metric agrees
+with them: the 13 clips both called \emph{lost} have mean chrF 18.7\% and none
+above 37\%, and the 7 both called \emph{same} average 92.6\%. chrF is reliable
+at the extremes. The middle band is where humans themselves disagree, which
+suggests that a chrF threshold should not be read as a fixed decision
+boundary.
+
+\textbf{The blind spot is real but narrower than feared.} Eight of the 50
+clips gain or lose a negation, with mean chrF 40\% --- scored as mediocre
+rather than failed. This is the failure mode chrF cannot see by construction,
+and it occurred in 16\% of this sample. Experiment~\ref{sec:patois} found the
+same failure in 19\% of Patois clips, so it is not an artifact of one language
+pair.
+
+\textbf{Limits.} Two raters is the minimum for an agreement statistic, and one
+of them is an author of this system, which risks a favourable reading. Both
+sides of every pair are machine translations, one from a correct transcript,
+so this validates chrF against human judgement of \emph{recognition damage}
+only --- it says nothing about whether our translations are good in absolute
+terms.
 
 \section{Discussion}
 Three things follow from these results.
