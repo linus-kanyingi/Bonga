@@ -10,7 +10,12 @@ __pycache__/
 .pytest_cache/
 
 # model caches (these get large — never commit)
-models/
+# The registry itself is 400 bytes of JSON and is what tells the pipeline
+# which language routes to which model. It is tracked: without it a fresh
+# clone can rebuild the weights with convert_model.py and still have
+# nothing route to them.
+models/*
+!models/registry.json
 .cache/
 *.bin
 *.safetensors

@@ -1,0 +1,22 @@
+{
+  "es": {
+    "model": "small",
+    "note": "60 FLEURS sentences, read speech",
+    "measured_wer": 0.07
+  },
+  "hi": {
+    "model": "small",
+    "note": "60 FLEURS sentences, read speech",
+    "measured_wer": 0.45
+  },
+  "ne": {
+    "model": "small",
+    "note": "60 FLEURS sentences, read speech",
+    "measured_wer": 0.78
+  },
+  "sw": {
+    "model": "models\\ASR-Swahili-Small-ct2",
+    "note": "60 FLEURS sentences, read speech",
+    "measured_wer": 0.3
+  }
+}
