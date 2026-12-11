@@ -91,53 +91,36 @@ component did not reach the listener.
 
 \section{Related Work}
 
-\subsection{Multilingual and Code-Switched Recognition}
 Recognising several languages and recognising a speaker who alternates
-between them are different problems. Whisper~\cite{radford2022} provides
-strong multilingual recognition from weak supervision at scale, but is
-trained on largely monolingual utterances. A systematic review of
-code-switching in end-to-end recognition~\cite{agro2024} documents how
-performance degrades when switching occurs within an utterance. For
-low-resource African languages, Ògúnrèmí et al.~\cite{ogunremi2023} show that
-multilingual self-supervised representations improve recognition under
-limited supervision, including with code-switching.
-
-\subsection{Language Identification and Realistic Evaluation}
-Dhawan et al.~\cite{dhawan2023} combine language-specific tokenisation with
-recognition so language labels accompany generated tokens. Ugan et
-al.~\cite{ugan2024} introduce a spontaneous German--English benchmark with
-subsets graded by degree of mixing, illustrating why evaluation on
-artificially mixed text overstates performance.
-
-\subsection{Streaming and Simultaneous Translation}
-LocalAgreement~\cite{machacek2023} confirms output that stays stable across
-successive decoding passes, giving incremental captions without a streaming
-architecture. Ma et al.~\cite{ma2024} present a non-autoregressive framework
-for simultaneous speech-to-any translation, and Xu et al.~\cite{xu2025}
-analyse evaluation pitfalls in computation-aware latency. We adopt
-LocalAgreement because it works with an off-the-shelf recogniser on CPU.
-
-\subsection{Translation and Scarce Languages}
-NLLB-200~\cite{nllb2022} supplies the translation stage. It has no Jamaican
-Patois direction, which bounds what we can claim for that language; Madden et
-al.~\cite{madden2025} report related difficulty for Patois recognition.
-LoRA~\cite{hu2021} offers parameter-efficient adaptation, which we considered
-and did not use, for reasons given in Section~\ref{sec:future}.
-
-\subsection{Gap}
-The reviewed work motivates a narrower question than "can we do better". We
-ask how far inference-time routing, segmentation, and careful per-stage
-evaluation can get on commodity hardware, and where the remaining error
-actually sits.
+between them are different problems. Whisper~\cite{radford2022} gives strong
+multilingual recognition but is trained largely on monolingual utterances, and
+a systematic review~\cite{agro2024} documents how performance degrades when
+switching occurs within an utterance. Ògúnrèmí et al.~\cite{ogunremi2023} show
+self-supervised representations help low-resource African languages; Dhawan et
+al.~\cite{dhawan2023} attach language labels to generated tokens; Ugan et
+al.~\cite{ugan2024} show why evaluation on artificially mixed text overstates
+performance. For output, LocalAgreement~\cite{machacek2023} gives incremental
+captions without a streaming architecture, while Ma et al.~\cite{ma2024} and
+Xu et al.~\cite{xu2025} treat simultaneous translation and its latency.
+NLLB-200~\cite{nllb2022} supplies translation and has no Jamaican Patois
+direction, bounding what we claim there~\cite{madden2025};
+LoRA~\cite{hu2021} offers adaptation we considered and did not use. Our
+question is narrower than ``can we do better'': how far inference-time
+routing, segmentation and per-stage evaluation get on commodity hardware, and
+where the error sits.
 
 \section{Data}
 
-\subsection{Sources and Splits}
 Table~\ref{tab:data} lists the corpora. FLEURS and FLORES-200 are aligned by
-sentence identifier, which gives parallel text for translation scoring.
-Official public splits were retained where they exist. Bangor Miami requires
-TalkBank access and is not redistributed with our code; our repository ships
-the fetch script, not the audio.
+sentence identifier, giving parallel text for translation scoring. Official
+splits were retained. Bangor Miami requires TalkBank access and is not
+redistributed: our repository ships the fetch script, not the audio. All audio
+is 16~kHz mono 16-bit PCM; the Patois recordings arrived at 48~kHz and were
+downsampled. No denoising or gain adjustment was applied, since the target is
+speech as ordinary users produce it. Spontaneous clips carry human-checked
+transcripts --- the recogniser drafts, a person corrects, and only a draft
+marked checked is admitted, because a model's own output used as its own label
+teaches it its own mistakes.
 
 \begin{table}[t]
 \caption{Data sources}
@@ -158,40 +141,28 @@ Patois (in-house) & recognition only & 57 clips, 9.7 min \\
 \end{tabular}
 \end{table}
 
-\subsection{Size, Balance and Length}
-The Bangor Miami evaluation set is 117 clips totalling 6.0 minutes: mean 3.1~s,
-median 2.5~s, range 1.1--8.5~s, from five speakers contributing 56, 31, 15, 10
-and 5 clips. All 117 contain both Spanish and English, because the set was
-selected on that basis.
-
-The wider Bangor Miami text used for language identification is not selected
-that way: 30{,}019 human-labelled utterances, of which 2{,}879 (9.6\%) contain
-more than one language. This matters for reading our detector results. A
-classifier that labelled every utterance monolingual would be right about 90\%
-of the time. At word level the imbalance is about 2:1 --- 160{,}798 English
-words against 82{,}033 Spanish --- which is why we report switch detection and
-a confusion matrix rather than accuracy alone.
-
-The in-house set is 61 clips, 22.0 minutes, in four conditions: 8 read Swahili
-(mean 4.6~s), 8 read English (4.1~s), 16 read Swahili--English code-switched
-(6.5~s), and 29 spontaneous Swahili--English (39.8~s, range 7.3--60~s). The
-Patois set is 57 clips, 9.7 minutes, one speaker, mean 10.2~s.
-
-\subsection{Preprocessing}
-All audio was converted to 16~kHz mono 16-bit PCM, the input format of the
-recogniser. The Patois recordings arrived as 48~kHz phone recordings and were
-downsampled; no other normalisation, denoising or gain adjustment was applied,
-since the target is speech as ordinary users produce it. Spontaneous clips
-carry human-checked transcripts: the recogniser drafts, a person corrects, and
-only a draft explicitly marked as checked is admitted. A model's own output
-used as its own label teaches the model its own mistakes.
+The Bangor Miami evaluation set is 117 clips, 6.0 minutes, mean 3.1~s, range
+1.1--8.5~s, five speakers (56/31/15/10/5 clips); all 117 contain both
+languages because the set was selected that way. The wider Miami text used for
+language identification is not: 30{,}019 utterances of which 2{,}879 (9.6\%)
+are mixed. That matters for reading our detector results --- a classifier
+calling everything monolingual would be right about 90\% of the time --- and
+at word level the imbalance is about 2:1, 160{,}798 English words against
+82{,}033 Spanish. The in-house set is 61 clips, 22.0 minutes: 8 read Swahili
+(4.6~s mean), 8 read English (4.1~s), 16 read code-switched (6.5~s), 29
+spontaneous code-switched (39.8~s, range 7.3--60~s). The Patois set is 57
+clips, 9.7 minutes, one speaker, mean 10.2~s.
 
 \section{Method}
 
 \subsection{Pipeline}
 Fig.~\ref{fig:arch} shows the system. Audio is cut into utterances by voice
 activity detection, so the unit of recognition is a whole utterance and a
-language decision is never split mid-phrase. Each utterance is transcribed by
+language decision is never split mid-phrase. This also governs throughput: a
+Whisper decode costs roughly the same whatever audio length it receives,
+because the encoder always processes 30 seconds. Decoding short fragments ran
+at 1.82$\times$ real time; decoding whole utterances ran at 0.44$\times$, a
+76\% reduction. Each utterance is transcribed by
 faster-whisper, a CTranslate2 reimplementation of Whisper, running the
 \texttt{small} model in 8-bit integer precision on CPU.
 
@@ -203,46 +174,34 @@ faster-whisper, a CTranslate2 reimplementation of Whisper, running the
 \end{figure}
 
 \subsection{How Language Is Identified}
-This is a two-stage decision using two different pieces of software, and the
-distinction matters for the results.
-
-Stage one is per utterance. Whisper reports its own language label with the
-transcript. We do not treat that label as final, because the text it produced
-often contradicts it. The transcript goes to
-\texttt{lingua-language-detector} 2.1.1, which scores the text; the language
+Language identification is a two-stage decision using two named components.
+Stage one is per utterance: Whisper reports a language label, but we do not
+treat it as final, because the text it produced often contradicts it. The
+transcript goes to \texttt{lingua-language-detector} 2.1.1; the language
 holding the largest share of characters wins, but only if that share is
-decisive. A near-tie counts as no verdict and the audio label stands. If the
-winning language has a fine-tuned specialist model --- in this project,
-Swahili --- the utterance is transcribed again by that model.
+decisive, and a near-tie leaves the audio label standing. If the winner has a
+specialist model --- here Swahili, using the community fine-tune
+\texttt{Mollel/ASR-Swahili-Small}; we trained no models ourselves --- the
+utterance is transcribed again by it. When neither source is confident the
+system does not guess from the clip's opening: it decodes the whole utterance
+once per expected language and keeps the highest mean log-probability. On 16
+single-language clips, Whisper's own argmax was right 10 times and this
+comparison 16. Stage two works inside the utterance: \texttt{lingua} gives
+per-word confidences, a word is marked embedded when its margin over the frame
+language exceeds 0.585 (chosen on held-out data), adjacent marked words join
+into spans, and spans under four characters are dropped.
 
-When neither source is confident, the system does not guess from the opening
-of the clip. It decodes the whole utterance once per expected language and
-keeps whichever decode scored highest by mean log-probability. On 16
-single-language clips, Whisper's own language argmax was correct 10 times and
-this comparison was correct 16.
-
-Stage two operates inside the utterance. \texttt{lingua} is asked for per-word
-confidence across the candidate languages; a word is marked as embedded when
-its margin over the frame language exceeds 0.585, a threshold chosen on
-held-out data. Adjacent marked words join into spans, and spans shorter than
-four characters are discarded.
-
-\subsection{Long Audio and the First-Window Problem}
-Whisper's encoder operates on a fixed 30-second window. All 117 Bangor Miami
-clips are shorter than that and are decoded whole. Nineteen of our 61 in-house
-recordings exceed 30~s --- eight run a full minute --- and those are divided by
-faster-whisper into successive windows, with
+Whisper's encoder uses a fixed 30-second window. All 117 Miami clips are
+shorter and are decoded whole; 19 of our 61 in-house recordings exceed 30~s
+and are divided by faster-whisper into successive windows, with
 \texttt{condition\_on\_previous\_text} disabled so one window is not primed by
-the previous one's text, and voice-activity filtering so boundaries fall at
-pauses.
-
-This raises a question worth answering precisely. faster-whisper detects
-language from the first 30 seconds of audio only. For a one-minute recording
-that begins in Swahili and moves into English, that label describes the second
-half by assumption rather than evidence. We therefore do not use it as the
-final answer: segments from every window are concatenated first, and the
-language decision described above runs over the complete transcript, with the
-per-word pass covering all of it. Every part of the recording contributes.
+the previous one's text. This raises a question worth answering precisely:
+faster-whisper detects language from the first 30 seconds only, so for a
+one-minute recording that begins in Swahili and moves into English that label
+describes the second half by assumption. We therefore do not use it as the
+verdict. Segments from every window are concatenated first and the decision
+above runs over the complete transcript, with the per-word pass covering all
+of it. Every part of the recording contributes.
 
 \subsection{Evaluation Measures}
 \textbf{Word Error Rate (WER).} The system transcript is aligned to the human
@@ -274,42 +233,30 @@ English word. That is the pattern this project measures, and it is why an
 aggregate WER understates the problem --- errors concentrate at the language
 boundary.
 
-\textbf{Character Error Rate (CER).} The same calculation over characters.
-Comparing the two is diagnostic: high WER with much lower CER means the model
-heard the sounds but divided them into words differently. Clip
-\texttt{sw-08} scored 83\% WER and 4\% CER.
+\textbf{CER} is the same calculation over characters. Comparing the two is
+diagnostic: high WER with much lower CER means the model heard the sounds but
+divided them into words differently --- clip \texttt{sw-08} scored 83\% WER
+and 4\% CER.
 
-\textbf{chrF}~\cite{popovic2015}. Character $n$-gram F-score, used for
+\textbf{chrF}~\cite{popovic2015}, a character $n$-gram F-score, scores
 translation. We report it against a \emph{translation ceiling}: NLLB's output
-given the correct human transcript. Comparing real output against that ceiling
-separates recognition damage from translation damage.
-
-\textbf{ROC and AUC.} Deciding whether an utterance contains a switch is a
-binary decision with a score behind it, so it admits a threshold sweep.
-Recognition and translation produce free text and do not.
-
-\textbf{Significance testing.} Where we compare two recording conditions we
-use Welch's $t$-test, which does not assume equal variances or equal group
-sizes --- both of which our conditions violate ($n=8$, 16, 29, with standard
-deviations from 17.9 to 25.7 points). We report Cohen's $d$ for effect size
-and a one-way ANOVA across all three conditions.
+given the correct human transcript, which separates recognition damage from
+translation damage. \textbf{ROC and AUC} apply to switch detection, a binary
+decision with a score behind it; recognition and translation produce free text
+and admit no threshold sweep. For comparing recording conditions we use
+Welch's $t$-test, which assumes neither equal variances nor equal group sizes
+--- our conditions violate both ($n=8$, 16, 29; standard deviations 17.9 to
+25.7) --- with Cohen's $d$ and a one-way ANOVA across all three.
 
 \section{Experiments and Results}
 
-\subsection{Experiment 1: CPU Processing and Utterance Batching}
-Decoding short fragments gave a processing-time ratio of 1.82$\times$
-real time; decoding whole utterances gave 0.44$\times$, a 76\% reduction. The
-cause is structural: a Whisper decode costs roughly the same whatever audio
-length it is given, because the encoder always processes 30 seconds. Measured
-on our machine, 0.69~s of audio took 3.89~s to decode and 5.25~s took 3.79~s.
-Sending every short filler separately is what makes a live session fall behind.
-
-\subsection{Experiment 2: Register and Code-Switching}
+\subsection{Experiment 1: Register and Code-Switching}
 \label{sec:exp2}
 We evaluated the 53 Swahili in-house clips with the recogniser the system
-actually routes Swahili to --- the fine-tuned \texttt{ASR-Swahili-Small-ct2}
-model, not stock \texttt{small}. Table~\ref{tab:register} and
-Fig.~\ref{fig:register} report the result.
+actually routes Swahili to --- \texttt{Mollel/ASR-Swahili-Small}, a
+community Whisper fine-tune we converted to CTranslate2, not stock
+\texttt{small}. Table~\ref{tab:register} and
+Fig.~\ref{fig:results}(b) report the result.
 
 \begin{table}[t]
 \caption{Register and code-switching (Swahili, specialist model)}
@@ -328,13 +275,7 @@ All Swahili clips       & 53 & 64\% & 25\% \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig3_register.png}
-\caption{Register comparison with 95\% confidence intervals. Mixing languages
-costs 32.8 points; spontaneity on top of it adds nothing measurable.}
-\label{fig:register}
-\end{figure}
+
 
 A one-way ANOVA across the three conditions is significant
 ($F=5.90$, $p=0.005$). The pairwise tests locate the effect:
@@ -354,20 +295,18 @@ claimed code-switching costs more than spontaneity, on a 24.8-point gap
 measured over ten spontaneous clips. With twenty-nine clips that gap is 5.7
 points and does not survive a significance test. We withdraw the claim.
 
+For contrast, read Spanish from FLEURS scores 6.9\% WER over 60 clips against
+51.2\% for spontaneous Spanish--English over 117, but those corpora differ in
+speakers and recording conditions as well as register, so that comparison is
+suggestive where this one is controlled.
+
 Two cautions. Our spontaneous clips average roughly six times the length of
 the read clips, so register and length vary together. And CER separates the
 conditions by only 5 points where WER separates them by 33, which says much of
 the word-level damage is the recogniser dividing agglutinative Swahili into
 words incorrectly rather than failing to hear it.
 
-\subsection{Experiment 3: Read vs.\ Spontaneous Bilingual Speech}
-Read Spanish from FLEURS scores 6.9\% WER over 60 clips; spontaneous
-Spanish--English from Bangor Miami scores 51.2\% over 117. The gap is large,
-but these corpora differ in speakers and recording conditions as well as
-register, so this contrast is suggestive. Experiment~\ref{sec:exp2} is the
-controlled one, because it holds speaker and conditions constant.
-
-\subsection{Experiment 4: Language Routing Configuration}
+\subsection{Experiment 2: Language Routing Configuration}
 \begin{table}[t]
 \caption{Routing configuration, Bangor Miami, 117 clips}
 \label{tab:routing}
@@ -400,7 +339,7 @@ a pipeline behaviour our comparison script does not implement; a strictly
 identical three-way comparison would require re-running the first two through
 the pipeline harness, which we did not do.
 
-\subsection{Experiment 5: Span-Level Language Identification}
+\subsection{Experiment 3: Span-Level Language Identification}
 We evaluate the detector on human-labelled Bangor Miami \emph{text}, so
 recognition errors cannot interfere. The baseline assigns every word the
 dominant language of its utterance.
@@ -436,112 +375,69 @@ its own curve.}
 \label{fig:roc}
 \end{figure}
 
-Fig.~\ref{fig:confusion} gives the word-level confusion matrix for the
+Fig.~\ref{fig:results}(a) gives the word-level confusion matrix for the
 replaced rule.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{fig2_confusion.png}
-\caption{Word-level language confusion over 242{,}831 words. Classes are
-imbalanced roughly 2:1, which is why accuracy alone is misleading.}
-\label{fig:confusion}
+\includegraphics[width=\columnwidth]{fig2_results.png}
+\caption{(a) Word-level language confusion; classes are imbalanced roughly
+2:1, which is why accuracy alone misleads. (b) Register comparison with 95\%
+confidence intervals.}
+\label{fig:results}
 \end{figure}
 
-\subsection{Experiment 6: Translation Is Not the Bottleneck}
+\subsection{Experiment 4: Translation Is Not the Bottleneck}
 Translating correct human transcripts bounds what translation can contribute.
 
-\begin{table}[t]
-\caption{Translation ceiling from reference transcripts}
-\label{tab:ceiling}
-\centering
-\begin{tabular}{@{}lr@{}}
-\toprule
-\textbf{Language} & \textbf{chrF} \\
-\midrule
-Spanish & 61.8\% \\
-Swahili & 60.8\% \\
-Hindi   & 64.2\% \\
-Nepali  & 62.3\% \\
-\bottomrule
-\end{tabular}
-\end{table}
 
-The ceiling is flat within 3.4 points across four languages whose recognition
-WER ranges from about 7\% to 78\%. Whatever separates these languages happens
+
+The ceiling is 61.8\% chrF for Spanish, 60.8\% for Swahili, 64.2\% for Hindi
+and 62.3\% for Nepali: flat within 3.4 points across four languages whose
+recognition WER ranges from about 7\% to 78\%. Whatever separates these languages happens
 before the translator sees the text.
 
-\subsection{Experiment 7: Does Better Labelling Reach the Listener?}
+\subsection{Experiment 5: Does Better Labelling Reach the Listener?}
 We re-ran the full pipeline on all 117 Bangor Miami clips with the corrected
 detector.
 
-\begin{table}[t]
-\caption{End to end, before and after the detector change}
-\label{tab:e2e}
-\centering
-\begin{tabular}{@{}lrr@{}}
-\toprule
- & \textbf{WER} & \textbf{Meaning kept (chrF)} \\
-\midrule
-Before & 54.1\% & 52.7\% \\
-After  & 51.2\% & 52.8\% \\
-\bottomrule
-\end{tabular}
-\end{table}
 
-Switch detection tripled and the listener saw no benefit. We report this
+
+Word error fell from 54.1\% to 51.2\% and meaning retention moved from 52.7\%
+to 52.8\% chrF. Switch detection tripled and the listener saw no benefit. We report this
 plainly because it is the more useful result, and it is consistent with
-Experiment~6: translation was never the bottleneck, and a system that
+Experiment~4: translation was never the bottleneck, and a system that
 mishears half the words cannot be rescued by labelling those words' languages
 more accurately. Better routing only helps once recognition is good enough for
 routing to matter.
 
-\subsection{Experiment 8: Jamaican Patois}
+\subsection{Experiment 6: Jamaican Patois}
 \label{sec:patois}
 Patois has no Whisper language code, so the recogniser was pinned to English,
-the closest available choice for an English-lexified creole. Over 57 clips,
-WER is 63.9\% and CER 36.3\%. Scoring the same outputs against both supplied
-references is more informative:
+the closest choice for an English-lexified creole. Over 57 clips WER is 63.9\%
+and CER 36.3\%. Scoring the same outputs against both supplied references is
+more informative: against the Patois transcript, 63.9\% WER / 50.3 chrF;
+against the English translation, 64.4\% WER / 48.6 chrF. The output is
+equidistant from both --- neither Patois nor English but a hybrid. The
+recogniser rewrites Patois function words in English orthography
+(\textit{yuh}$\rightarrow$\textit{you}), costing WER without costing meaning,
+and collapses on denser Patois: \textit{mi nuh brave enough fi seh wah me wah
+seh} was heard as \textit{when I breathe enough it's all more I sell}.
 
-\begin{table}[t]
-\caption{Patois output scored against two references}
-\label{tab:patois}
-\centering
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-\textbf{Scored against} & \textbf{WER} & \textbf{CER} & \textbf{chrF} \\
-\midrule
-Patois transcript    & 63.9\% & 36.3\% & 50.3\% \\
-English translation  & 64.4\% & 43.8\% & 48.6\% \\
-\bottomrule
-\end{tabular}
-\end{table}
+One figure outweighs the headline. In 11 of 57 clips a negation appears on one
+side and not the other --- one clip in five has its meaning reversed. The
+speaker's \textit{remember wen u did need help} became \textit{remember when
+You didn't need help}, which neither WER nor chrF registers. NLLB-200 has no
+Patois direction, so this measures recognition only, and the English
+translations are the speaker's own work. One speaker reading prepared
+sentences is a floor on difficulty, not an estimate of conversational Patois.
 
-The output is equidistant from both: neither Patois nor English, but a hybrid.
-The recogniser systematically rewrites Patois function words in English
-orthography (\textit{yuh}$\rightarrow$\textit{you},
-\textit{har}$\rightarrow$\textit{her}), which costs WER without costing
-meaning, and collapses on denser Patois: \textit{mi nuh brave enough fi seh
-wah me wah seh} was heard as \textit{when I breathe enough it's all more I
-sell}.
-
-One figure deserves more weight than the headline. In 11 of 57 clips a
-negation appears on one side and not the other --- one clip in five has its
-meaning reversed. The speaker's \textit{remember wen u did need help} became
-\textit{remember when You didn't need help}. Neither WER nor chrF registers
-that, because it is one short word in an otherwise sound sentence.
-
-NLLB-200 has no Patois direction, so this measures recognition only, and the
-English translations are the speaker's own work rather than our system's. The
-set is one speaker reading prepared sentences: a floor on difficulty, not an
-estimate of conversational Patois.
-
-\subsection{Experiment 9: Human Adequacy Judgement}
+\subsection{Experiment 7: Human Adequacy Judgement}
 \label{sec:exp8}
-Fifty clip pairs were sampled across the chrF range and rated blind by two
-raters on a three-point scale: \emph{same} (a listener gets the same message),
-\emph{partly}, or \emph{lost}. Raters saw only the two English texts, in
-different orders, with no scores and no configuration shown. Neither sheet was
-opened until both were complete.
+Fifty clip pairs sampled across the chrF range were rated blind by two raters
+as \emph{same}, \emph{partly} or \emph{lost}. Raters saw only the two English
+texts, in different orders, with no scores shown, and neither sheet was opened
+until both were complete.
 
 \begin{table}[t]
 \caption{Human adequacy judgement, 50 pairs, two raters}
@@ -551,73 +447,55 @@ opened until both were complete.
 \toprule
 \textbf{Humans said} & \textbf{n} & \textbf{mean chrF} \\
 \midrule
-same    & 7  & 92.6\% \\
-partly  & 18 & 65.3\% \\
-lost    & 25 & 31.4\% \\
+same & 7 & 92.6\% \\
+partly & 18 & 65.3\% \\
+lost & 25 & 31.4\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Do the raters agree?} Exact agreement is 62\% and Fleiss'
-$\kappa=0.41$, which is moderate. The more informative figure is that
-agreement within one category is 100\%: on no item did one rater say
-\emph{same} while the other said \emph{lost}. The disagreement is not noise
-but a severity offset --- one rater was harsher on 18 items and more lenient
-on 1. The two raters agree about what happened to each clip and differ about
-where to put the threshold.
+Exact agreement is 62\% and Fleiss' $\kappa=0.41$, moderate. The more
+informative figure is that agreement within one category is 100\%: on no item
+did one rater say \emph{same} while the other said \emph{lost}. The
+disagreement is a severity offset, not noise --- one rater was harsher on 18
+items and more lenient on 1. They agree about what happened and differ on
+where the threshold sits.
 
-\textbf{Does chrF track the judgement?} Yes, by ordering. Mean chrF falls
-monotonically across the three human labels (92.6\%, 65.3\%, 31.4\%) and the
-Spearman correlation is $-0.80$. Where the raters agree, the metric agrees
-with them: the 13 clips both called \emph{lost} have mean chrF 18.7\% and none
-above 37\%, and the 7 both called \emph{same} average 92.6\%. chrF is reliable
-at the extremes. The middle band is where humans themselves disagree, which
-suggests that a chrF threshold should not be read as a fixed decision
-boundary.
-
-\textbf{The blind spot is real but narrower than feared.} Eight of the 50
-clips gain or lose a negation, with mean chrF 40\% --- scored as mediocre
-rather than failed. This is the failure mode chrF cannot see by construction,
-and it occurred in 16\% of this sample. Experiment~\ref{sec:patois} found the
-same failure in 19\% of Patois clips, so it is not an artifact of one language
-pair.
-
-\textbf{Limits.} Two raters is the minimum for an agreement statistic, and one
-of them is an author of this system, which risks a favourable reading. Both
-sides of every pair are machine translations, one from a correct transcript,
-so this validates chrF against human judgement of \emph{recognition damage}
-only --- it says nothing about whether our translations are good in absolute
-terms.
+chrF tracks the judgement by ordering: means fall monotonically (92.6\%,
+65.3\%, 31.4\%) with Spearman $-0.80$. Where the raters agree the metric
+agrees with them --- the 13 clips both called \emph{lost} average 18.7\% chrF
+and none exceeds 37\%. chrF is reliable at the extremes; the middle band is
+where humans themselves disagree, which argues against reading a chrF
+threshold as a fixed decision boundary. The blind spot is real but narrow:
+8 of 50 pairs gain or lose a negation at mean chrF 40\%, and
+Experiment~\ref{sec:patois} found the same failure in 19\% of Patois clips, so
+it is not specific to one language pair. Two raters is the minimum for an
+agreement statistic and one authored this system; both sides of every pair are
+machine translations, so this validates chrF against judgement of
+\emph{recognition damage} only.
 
 \section{Discussion}
-Three things follow from these results.
-
 \textbf{The bottleneck is recognition.} The translation ceiling is flat across
 four languages while recognition error spans tens of points, and tripling
-switch detection moved end-to-end meaning by 0.1 points. Effort spent on
-language labelling or translation will not pay until recognition improves.
-
-\textbf{Configuration is a first-class risk.} Telling the pipeline the wrong
-language pair raised WER on the same 117 clips from 54\% to 83\% and dropped
-chrF from 53 to 27 --- and the output still read fluently. A mistranslation
-that looks like confident prose is easy to miss unless every stage is scored
-separately.
-
-\textbf{A single operating point is not an evaluation.} We nearly discarded a
-component with AUC 0.974 because we measured it at one threshold. The lesson
-generalises: before concluding that a component does not work, check whether
-the decision rule is throwing away signal the component produced.
+switch detection moved end-to-end meaning by 0.1 points. Effort on language
+labelling or translation will not pay until recognition improves. \textbf{And
+configuration is a first-class risk}: the wrong expected language pair raised
+WER on the same 117 clips from 54\% to 83\% and dropped chrF from 53 to 27,
+while the output still read fluently. A mistranslation that looks like
+confident prose is easy to miss unless each stage is scored separately. We
+also nearly discarded a component with AUC 0.974 because we measured it at one
+threshold; before concluding a component fails, check whether the decision
+rule is discarding its signal.
 
 \textbf{Challenges and gaps.} Our in-house set is 61 clips from few speakers
 and microphones, and register is confounded with clip length. Bangor Miami is
-dominated by two of its five speakers. Language labels for borrowed words are
-genuinely ambiguous --- whether \textit{microphone} in a Swahili sentence is a
-switch or a loanword is a judgement call that moves the span scores. Our span
-numbers differ slightly between Python 3.10 and 3.11 because of tokenisation;
-we report figures from the machine the system runs on. We could not run the
-full pipeline locally because the machine's application-control policy blocks
-the translation library's binaries, so Experiment~7 was executed on Google
-Colab, on CPU, as elsewhere.
+dominated by two of five speakers. Labels for borrowed words are genuinely
+ambiguous --- whether \textit{microphone} in a Swahili sentence is a switch or
+a loanword is a judgement call that moves the span scores. Span numbers differ
+slightly between Python 3.10 and 3.11 through tokenisation; we report the
+machine the system runs on. The local machine's application-control policy
+blocks the translation library's binaries, so Experiment~5 ran on Google
+Colab, on CPU as elsewhere.
 
 \section{Conclusion}
 A CPU-only cascade can transcribe and translate code-switched speech at better
@@ -631,20 +509,19 @@ measurable.
 \section{Future Work}
 \label{sec:future}
 Word-by-word simultaneous captions need a streaming recognition architecture
-rather than tuned Whisper settings, and moving to one would mean giving up our
-fine-tuned Swahili model, which does not transfer across architectures. A
-transcript-correction interface, with human checks before corrected text
-becomes training data, would make data collection self-sustaining. The most
+rather than tuned Whisper settings, and adopting one would mean giving up the
+Swahili specialist, which does not transfer across architectures. The most
 valuable missing resource is a larger corpus of spontaneous Swahili--English
-conversation; we went from 10 clips to 29 ourselves, which was enough to show
-our earlier estimate was inflated by sample size. No public corpus provides
-this material --- the large multilingual speech corpora such as Common
-Voice~\cite{ardila2020} carry read monolingual speech. Our own measurements
-suggest readable mixed-language prompts would capture most of the difficulty
-at a fraction of the cost. We considered parameter-efficient adaptation
-(LoRA~\cite{hu2021}) and did not attempt it: the translation-ceiling result
-indicates recognition is the bottleneck, and we lacked register-matched data
-to move it within the time available.
+conversation: we went from 10 clips to 29 ourselves, enough to show our
+earlier estimate was inflated by sample size, and no public corpus provides
+this material --- large multilingual sets such as Common Voice~\cite{ardila2020}
+carry read monolingual speech. Our measurements suggest readable
+mixed-language prompts capture most of the difficulty at a fraction of the
+collection cost. We considered parameter-efficient adaptation
+(LoRA~\cite{hu2021}) and did not attempt it: the translation ceiling says
+recognition is the bottleneck, and we lacked register-matched data to move it
+in the time available. We trained no models in this work; the Swahili
+specialist is a community fine-tune we converted for CPU inference.
 
 \section*{Code and Data}
 Source code, experiment scripts, figures and per-clip results:
